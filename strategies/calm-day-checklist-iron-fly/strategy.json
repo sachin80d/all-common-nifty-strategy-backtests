@@ -1,0 +1,211 @@
+{
+ "id": "calm-day-checklist-iron-fly",
+ "name": "Calm-day checklist iron fly",
+ "description": "Shorts an intraday NIFTY iron fly only when both a pre-open VIX-and-range checklist and a 09:21 opening-candle checklist rate the day as quiet.",
+ "category": "intraday_option_selling",
+ "category_label": "Option selling · intraday",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "high",
+ "aliases": [
+  "iron fly regime check",
+  "go/no-go iron fly",
+  "hedged straddle with filter"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "09:21",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "RECHECK_TIME",
+   "label": "Recheck time",
+   "default": "09:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "WING_MULT",
+   "label": "Wing mult",
+   "default": 0.875,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "CAPITAL",
+   "label": "Capital",
+   "default": 2500000,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "RISK_PCT_FULL",
+   "label": "Risk % full",
+   "default": 0.4,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "DAILY_STOP_PCT",
+   "label": "Daily stop %",
+   "default": 0.5,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "SL_PCT_OF_CREDIT",
+   "label": "SL % of credit",
+   "default": 50,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "TARGET_PCT_OF_MAX",
+   "label": "Target % of max",
+   "default": 50,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "VIX_MIN",
+   "label": "VIX min",
+   "default": 11,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "VIX_MAX",
+   "label": "VIX max",
+   "default": 18,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "VIX_CHG_MAX_PCT",
+   "label": "VIX chg max %",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "VIX_HARD_MAX",
+   "label": "VIX hard max",
+   "default": 21,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "VIX_CHG_HARD_PCT",
+   "label": "VIX chg hard %",
+   "default": 10,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "RANGE_ATR_MAX",
+   "label": "Range ATR max",
+   "default": 1.2,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "EXTREME_PCT",
+   "label": "Extreme %",
+   "default": 20,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EMA_BAND_PCT",
+   "label": "EMA band %",
+   "default": 1.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "MAX_GAP_PCT",
+   "label": "Max gap %",
+   "default": 0.35,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "HARD_GAP_PCT",
+   "label": "Hard gap %",
+   "default": 0.6,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "OR_ATR_MIN",
+   "label": "Or ATR min",
+   "default": 0.1,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "OR_ATR_MAX",
+   "label": "Or ATR max",
+   "default": 0.3,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "HARD_OR_ATR",
+   "label": "Hard or ATR",
+   "default": 0.4,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "BODY_MAX",
+   "label": "Body max",
+   "default": 0.45,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "HARD_BODY",
+   "label": "Hard body",
+   "default": 0.75,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "VWAP_BAND_PCT",
+   "label": "VWAP band %",
+   "default": 0.1,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 6.65,
+  "slippage_measured": true,
+  "ref_lot": 67.6
+ },
+ "capital": {
+  "kind": "Hedged option-selling margin",
+  "per_lot": 65000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

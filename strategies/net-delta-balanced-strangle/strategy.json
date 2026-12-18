@@ -1,0 +1,88 @@
+{
+ "id": "net-delta-balanced-strangle",
+ "name": "Net-delta balanced strangle",
+ "description": "Shorts a 30-delta NIFTY strangle each morning and rolls the profitable leg inward whenever net delta drifts past ±0.15, with a joint stop and target.",
+ "category": "intraday_option_selling",
+ "category_label": "Option selling · intraday",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "medium",
+ "aliases": [],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "09:22",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "SHORT_DELTA",
+   "label": "Short delta",
+   "default": 0.3,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "DELTA_BAND",
+   "label": "Delta band",
+   "default": 0.15,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "MAX_ADJUSTMENTS",
+   "label": "Max adjustments",
+   "default": 4,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "MTM_SL_PCT",
+   "label": "MTM SL %",
+   "default": 30,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "MTM_TARGET_PCT",
+   "label": "MTM target %",
+   "default": 60,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:11",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 5.18,
+  "slippage_measured": true,
+  "ref_lot": 67.5049
+ },
+ "capital": {
+  "kind": "Full option-selling margin",
+  "per_lot": 140000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

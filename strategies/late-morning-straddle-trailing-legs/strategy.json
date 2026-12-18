@@ -1,0 +1,96 @@
+{
+ "id": "late-morning-straddle-trailing-legs",
+ "name": "Late-morning straddle, trailing legs",
+ "description": "Shorts the NIFTY ATM straddle at 11:00. Each leg's stop ratchets down 5 points for every 5 points the leg loses in value; everything closes at 14:30.",
+ "category": "intraday_option_selling",
+ "category_label": "Option selling · intraday",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "trail SL X/Y straddle",
+  "11 am BNF straddle trailing",
+  "leg trailing stop straddle"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "11:00",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LEG_SL_PCT",
+   "label": "Leg SL %",
+   "default": 30,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "TRAIL_X",
+   "label": "Trail x",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "TRAIL_Y",
+   "label": "Trail y",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "TRAIL_UNIT",
+   "label": "Trail unit",
+   "default": "points",
+   "type": "select",
+   "options": [
+    "points",
+    "pct"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "ARM_PROFIT_PCT",
+   "label": "Arm profit %",
+   "default": 0,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "14:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 23.36,
+  "slippage_measured": true,
+  "ref_lot": 67.439
+ },
+ "capital": {
+  "kind": "Full option-selling margin",
+  "per_lot": 140000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

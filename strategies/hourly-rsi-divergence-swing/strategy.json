@@ -1,0 +1,102 @@
+{
+ "id": "hourly-rsi-divergence-swing",
+ "name": "Hourly RSI divergence swing",
+ "description": "Trades NIFTY futures on a confirmed hourly swing with RSI divergence and holds for days until a 2% stop or 4% target.",
+ "category": "directional_futures",
+ "category_label": "Futures · technical",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "RSI divergence"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "BAR_MINUTES",
+   "label": "Bar minutes",
+   "default": 60,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "RSI_PERIOD",
+   "label": "RSI period",
+   "default": 14,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SWING_WINDOW",
+   "label": "Swing window",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SL_PCT",
+   "label": "SL %",
+   "default": 2.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "TP_PCT",
+   "label": "Target %",
+   "default": 4.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "DIRECTION",
+   "label": "Direction",
+   "default": "both",
+   "type": "select",
+   "options": [
+    "both",
+    "long_only",
+    "short_only"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "ROLL_TIME",
+   "label": "Roll time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "WARMUP_SESSIONS",
+   "label": "Warmup sessions",
+   "default": 30,
+   "type": "int",
+   "advanced": true
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 516.29,
+  "slippage_measured": true,
+  "ref_lot": 66.5789
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

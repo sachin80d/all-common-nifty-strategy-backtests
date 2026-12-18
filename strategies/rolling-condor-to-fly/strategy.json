@@ -1,0 +1,99 @@
+{
+ "id": "rolling-condor-to-fly",
+ "name": "Rolling condor to fly",
+ "description": "Opens a 16-delta NIFTY weekly iron condor each cycle. If one side's value doubles, the other side is rolled inward, at most to an iron fly, and the position runs to expiry.",
+ "category": "positional_options",
+ "category_label": "Option selling · positional",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "medium",
+ "aliases": [
+  "roll untested side",
+  "condor to iron fly conversion",
+  "premium-match adjustment"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "09:20",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "MIN_ENTRY_DTE",
+   "label": "Min entry DTE",
+   "default": 3,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SHORT_DELTA",
+   "label": "Short delta",
+   "default": 0.16,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "WING_PTS",
+   "label": "Wing points",
+   "default": 200,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "TRIGGER",
+   "label": "Trigger",
+   "default": 2.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "MAX_ADJUSTMENTS",
+   "label": "Max adjustments",
+   "default": 3,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "BREACH_STRIKES",
+   "label": "Breach strikes",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 7.85,
+  "slippage_measured": true,
+  "ref_lot": 67.3563
+ },
+ "capital": {
+  "kind": "Hedged option-selling margin",
+  "per_lot": 65000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

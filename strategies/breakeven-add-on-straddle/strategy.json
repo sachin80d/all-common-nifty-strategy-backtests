@@ -1,0 +1,101 @@
+{
+ "id": "breakeven-add-on-straddle",
+ "name": "Breakeven add-on straddle",
+ "description": "Shorts a delta-neutral NIFTY monthly ATM straddle and, each time a breakeven is crossed, trades one more option at the same strike instead of stopping out.",
+ "category": "positional_options",
+ "category_label": "Option selling · positional",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "medium",
+ "aliases": [
+  "adjusting short straddle quant bot"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "PUT_LOTS",
+   "label": "Put lots",
+   "default": 2,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "MIN_DTE",
+   "label": "Min DTE",
+   "default": 20,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "09:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "CHECK_MIN",
+   "label": "Check min",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LOWER_ACTION",
+   "label": "Lower action",
+   "default": "sell_call",
+   "type": "select",
+   "options": [
+    "sell_call",
+    "buy_put"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "MAX_ADJUSTMENTS",
+   "label": "Max adjustments",
+   "default": 6,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "COOLDOWN_MIN",
+   "label": "Cooldown min",
+   "default": 30,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_SESSIONS",
+   "label": "Exit sessions",
+   "default": 2,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 89.36,
+  "slippage_measured": true,
+  "ref_lot": 68.3333
+ },
+ "capital": {
+  "kind": "Full option-selling margin",
+  "per_lot": 140000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

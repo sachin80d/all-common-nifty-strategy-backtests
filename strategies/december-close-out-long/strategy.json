@@ -1,0 +1,56 @@
+{
+ "id": "december-close-out-long",
+ "name": "December close-out long",
+ "description": "Once a year, buys NIFTY futures at the close four sessions before the final session of December and sells at the close of the year's last session.",
+ "category": "calendar_seasonality",
+ "category_label": "Calendar & seasonality",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "santa rally nifty",
+  "year-end closing seasonality"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "SESSIONS",
+   "label": "Sessions",
+   "default": 4,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_SHIFT_DAYS",
+   "label": "Exit shift days",
+   "default": 0,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 95.01,
+  "slippage_measured": true,
+  "ref_lot": 75.0
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

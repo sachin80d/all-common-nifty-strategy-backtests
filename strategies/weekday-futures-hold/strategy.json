@@ -1,0 +1,81 @@
+{
+ "id": "weekday-futures-hold",
+ "name": "Weekday futures hold",
+ "description": "Holds one NIFTY futures lot long over one chosen weekday each week, Tuesday close to Wednesday close by default, with no stop.",
+ "category": "calendar_seasonality",
+ "category_label": "Calendar & seasonality",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "monday effect nifty",
+  "weekend effect",
+  "tuesday effect",
+  "wednesday effect nifty"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "TARGET_WEEKDAY",
+   "label": "Target weekday",
+   "default": "Wednesday",
+   "type": "select",
+   "options": [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "DIRECTION",
+   "label": "Direction",
+   "default": "long",
+   "type": "select",
+   "options": [
+    "long",
+    "short"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "RETURN_WINDOW",
+   "label": "Return window",
+   "default": "close_to_close",
+   "type": "select",
+   "options": [
+    "close_to_close",
+    "open_to_close",
+    "weekend_close_to_open"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 124.29,
+  "slippage_measured": true,
+  "ref_lot": 67.3529
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

@@ -1,0 +1,116 @@
+{
+ "id": "regime-shaped-pre-expiry-short",
+ "name": "Regime-shaped pre-expiry short",
+ "description": "At 15:00 the session before weekly expiry, shorts a NIFTY ATM straddle or a trend-tilted strangle and holds into expiry, with a stop at twice the credit.",
+ "category": "expiry_day",
+ "category_label": "Expiry day",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "medium",
+ "aliases": [],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "15:00",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "GAP_PCT",
+   "label": "Gap %",
+   "default": 0.3,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "RSI_N",
+   "label": "RSI n",
+   "default": 14,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "RSI_LOW",
+   "label": "RSI low",
+   "default": 40,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "RSI_HIGH",
+   "label": "RSI high",
+   "default": 60,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EMA_N",
+   "label": "EMA n",
+   "default": 20,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ADX_N",
+   "label": "ADX n",
+   "default": 14,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ADX_MAX",
+   "label": "ADX max",
+   "default": 20,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "NEAR_STEPS",
+   "label": "Near steps",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "FAR_STEPS",
+   "label": "Far steps",
+   "default": 3,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SL_MULT",
+   "label": "SL mult",
+   "default": 2.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 6.77,
+  "slippage_measured": true,
+  "ref_lot": 67.5
+ },
+ "capital": {
+  "kind": "Full option-selling margin",
+  "per_lot": 140000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

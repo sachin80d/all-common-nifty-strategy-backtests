@@ -1,0 +1,90 @@
+{
+ "id": "multi-expiry-oi-tilt-long",
+ "name": "Multi-expiry OI tilt long",
+ "description": "Stays long NIFTY futures while near-money option open interest across four expiries tilts bullish, and goes flat when it tilts bearish with cheap premiums.",
+ "category": "market_structure",
+ "category_label": "OI · PCR · VIX signals",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "medium",
+ "aliases": [
+  "banknifty oi trend regime"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "SCAN_TIME",
+   "label": "Scan time",
+   "default": "15:20",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXEC_TIME",
+   "label": "Exec time",
+   "default": "09:16",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "ROLL_TIME",
+   "label": "Roll time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "N_EXPIRIES",
+   "label": "N expiries",
+   "default": 4,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ROWS",
+   "label": "Rows",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "THRESHOLD",
+   "label": "Threshold",
+   "default": 0.1,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "PREMIUM_CAP_PCT",
+   "label": "Premium cap %",
+   "default": 0.8,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 176.81,
+  "slippage_measured": true,
+  "ref_lot": 68.3333
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

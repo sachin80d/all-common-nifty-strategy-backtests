@@ -1,0 +1,131 @@
+{
+ "id": "vix-scaled-long-exposure",
+ "name": "VIX-scaled long exposure",
+ "description": "Stays long NIFTY futures permanently, carrying four lots when India VIX is historically low and scaling down to one lot when VIX is extreme.",
+ "category": "market_structure",
+ "category_label": "OI · PCR · VIX signals",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "vix risk parity nifty",
+  "vix exposure scaling"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "MAX_LOTS",
+   "label": "Max lots",
+   "default": 4,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "BAND_LOW",
+   "label": "Band low",
+   "default": 25.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "BAND_MID",
+   "label": "Band mid",
+   "default": 75.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "BAND_HIGH",
+   "label": "Band high",
+   "default": 95.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "EXPOSURE_LOW",
+   "label": "Exposure low",
+   "default": 100,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXPOSURE_MID",
+   "label": "Exposure mid",
+   "default": 75,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXPOSURE_HIGH",
+   "label": "Exposure high",
+   "default": 50,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXPOSURE_TOP",
+   "label": "Exposure top",
+   "default": 25,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "PCT_WINDOW",
+   "label": "% window",
+   "default": 0,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "WARMUP_DAYS",
+   "label": "Warmup days",
+   "default": 252,
+   "type": "int",
+   "advanced": true
+  },
+  {
+   "name": "REBALANCE",
+   "label": "Rebalance",
+   "default": "weekly",
+   "type": "select",
+   "options": [
+    "daily",
+    "weekly",
+    "monthly"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "REBALANCE_TIME",
+   "label": "Rebalance time",
+   "default": "09:20",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "ROLL_TIME",
+   "label": "Roll time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 78.1,
+  "slippage_measured": true,
+  "ref_lot": 68.2
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

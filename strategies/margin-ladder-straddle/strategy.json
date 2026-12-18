@@ -1,0 +1,147 @@
+{
+ "id": "margin-ladder-straddle",
+ "name": "Margin-ladder straddle",
+ "description": "Shorts the NIFTY ATM call and put at 10:05, managed by a margin-based stop and a ladder that books profit in slices on pull-backs.",
+ "category": "intraday_option_selling",
+ "category_label": "Option selling · intraday",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "high",
+ "aliases": [
+  "profit ladder straddle",
+  "partial booking straddle"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "10:05",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "14:50",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "MARGIN_PER_LOT",
+   "label": "Margin per lot",
+   "default": 180000,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SL_PCT",
+   "label": "SL %",
+   "default": 0.6,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "SL_HOLD_SECS",
+   "label": "SL hold secs",
+   "default": 3,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LADDER1_PCT",
+   "label": "Ladder1 %",
+   "default": 0.35,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "LADDER1_DROP",
+   "label": "Ladder1 drop",
+   "default": 0.05,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "LADDER1_BOOK",
+   "label": "Ladder1 book",
+   "default": 30,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LADDER2_PCT",
+   "label": "Ladder2 %",
+   "default": 0.6,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "LADDER2_DROP",
+   "label": "Ladder2 drop",
+   "default": 0.05,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "LADDER2_BOOK",
+   "label": "Ladder2 book",
+   "default": 20,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "TRAIL_DROP_PCT",
+   "label": "Trail drop %",
+   "default": 0.5,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "ADJUST_BUY_LEG",
+   "label": "Adjust buy leg",
+   "default": false,
+   "type": "bool",
+   "advanced": false
+  },
+  {
+   "name": "ADJ_MARGIN_PCT",
+   "label": "Adj margin %",
+   "default": 13,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ADJ_STOP_PCT",
+   "label": "Adj stop %",
+   "default": 7.5,
+   "type": "float",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 11.38,
+  "slippage_measured": true,
+  "ref_lot": 67.439
+ },
+ "capital": {
+  "kind": "Full option-selling margin",
+  "per_lot": 140000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

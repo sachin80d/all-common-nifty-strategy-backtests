@@ -1,0 +1,86 @@
+{
+ "id": "psar-always-in-futures",
+ "name": "PSAR always-in futures",
+ "description": "Holds one NIFTY futures lot long or short at all times and switches sides each time price crosses the Parabolic SAR on 30-minute bars.",
+ "category": "directional_futures",
+ "category_label": "Futures · technical",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "PSAR",
+  "SAR reversal",
+  "Parabolic SAR flip on 15-min candles: buy when PSAR flips below price, exit/sell when it flips above",
+  "strategy_PSAR"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "AF_START",
+   "label": "AF start",
+   "default": 0.02,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "AF_STEP",
+   "label": "AF step",
+   "default": 0.02,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "AF_MAX",
+   "label": "AF max",
+   "default": 0.2,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "BAR_MINUTES",
+   "label": "Bar minutes",
+   "default": 30,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ROLL_TIME",
+   "label": "Roll time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "WARMUP_DAYS",
+   "label": "Warmup days",
+   "default": 10,
+   "type": "int",
+   "advanced": true
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 115.92,
+  "slippage_measured": true,
+  "ref_lot": 67.7715
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

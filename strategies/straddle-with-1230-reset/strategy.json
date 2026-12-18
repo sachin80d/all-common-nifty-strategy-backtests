@@ -1,0 +1,98 @@
+{
+ "id": "straddle-with-1230-reset",
+ "name": "Straddle with a 12:30 reset",
+ "description": "Shorts the NIFTY ATM call and put at 09:20 with 25% leg stops. If both legs are stopped by 12:30, a new straddle is sold once at that time.",
+ "category": "intraday_option_selling",
+ "category_label": "Option selling · intraday",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "0920 straddle with 12:30 re-entry",
+  "second straddle after double SL",
+  "09:20 one-strike-OTM short strangle, 25% per-leg SL, re-enter ATM at 12:30 only if both legs stopped",
+  "ATM short straddle, per-leg % SL, SL-to-cost on survivor, one re-entry at 12:30 if both legs stopped",
+  "0920 straddle with re-entry"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "09:20",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "CE_SL",
+   "label": "CE SL",
+   "default": 25,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "PE_SL",
+   "label": "PE SL",
+   "default": 25,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SL_UNIT",
+   "label": "SL unit",
+   "default": "pct",
+   "type": "select",
+   "options": [
+    "pct",
+    "points"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "REENTRY_CHECK",
+   "label": "Reentry check",
+   "default": "12:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "MOVE_OTHER_TO_COST",
+   "label": "Move other to cost",
+   "default": false,
+   "type": "bool",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:06",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 29.74,
+  "slippage_measured": true,
+  "ref_lot": 67.5256
+ },
+ "capital": {
+  "kind": "Full option-selling margin",
+  "per_lot": 140000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

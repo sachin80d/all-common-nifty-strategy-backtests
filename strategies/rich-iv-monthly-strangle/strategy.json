@@ -1,0 +1,152 @@
+{
+ "id": "rich-iv-monthly-strangle",
+ "name": "Rich-IV monthly strangle",
+ "description": "Shorts a 16-delta NIFTY monthly strangle only when ATM implied volatility sits in the top fifth of its recent range, booking profit at 50% of the premium.",
+ "category": "market_structure",
+ "category_label": "OI · PCR · VIX signals",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "medium",
+ "aliases": [
+  "sell when ivp > 80",
+  "iv rank gated selling"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "SCAN_TIME",
+   "label": "Scan time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "GATE",
+   "label": "Gate",
+   "default": "ivp",
+   "type": "select",
+   "options": [
+    "ivp",
+    "ivr",
+    "both"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "IVP_THRESHOLD",
+   "label": "IV percentile threshold",
+   "default": 80,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "IVR_THRESHOLD",
+   "label": "IV rank threshold",
+   "default": 50,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LOOKBACK_DAYS",
+   "label": "Lookback days",
+   "default": 252,
+   "type": "int",
+   "advanced": true
+  },
+  {
+   "name": "MIN_IV_DAYS",
+   "label": "Min IV days",
+   "default": 40,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "IV_MIN_DTE",
+   "label": "IV min DTE",
+   "default": 7,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SHORT_DELTA",
+   "label": "Short delta",
+   "default": 0.16,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "USE_WINGS",
+   "label": "Use wings",
+   "default": false,
+   "type": "bool",
+   "advanced": false
+  },
+  {
+   "name": "WING_DELTA",
+   "label": "Wing delta",
+   "default": 0.05,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "MIN_DTE",
+   "label": "Min DTE",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "TARGET_PCT",
+   "label": "Target %",
+   "default": 50,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "STOP_MULT",
+   "label": "Stop mult",
+   "default": 2.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_DAYS_BEFORE",
+   "label": "Exit days before",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 35.05,
+  "slippage_measured": true,
+  "ref_lot": 65.0
+ },
+ "capital": {
+  "kind": "Full option-selling margin",
+  "per_lot": 140000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

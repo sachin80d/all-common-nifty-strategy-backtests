@@ -1,0 +1,64 @@
+{
+ "id": "four-tranche-morning-straddle",
+ "name": "Four-tranche morning straddle",
+ "description": "Sells four separate one-lot NIFTY ATM straddles across the morning, each leg with a 30% stop, and closes all at 15:15.",
+ "category": "intraday_option_selling",
+ "category_label": "Option selling · intraday",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "staggered straddle",
+  "multi-time straddle",
+  "laddered entries"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIMES",
+   "label": "Entry times",
+   "default": "09:40,09:50,10:10,10:30",
+   "type": "text",
+   "advanced": false
+  },
+  {
+   "name": "LEG_SL_PCT",
+   "label": "Leg SL %",
+   "default": 30,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 24.7,
+  "slippage_measured": true,
+  "ref_lot": 67.439
+ },
+ "capital": {
+  "kind": "Full option-selling margin",
+  "per_lot": 140000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

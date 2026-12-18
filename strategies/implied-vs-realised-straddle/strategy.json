@@ -1,0 +1,112 @@
+{
+ "id": "implied-vs-realised-straddle",
+ "name": "Implied vs realised straddle",
+ "description": "Compares NIFTY monthly ATM IV with recent realised volatility; shorts a hedged straddle when IV is rich and buys one when it is cheap.",
+ "category": "market_structure",
+ "category_label": "OI · PCR · VIX signals",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "medium",
+ "aliases": [
+  "iv rv spread",
+  "vrp harvest"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "GAP_VOL_PTS",
+   "label": "Gap vol points",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "RV_WINDOW",
+   "label": "Rv window",
+   "default": 21,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "MIN_DTE",
+   "label": "Min DTE",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "USE_WINGS",
+   "label": "Use wings",
+   "default": true,
+   "type": "bool",
+   "advanced": false
+  },
+  {
+   "name": "WING_DELTA",
+   "label": "Wing delta",
+   "default": 0.1,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "SHORT_SL_MULT",
+   "label": "Short SL mult",
+   "default": 1.5,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "SL_LONG_PCT",
+   "label": "SL long %",
+   "default": 30,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "MAX_DAYS",
+   "label": "Max days",
+   "default": 10,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_DAYS_BEFORE",
+   "label": "Exit days before",
+   "default": 2,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 16.44,
+  "slippage_measured": true,
+  "ref_lot": 65.0
+ },
+ "capital": {
+  "kind": "Hedged option-selling margin",
+  "per_lot": 65000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

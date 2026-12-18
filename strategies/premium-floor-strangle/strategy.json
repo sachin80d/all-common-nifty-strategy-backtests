@@ -1,0 +1,84 @@
+{
+ "id": "premium-floor-strangle",
+ "name": "Premium-floor strangle",
+ "description": "At 09:25, shorts the lowest-priced OTM NIFTY call and put that each still cost ₹55 or more; 25% stop per leg, exit at 15:15.",
+ "category": "intraday_option_selling",
+ "category_label": "Option selling · intraday",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "closest premium strangle",
+  "Rs 50 strangle",
+  "premium based strangle",
+  "premium >= strangle"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "TARGET_PREMIUM",
+   "label": "Target premium",
+   "default": 55,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SELECTION",
+   "label": "Selection",
+   "default": "lowest_ge",
+   "type": "select",
+   "options": [
+    "closest",
+    "lowest_ge",
+    "highest_le"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "09:25",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LEG_SL_PCT",
+   "label": "Leg SL %",
+   "default": 25,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 16.55,
+  "slippage_measured": true,
+  "ref_lot": 67.3077
+ },
+ "capital": {
+  "kind": "Full option-selling margin",
+  "per_lot": 140000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

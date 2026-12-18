@@ -1,0 +1,116 @@
+{
+ "id": "straddle-plus-upside-call",
+ "name": "Straddle plus upside call",
+ "description": "Shorts the monthly NIFTY ATM straddle and buys one call about 2% higher, entering only if the credit covers that gap so a rally carries no loss.",
+ "category": "positional_options",
+ "category_label": "Option selling · positional",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "medium",
+ "aliases": [
+  "big lizard",
+  "straddle with long call",
+  "short straddle call hedge",
+  "Big lizard: short ATM straddle + long OTM call (credit >= call-spread width removes upside risk)",
+  "Big lizard: short ATM straddle + long OTM call, net credit >= call width so there is no upside risk",
+  "straddle plus long call"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "09:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "MIN_ENTRY_DTE",
+   "label": "Min entry DTE",
+   "default": 20,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LONG_CALL_OFFSET_PCT",
+   "label": "Long call offset %",
+   "default": 2.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "MIN_CREDIT_TO_WIDTH",
+   "label": "Min credit to width",
+   "default": 1.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "STEP_IN",
+   "label": "Step in",
+   "default": true,
+   "type": "bool",
+   "advanced": false
+  },
+  {
+   "name": "TARGET_PCT_OF_MAX",
+   "label": "Target % of max",
+   "default": 25,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "DOWNSIDE_STOP_PCT",
+   "label": "Downside stop %",
+   "default": 0.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LATE_ENTRY_FALLBACK",
+   "label": "Late entry fallback",
+   "default": true,
+   "type": "bool",
+   "advanced": true
+  },
+  {
+   "name": "FALLBACK_MIN_DTE",
+   "label": "Fallback min DTE",
+   "default": 3,
+   "type": "int",
+   "advanced": true
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 292.26,
+  "slippage_measured": true,
+  "ref_lot": 68.8462
+ },
+ "capital": {
+  "kind": "Full option-selling margin",
+  "per_lot": 140000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

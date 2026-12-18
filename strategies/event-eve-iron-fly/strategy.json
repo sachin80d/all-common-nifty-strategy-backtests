@@ -1,0 +1,92 @@
+{
+ "id": "event-eve-iron-fly",
+ "name": "Event-eve iron fly",
+ "description": "Shorts a NIFTY ATM iron fly just before the close on the eve of an RBI policy or Budget day and covers it after the announcement.",
+ "category": "event",
+ "category_label": "Events & results",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "medium",
+ "aliases": [
+  "IV crush trade",
+  "RBI policy straddle sell",
+  "budget VIX crush"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "RBI_DATES",
+   "label": "Rbi dates",
+   "default": "2024-02-08,2024-04-05,2024-06-07,2024-08-08,2024-10-09,2024-12-06,2025-02-07,2025-04-09,2025-06-06,2025-08-06,2025-10-01,2025-12-05,2026-02-06,2026-04-08,2026-06-05,2026-08-05,2026-10-07,2026-12-04,2027-02-05",
+   "type": "text",
+   "advanced": false
+  },
+  {
+   "name": "BUDGET_DATES",
+   "label": "Budget dates",
+   "default": "2024-02-01,2024-07-23,2025-02-01,2026-02-01",
+   "type": "text",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_MINUTES_BEFORE_CLOSE",
+   "label": "Entry minutes before close",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "RBI_EXIT_TIME",
+   "label": "Rbi exit time",
+   "default": "10:45",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "BUDGET_EXIT_TIME",
+   "label": "Budget exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "WING_WIDTH_PCT",
+   "label": "Wing width %",
+   "default": 3.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "STOP_PCT",
+   "label": "Stop %",
+   "default": 50,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 5.25,
+  "slippage_measured": true,
+  "ref_lot": 66.6667
+ },
+ "capital": {
+  "kind": "Hedged option-selling margin",
+  "per_lot": 65000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

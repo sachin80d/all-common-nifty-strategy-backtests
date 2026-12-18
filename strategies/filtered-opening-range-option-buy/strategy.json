@@ -1,0 +1,162 @@
+{
+ "id": "filtered-opening-range-option-buy",
+ "name": "Filtered opening-range option buy",
+ "description": "After a close beyond the 09:15–09:45 NIFTY range, buys a call or put, skipping high-risk days and choosing the strike with the most favourable Greeks.",
+ "category": "option_buying",
+ "category_label": "Option buying",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "medium",
+ "aliases": [
+  "orb option buying",
+  "opening range breakout atm buy",
+  "9:45 orb ce pe"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "OR_END",
+   "label": "Or end",
+   "default": "09:45",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LAST_ENTRY",
+   "label": "Last entry",
+   "default": "13:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "BAR_SECS",
+   "label": "Bar secs",
+   "default": 300,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "BUFFER",
+   "label": "Buffer",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "CHASE_PCT",
+   "label": "Chase %",
+   "default": 0.3,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "MAX_GAP_PCT",
+   "label": "Max gap %",
+   "default": 1.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "MAX_IV_RANK",
+   "label": "Max IV rank",
+   "default": 80,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "IVR_WINDOW",
+   "label": "IV rank window",
+   "default": 252,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "IVR_MIN_SAMPLES",
+   "label": "IV rank min samples",
+   "default": 20,
+   "type": "int",
+   "advanced": true
+  },
+  {
+   "name": "MIN_DTE",
+   "label": "Min DTE",
+   "default": 2,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "IV_OVER_VIX",
+   "label": "IV over VIX",
+   "default": 3.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "THETA_2H_PCT",
+   "label": "Theta 2h %",
+   "default": 8.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "SESSION_HOURS",
+   "label": "Session hours",
+   "default": 6.25,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "PREMIUM_SL_PCT",
+   "label": "Premium SL %",
+   "default": 35,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "MIN_RR",
+   "label": "Min rr",
+   "default": 1.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "STRIKES_AROUND",
+   "label": "Strikes around",
+   "default": 6,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 17.73,
+  "slippage_measured": true,
+  "ref_lot": 67.5342
+ },
+ "capital": {
+  "kind": "Premium only",
+  "per_lot": 32500,
+  "basis": "peak premium the strategy had deployed at once"
+ },
+ "notes": []
+}

@@ -1,0 +1,81 @@
+{
+ "id": "seasonal-month-long",
+ "name": "Seasonal month long",
+ "description": "Holds NIFTY futures long only through calendar months chosen as seasonally strong, September by default, and is flat otherwise.",
+ "category": "calendar_seasonality",
+ "category_label": "Calendar & seasonality",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "monthly seasonality",
+  "sell in may nifty",
+  "monsoon effect",
+  "december effect"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "MONTH_MODE",
+   "label": "Month mode",
+   "default": "fixed",
+   "type": "select",
+   "options": [
+    "fixed",
+    "sell_in_may",
+    "walk_forward"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "STRONG_MONTHS",
+   "label": "Strong months",
+   "default": "Sep",
+   "type": "select",
+   "options": [
+    "Sep",
+    "Nov,Dec,Apr"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "WF_YEARS",
+   "label": "Wf years",
+   "default": 4,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "TOP_K",
+   "label": "Top k",
+   "default": 3,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 185.26,
+  "slippage_measured": true,
+  "ref_lot": 65.0
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

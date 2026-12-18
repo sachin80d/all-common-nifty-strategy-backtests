@@ -1,0 +1,100 @@
+{
+ "id": "max-pain-offset-call-write",
+ "name": "Max-pain offset call write",
+ "description": "About two weeks before NIFTY monthly expiry, computes the max-pain strike from open interest and shorts a call at least 5% above it, held to expiry.",
+ "category": "market_structure",
+ "category_label": "OI · PCR · VIX signals",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "max pain call writing",
+  "karthik max pain",
+  "Max-pain band call writing: freeze max pain ~15 days before monthly expiry, write calls beyond max pain + 5%, hold to expiry",
+  "modified max pain"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "15:00",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_CAL_DTE",
+   "label": "Entry cal DTE",
+   "default": 15,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "MIN_DTE",
+   "label": "Min DTE",
+   "default": 3,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "STRIKES_EACH_SIDE",
+   "label": "Strikes each side",
+   "default": 12,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "BUFFER_PCT",
+   "label": "Buffer %",
+   "default": 5.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "WRITE_PUTS",
+   "label": "Write puts",
+   "default": false,
+   "type": "bool",
+   "advanced": false
+  },
+  {
+   "name": "STOP_MULT",
+   "label": "Stop mult",
+   "default": 0.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 4.57,
+  "slippage_measured": true,
+  "ref_lot": 67.5
+ },
+ "capital": {
+  "kind": "Full option-selling margin",
+  "per_lot": 140000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

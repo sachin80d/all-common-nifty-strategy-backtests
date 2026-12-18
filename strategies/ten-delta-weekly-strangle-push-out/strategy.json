@@ -1,0 +1,90 @@
+{
+ "id": "ten-delta-weekly-strangle-push-out",
+ "name": "10-delta weekly strangle, push-out",
+ "description": "Shorts the 10-delta NIFTY weekly call and put the session after expiry, held to the next one; if combined premium reaches 1.8x, re-sells further out.",
+ "category": "positional_options",
+ "category_label": "Option selling · positional",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "10 delta weekly strangle"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "09:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "MIN_ENTRY_DTE",
+   "label": "Min entry DTE",
+   "default": 3,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SHORT_DELTA",
+   "label": "Short delta",
+   "default": 0.1,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "COMBINED_SL_MULT",
+   "label": "Combined SL mult",
+   "default": 1.8,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "MAX_SHIFTS",
+   "label": "Max shifts",
+   "default": 2,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LAST_SHIFT_TIME",
+   "label": "Last shift time",
+   "default": "15:00",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 29.12,
+  "slippage_measured": true,
+  "ref_lot": 67.1687
+ },
+ "capital": {
+  "kind": "Full option-selling margin",
+  "per_lot": 140000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

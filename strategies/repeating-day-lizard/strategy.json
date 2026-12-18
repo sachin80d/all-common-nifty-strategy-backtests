@@ -1,0 +1,129 @@
+{
+ "id": "repeating-day-lizard",
+ "name": "Repeating day lizard",
+ "description": "Opens a small NIFTY jade lizard (short put, short call, long call further out) and closes it at a 5% gain or 3% loss on its credit, up to three rounds a day.",
+ "category": "intraday_option_selling",
+ "category_label": "Option selling · intraday",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "medium",
+ "aliases": [
+  "jade lizard intraday"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "09:20",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "CE_SELL_OTM",
+   "label": "CE sell OTM",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "CE_BUY_OTM",
+   "label": "CE buy OTM",
+   "default": 2,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "PE_SELL_OTM",
+   "label": "PE sell OTM",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "TARGET_PCT",
+   "label": "Target %",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SL_PCT",
+   "label": "SL %",
+   "default": 3,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "REENTRY_COUNT",
+   "label": "Reentry count",
+   "default": 2,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "REENTRY_DELAY_S",
+   "label": "Reentry delay s",
+   "default": 60,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "NO_ENTRY_AFTER",
+   "label": "No entry after",
+   "default": "14:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "REQUIRE_NO_UPSIDE_RISK",
+   "label": "Require no upside risk",
+   "default": false,
+   "type": "bool",
+   "advanced": false
+  },
+  {
+   "name": "CHECK_ON",
+   "label": "Check on",
+   "default": "tick",
+   "type": "select",
+   "options": [
+    "tick",
+    "minute"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 7.11,
+  "slippage_measured": true,
+  "ref_lot": 67.4082
+ },
+ "capital": {
+  "kind": "Full option-selling margin",
+  "per_lot": 140000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

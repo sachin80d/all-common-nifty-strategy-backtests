@@ -1,0 +1,122 @@
+{
+ "id": "forty-five-day-monthly-condor",
+ "name": "45-day monthly condor",
+ "description": "About 45 days before the NIFTY monthly expiry, shorts the 30-delta call and put and buys 16-delta wings; exits at 50% profit, a 100% loss or 15 days to expiry.",
+ "category": "positional_options",
+ "category_label": "Option selling · positional",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "banknifty 45 DTE condor",
+  "tasty-style monthly condor",
+  "Monthly 45-DTE iron condor: sell ~30-delta strangle, buy ~16-delta wings; exit 50% profit / 100% loss / 15 DTE",
+  "banknifty monthly iron condor",
+  "30/16 delta condor"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "15:00",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_DTE",
+   "label": "Entry DTE",
+   "default": 45,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "DTE_WINDOW",
+   "label": "DTE window",
+   "default": 3,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SHORT_DELTA",
+   "label": "Short delta",
+   "default": 0.3,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "WING_DELTA",
+   "label": "Wing delta",
+   "default": 0.16,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "TP_PCT",
+   "label": "Target %",
+   "default": 50,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SL_PCT",
+   "label": "SL %",
+   "default": 100,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_DTE",
+   "label": "Exit DTE",
+   "default": 15,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:00",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LATE_ENTRY_FALLBACK",
+   "label": "Late entry fallback",
+   "default": true,
+   "type": "bool",
+   "advanced": true
+  },
+  {
+   "name": "FALLBACK_MIN_DTE",
+   "label": "Fallback min DTE",
+   "default": 5,
+   "type": "int",
+   "advanced": true
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 44.83,
+  "slippage_measured": true,
+  "ref_lot": 68.0769
+ },
+ "capital": {
+  "kind": "Hedged option-selling margin",
+  "per_lot": 65000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

@@ -1,0 +1,104 @@
+{
+ "id": "curved-swing-line-break",
+ "name": "Curved swing-line break",
+ "description": "Fits a curved trigger line between the latest NIFTY swing high and low and buys the ATM option against the last swing when price closes through it.",
+ "category": "option_buying",
+ "category_label": "Option buying",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "high",
+ "aliases": [
+  "GhostTangentCrossings"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "BAR_MIN",
+   "label": "Bar min",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "PIVOT_BARS",
+   "label": "Pivot bars",
+   "default": 25,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_START",
+   "label": "Entry start",
+   "default": "09:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LAST_ENTRY",
+   "label": "Last entry",
+   "default": "14:45",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "SL_PCT",
+   "label": "SL %",
+   "default": 30,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "TARGET_PCT",
+   "label": "Target %",
+   "default": 60,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "MAX_CROSS_AGE_BARS",
+   "label": "Max cross age bars",
+   "default": 0,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "WARMUP_DAYS",
+   "label": "Warmup days",
+   "default": 5,
+   "type": "int",
+   "advanced": true
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 7.27,
+  "slippage_measured": true,
+  "ref_lot": 67.4219
+ },
+ "capital": {
+  "kind": "Premium only",
+  "per_lot": 20322,
+  "basis": "peak premium the strategy had deployed at once"
+ },
+ "notes": []
+}

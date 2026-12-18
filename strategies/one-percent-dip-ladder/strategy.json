@@ -1,0 +1,90 @@
+{
+ "id": "one-percent-dip-ladder",
+ "name": "1% dip ladder",
+ "description": "Buys a NIFTY futures lot on each 1% dip, up to five lots, selling each lot at a 1% gain, with no stop loss.",
+ "category": "directional_futures",
+ "category_label": "Futures · technical",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "NIFTYBEES compounding"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "GAP_PCT",
+   "label": "Gap %",
+   "default": 1.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "TARGET_PCT",
+   "label": "Target %",
+   "default": 1.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "OPEN_CHECK",
+   "label": "Open check",
+   "default": "09:20",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "CLOSE_CHECK",
+   "label": "Close check",
+   "default": "15:20",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "MAX_OPEN_LOTS",
+   "label": "Max open lots",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ROLL_TIME",
+   "label": "Roll time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "ROLL_OPEN_LOTS",
+   "label": "Roll open lots",
+   "default": true,
+   "type": "bool",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 117.33,
+  "slippage_measured": true,
+  "ref_lot": 65.1852
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

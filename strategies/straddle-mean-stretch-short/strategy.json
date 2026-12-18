@@ -1,0 +1,97 @@
+{
+ "id": "straddle-mean-stretch-short",
+ "name": "Straddle mean-stretch short",
+ "description": "Shorts the NIFTY ATM straddle intraday when its combined premium is 5% above the day's running average or sets a new day low; 10% stop, 20% target.",
+ "category": "intraday_option_selling",
+ "category_label": "Option selling · intraday",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "medium",
+ "aliases": [
+  "straddle mean deviation entry"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "DEV_PCT",
+   "label": "Dev %",
+   "default": 5.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "NEW_LOW_TRIGGER",
+   "label": "New low trigger",
+   "default": true,
+   "type": "bool",
+   "advanced": false
+  },
+  {
+   "name": "SL_PCT",
+   "label": "SL %",
+   "default": 10,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "TP_PCT",
+   "label": "Target %",
+   "default": 20,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_START",
+   "label": "Entry start",
+   "default": "09:20",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LAST_ENTRY",
+   "label": "Last entry",
+   "default": "14:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "MAX_TRADES_PER_DAY",
+   "label": "Max trades per day",
+   "default": 3,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 13.72,
+  "slippage_measured": true,
+  "ref_lot": 67.5404
+ },
+ "capital": {
+  "kind": "Full option-selling margin",
+  "per_lot": 140000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

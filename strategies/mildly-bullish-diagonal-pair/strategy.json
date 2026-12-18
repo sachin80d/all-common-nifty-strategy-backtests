@@ -1,0 +1,134 @@
+{
+ "id": "mildly-bullish-diagonal-pair",
+ "name": "Mildly bullish diagonal pair",
+ "description": "Each month shorts a NIFTY put 1% below and a call 2% above the market, buying next-month options as cover, closing a side if NIFTY breaks its stop.",
+ "category": "positional_options",
+ "category_label": "Option selling · positional",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "medium",
+ "aliases": [
+  "double diagonal nifty",
+  "4 legged neutral to bullish"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "EXPIRY_CYCLE",
+   "label": "Expiry cycle",
+   "default": "monthly",
+   "type": "select",
+   "options": [
+    "monthly",
+    "weekly"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "09:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_DTE",
+   "label": "Entry DTE",
+   "default": 28,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "MIN_DTE",
+   "label": "Min DTE",
+   "default": 4,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "PUT_OTM_PCT",
+   "label": "Put OTM %",
+   "default": 1.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "PUT_DIAG_GAP_PTS",
+   "label": "Put diag gap points",
+   "default": 100,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "CALL_OTM_PCT",
+   "label": "Call OTM %",
+   "default": 2.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "LOWER_STOP_PCT",
+   "label": "Lower stop %",
+   "default": 2.25,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "UPPER_STOP_PCT",
+   "label": "Upper stop %",
+   "default": 3.75,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "STOP_EXITS",
+   "label": "Stop exits",
+   "default": "side",
+   "type": "select",
+   "options": [
+    "side",
+    "all"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "EXIT_DTE",
+   "label": "Exit DTE",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 57.61,
+  "slippage_measured": true,
+  "ref_lot": 68.0769
+ },
+ "capital": {
+  "kind": "Hedged option-selling margin",
+  "per_lot": 65000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

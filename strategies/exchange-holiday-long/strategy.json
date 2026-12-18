@@ -1,0 +1,63 @@
+{
+ "id": "exchange-holiday-long",
+ "name": "Exchange-holiday long",
+ "description": "Buys NIFTY futures at the close before each exchange holiday and sells at the close of the first session after it.",
+ "category": "calendar_seasonality",
+ "category_label": "Calendar & seasonality",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "pre-holiday effect",
+  "post-holiday effect",
+  "new year effect",
+  "religious holiday anomaly"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "VARIANT",
+   "label": "Variant",
+   "default": "post_holiday",
+   "type": "select",
+   "options": [
+    "post_holiday",
+    "pre_holiday",
+    "new_year"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "MAX_HOLIDAY_WEEKDAYS",
+   "label": "Max holiday weekdays",
+   "default": 2,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 148.08,
+  "slippage_measured": true,
+  "ref_lot": 67.6667
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

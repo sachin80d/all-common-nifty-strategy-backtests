@@ -1,0 +1,133 @@
+{
+ "id": "keltner-break-midline-exit",
+ "name": "Keltner break, midline exit",
+ "description": "Trades a fresh 15-minute close outside a Keltner Channel on NIFTY futures, only on the 200 EMA's side, and exits on a close back through the midline.",
+ "category": "directional_futures",
+ "category_label": "Futures · technical",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "keltner breakout"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "BAR_MINUTES",
+   "label": "Bar minutes",
+   "default": 15,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "KC_EMA",
+   "label": "Kc EMA",
+   "default": 20,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "KC_ATR",
+   "label": "Kc ATR",
+   "default": 10,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "KC_ATR_MULT",
+   "label": "Kc ATR mult",
+   "default": 2.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "TREND_FILTER",
+   "label": "Trend filter",
+   "default": true,
+   "type": "bool",
+   "advanced": false
+  },
+  {
+   "name": "TREND_EMA",
+   "label": "Trend EMA",
+   "default": 200,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_MODE",
+   "label": "Exit mode",
+   "default": "midband",
+   "type": "select",
+   "options": [
+    "midband",
+    "opposite"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "MODE",
+   "label": "Mode",
+   "default": "positional",
+   "type": "select",
+   "options": [
+    "positional",
+    "intraday"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "LAST_ENTRY",
+   "label": "Last entry",
+   "default": "14:45",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "ROLL_TIME",
+   "label": "Roll time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "WARMUP_DAYS",
+   "label": "Warmup days",
+   "default": 20,
+   "type": "int",
+   "advanced": true
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 98.16,
+  "slippage_measured": true,
+  "ref_lot": 67.3308
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

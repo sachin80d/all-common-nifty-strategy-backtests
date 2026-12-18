@@ -1,0 +1,93 @@
+{
+ "id": "us-data-night-straddle",
+ "name": "US data-night straddle",
+ "description": "Buys a NIFTY ATM straddle at 15:25 the session before a US CPI release or Fed rate decision and sells it at 09:30 the next morning.",
+ "category": "event",
+ "category_label": "Events & results",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "fed night straddle",
+  "cpi gap trade"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "CPI_DATES",
+   "label": "Cpi dates",
+   "default": "2025-10-24,2025-12-18,2026-01-13,2026-02-13,2026-03-11,2026-04-10,2026-05-12,2026-06-10,2026-07-14,2026-08-12,2026-09-11",
+   "type": "text",
+   "advanced": false
+  },
+  {
+   "name": "FOMC_DATES",
+   "label": "Fomc dates",
+   "default": "2025-10-29,2025-12-10,2026-01-28,2026-03-18,2026-04-29,2026-06-17,2026-07-29,2026-09-16",
+   "type": "text",
+   "advanced": false
+  },
+  {
+   "name": "EVENTS",
+   "label": "Events",
+   "default": "both",
+   "type": "select",
+   "options": [
+    "both",
+    "cpi",
+    "fomc"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "MODE",
+   "label": "Mode",
+   "default": "events",
+   "type": "select",
+   "options": [
+    "events",
+    "compare"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "15:25",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "09:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 6.83,
+  "slippage_measured": true,
+  "ref_lot": 67.1053
+ },
+ "capital": {
+  "kind": "Premium only",
+  "per_lot": 37606,
+  "basis": "peak premium the strategy had deployed at once"
+ },
+ "notes": []
+}

@@ -1,0 +1,84 @@
+{
+ "id": "zero-lag-average-flip",
+ "name": "Zero-lag average flip",
+ "description": "Always holds one NIFTY futures lot on 15-minute bars: long when a zero-lag EMA is above a 69-bar EMA, short when below, flipping on each cross.",
+ "category": "directional_futures",
+ "category_label": "Futures · technical",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "ehlers zero lag EMA",
+  "ZLEMA"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "LENGTH",
+   "label": "Length",
+   "default": 69,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "GAIN_LIMIT",
+   "label": "Gain limit",
+   "default": 22,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "BAR_MINUTES",
+   "label": "Bar minutes",
+   "default": 15,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "STOP_POINTS",
+   "label": "Stop points",
+   "default": 0,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ROLL_TIME",
+   "label": "Roll time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "WARMUP_DAYS",
+   "label": "Warmup days",
+   "default": 20,
+   "type": "int",
+   "advanced": true
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 135.6,
+  "slippage_measured": true,
+  "ref_lot": 67.5862
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

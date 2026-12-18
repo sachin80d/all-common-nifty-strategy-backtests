@@ -1,0 +1,160 @@
+{
+ "id": "nine-twentyone-ema-scalp-filtered",
+ "name": "Filtered EMA 9/21 scalp",
+ "description": "Scalps 9/21 EMA crosses on 3-minute NIFTY futures, filtered for trend, volume and chop; books half at 1.5 times the risk and the rest at 2.5.",
+ "category": "directional_futures",
+ "category_label": "Futures · technical",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "medium",
+ "aliases": [
+  "9 21 EMA scalping"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "FAST",
+   "label": "Fast",
+   "default": 9,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SLOW",
+   "label": "Slow",
+   "default": 21,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "BAR_MINUTES",
+   "label": "Bar minutes",
+   "default": 3,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "VOL_BARS",
+   "label": "Vol bars",
+   "default": 3,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "CHOP_BARS",
+   "label": "Chop bars",
+   "default": 4,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "CHOP_PCT",
+   "label": "Chop %",
+   "default": 0.2,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "MAX_DIST_PCT",
+   "label": "Max dist %",
+   "default": 0.15,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "WIDE_MULT",
+   "label": "Wide mult",
+   "default": 2.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "T1_R",
+   "label": "T1 r",
+   "default": 1.5,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "T2_R",
+   "label": "T2 r",
+   "default": 2.5,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "NO_ENTRY_OPEN_TO",
+   "label": "No entry open to",
+   "default": "09:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "NO_ENTRY_FROM",
+   "label": "No entry from",
+   "default": "11:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "NO_ENTRY_TO",
+   "label": "No entry to",
+   "default": "13:00",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LAST_ENTRY",
+   "label": "Last entry",
+   "default": "14:45",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "SKIP_EXPIRY_DAY",
+   "label": "Skip expiry day",
+   "default": true,
+   "type": "bool",
+   "advanced": false
+  },
+  {
+   "name": "LOTS_PER_HALF",
+   "label": "Lots per half",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "WARMUP_DAYS",
+   "label": "Warmup days",
+   "default": 5,
+   "type": "int",
+   "advanced": true
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 97.37,
+  "slippage_measured": true,
+  "ref_lot": 66.6854
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

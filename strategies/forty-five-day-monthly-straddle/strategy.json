@@ -1,0 +1,105 @@
+{
+ "id": "forty-five-day-monthly-straddle",
+ "name": "45-day monthly straddle",
+ "description": "Shorts the NIFTY monthly ATM straddle roughly 45 days from expiry; exits at half the credit as profit, a loss equal to the credit, or 21 days before expiry.",
+ "category": "positional_options",
+ "category_label": "Option selling · positional",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "45 DTE straddle",
+  "tastytrade-style straddle NIFTY"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "15:00",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_DTE",
+   "label": "Entry DTE",
+   "default": 45,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "DTE_WINDOW",
+   "label": "DTE window",
+   "default": 3,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "PROFIT_PCT",
+   "label": "Profit %",
+   "default": 50,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LOSS_PCT",
+   "label": "Loss %",
+   "default": 100,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_DTE",
+   "label": "Exit DTE",
+   "default": 21,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:00",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LATE_ENTRY_FALLBACK",
+   "label": "Late entry fallback",
+   "default": true,
+   "type": "bool",
+   "advanced": true
+  },
+  {
+   "name": "FALLBACK_MIN_DTE",
+   "label": "Fallback min DTE",
+   "default": 5,
+   "type": "int",
+   "advanced": true
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 197.26,
+  "slippage_measured": true,
+  "ref_lot": 68.0769
+ },
+ "capital": {
+  "kind": "Full option-selling margin",
+  "per_lot": 140000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

@@ -1,0 +1,111 @@
+{
+ "id": "no-upside-risk-lizard",
+ "name": "No-upside-risk lizard",
+ "description": "About two weeks before NIFTY monthly expiry, sells a put plus a call spread with total credit at least the spread's width, so a rally cannot lose at expiry.",
+ "category": "positional_options",
+ "category_label": "Option selling · positional",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "jade lizard"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "09:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_DTE",
+   "label": "Entry DTE",
+   "default": 14,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "PUT_DELTA",
+   "label": "Put delta",
+   "default": 0.2,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "CALL_DELTA",
+   "label": "Call delta",
+   "default": 0.3,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "MIN_CALL_WIDTH",
+   "label": "Min call width",
+   "default": 100,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "MAX_CALL_WIDTH",
+   "label": "Max call width",
+   "default": 300,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "TARGET_PCT",
+   "label": "Target %",
+   "default": 50,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "STOP_X_CREDIT",
+   "label": "Stop x credit",
+   "default": 2.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_DTE",
+   "label": "Exit DTE",
+   "default": 2,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 34.12,
+  "slippage_measured": true,
+  "ref_lot": 65.0
+ },
+ "capital": {
+  "kind": "Full option-selling margin",
+  "per_lot": 140000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

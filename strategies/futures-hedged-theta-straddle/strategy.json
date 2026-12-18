@@ -1,0 +1,84 @@
+{
+ "id": "futures-hedged-theta-straddle",
+ "name": "Futures-hedged theta straddle",
+ "description": "Three sessions before weekly expiry, shorts a 4-lot NIFTY ATM straddle and keeps it near delta-neutral with futures until expiry; stop at half the credit.",
+ "category": "positional_options",
+ "category_label": "Option selling · positional",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "high",
+ "aliases": [
+  "delta hedged short straddle",
+  "short gamma futures hedge"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_SESSIONS_BEFORE_EXPIRY",
+   "label": "Entry sessions before expiry",
+   "default": 3,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "15:00",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "DELTA_BAND_LOTS",
+   "label": "Delta band lots",
+   "default": 1.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "CHECK_MIN",
+   "label": "Check min",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "MTM_SL_PCT",
+   "label": "MTM SL %",
+   "default": 50,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 4,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 117.05,
+  "slippage_measured": true,
+  "ref_lot": 67.9301
+ },
+ "capital": {
+  "kind": "Futures and options margin",
+  "per_lot": 200000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

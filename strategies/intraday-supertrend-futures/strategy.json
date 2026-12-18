@@ -1,0 +1,99 @@
+{
+ "id": "intraday-supertrend-futures",
+ "name": "Supertrend futures day trade",
+ "description": "Goes long one NIFTY futures lot on a 5-minute close above Supertrend(10, 3) and exits on a close back under it, flat by the end of each session.",
+ "category": "directional_futures",
+ "category_label": "Futures · technical",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "supertrend 10 3",
+  "supertrend intraday",
+  "Always-in Supertrend(5,1) stop-and-reverse on 1-min bars"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "ATR_PERIOD",
+   "label": "ATR period",
+   "default": 10,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "MULTIPLIER",
+   "label": "Multiplier",
+   "default": 3.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "BAR_MINUTES",
+   "label": "Bar minutes",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "DIRECTION",
+   "label": "Direction",
+   "default": "long_only",
+   "type": "text",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_FROM",
+   "label": "Entry from",
+   "default": "09:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TO",
+   "label": "Entry to",
+   "default": "15:00",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "WARMUP_DAYS",
+   "label": "Warmup days",
+   "default": 10,
+   "type": "int",
+   "advanced": true
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 106.6,
+  "slippage_measured": true,
+  "ref_lot": 67.7564
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

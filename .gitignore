@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.env
+.venv/
+venv*/
+strategies/data_cache/
+strategies/*/data_cache*.csv
+strategies/*/trade_logs/*_validation_*.csv
+strategies/*/trade_logs/*_smoke.csv
+strategies/*/trade_logs/*.log
+.vercel/

@@ -1,0 +1,84 @@
+{
+ "id": "daily-filtered-125m-supertrend",
+ "name": "Daily-filtered 125-min Supertrend",
+ "description": "With the daily Supertrend bullish, buys NIFTY futures when the 125-minute Supertrend turns bullish and price clears that bar's high; exits at its low or on a bearish flip.",
+ "category": "directional_futures",
+ "category_label": "Futures · technical",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "supertrend MTF",
+  "daily + 125 min supertrend"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "ATR_PERIOD",
+   "label": "ATR period",
+   "default": 14,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "MULTIPLIER",
+   "label": "Multiplier",
+   "default": 2.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "BAR_MINUTES",
+   "label": "Bar minutes",
+   "default": 125,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_WINDOW_BARS",
+   "label": "Entry window bars",
+   "default": 3,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ROLL_TIME",
+   "label": "Roll time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "WARMUP_DAYS",
+   "label": "Warmup days",
+   "default": 40,
+   "type": "int",
+   "advanced": true
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 84.73,
+  "slippage_measured": true,
+  "ref_lot": 68.75
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

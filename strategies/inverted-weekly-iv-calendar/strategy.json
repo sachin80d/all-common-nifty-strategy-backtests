@@ -1,0 +1,98 @@
+{
+ "id": "inverted-weekly-iv-calendar",
+ "name": "Inverted weekly IV calendar",
+ "description": "When the nearest NIFTY weekly's ATM IV is 10%+ above the next weekly's, shorts the near ATM straddle and buys the next one at the same strike, closing as IVs normalise.",
+ "category": "market_structure",
+ "category_label": "OI · PCR · VIX signals",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "medium",
+ "aliases": [
+  "term structure inversion",
+  "event kink calendar"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "RATIO_ENTRY",
+   "label": "Ratio entry",
+   "default": 1.1,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "RATIO_EXIT",
+   "label": "Ratio exit",
+   "default": 1.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "MIN_NEAR_SESSIONS",
+   "label": "Min near sessions",
+   "default": 2,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "STOP_PCT",
+   "label": "Stop %",
+   "default": 50,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_CHECK_TIME",
+   "label": "Exit check time",
+   "default": "15:10",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_SESSIONS_BEFORE",
+   "label": "Exit sessions before",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 0.0,
+  "slippage_measured": true,
+  "ref_lot": 65.0
+ },
+ "capital": {
+  "kind": "Hedged option-selling margin",
+  "per_lot": 65000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

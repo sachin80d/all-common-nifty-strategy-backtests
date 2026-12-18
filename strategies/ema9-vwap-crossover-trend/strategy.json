@@ -1,0 +1,128 @@
+{
+ "id": "ema9-vwap-crossover-trend",
+ "name": "EMA-9 VWAP crossover",
+ "description": "Trades NIFTY futures when the 9 EMA crosses session VWAP on 5-minute bars, with the 21 EMA in agreement and VWAP sloping; ATR stop, target at twice the risk.",
+ "category": "directional_futures",
+ "category_label": "Futures · technical",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "9 EMA VWAP",
+  "EMA VWAP crossover",
+  "9EMA x VWAP crossover on NIFTY, buy 1-strike ITM CE/PE, 8% premium target, flip on opposite cross",
+  "ema 9 vwap itm option signals"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "BAR_MINUTES",
+   "label": "Bar minutes",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "FAST",
+   "label": "Fast",
+   "default": 9,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SLOW",
+   "label": "Slow",
+   "default": 21,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SLOPE_BARS",
+   "label": "Slope bars",
+   "default": 3,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "VWAP_FLAT_PCT",
+   "label": "VWAP flat %",
+   "default": 0.01,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "ATR_PERIOD",
+   "label": "ATR period",
+   "default": 14,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ATR_MULT",
+   "label": "ATR mult",
+   "default": 1.5,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "RR",
+   "label": "Rr",
+   "default": 2.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_FROM",
+   "label": "Entry from",
+   "default": "09:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LAST_ENTRY",
+   "label": "Last entry",
+   "default": "14:45",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "SQUARE_OFF",
+   "label": "Square off",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "WARMUP_DAYS",
+   "label": "Warmup days",
+   "default": 5,
+   "type": "int",
+   "advanced": true
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 93.12,
+  "slippage_measured": true,
+  "ref_lot": 67.1898
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

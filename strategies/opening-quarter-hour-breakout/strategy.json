@@ -1,0 +1,73 @@
+{
+ "id": "opening-quarter-hour-breakout",
+ "name": "Opening quarter-hour breakout",
+ "description": "Takes the first break of the NIFTY futures 09:15–09:30 high or low, protected by a 0.5% stop, and closes out at 15:15 if still open.",
+ "category": "directional_futures",
+ "category_label": "Futures · technical",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "ORB 15",
+  "opening range breakout 9:15-9:30",
+  "first 15 min high low breakout",
+  "first hour high low breakout",
+  "first 15 minute candle breakout"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "OR_MINUTES",
+   "label": "Or minutes",
+   "default": 15,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "STOP_PCT",
+   "label": "Stop %",
+   "default": 0.5,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_UNTIL",
+   "label": "Entry until",
+   "default": "14:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 49.78,
+  "slippage_measured": true,
+  "ref_lot": 67.449
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

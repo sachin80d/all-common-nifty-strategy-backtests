@@ -1,0 +1,84 @@
+{
+ "id": "vwap-cross-with-yesterdays-bias",
+ "name": "VWAP cross with yesterday's bias",
+ "description": "Trades NIFTY futures when a 15-minute candle crosses today's VWAP in the same direction as yesterday's VWAP bias; 0.10% stop, 0.15% target.",
+ "category": "directional_futures",
+ "category_label": "Futures · technical",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "vwap crossover intraday",
+  "vwap strategy nifty futures"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "BAR_MINUTES",
+   "label": "Bar minutes",
+   "default": 15,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_WINDOW_BARS",
+   "label": "Entry window bars",
+   "default": 2,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SL_PCT",
+   "label": "SL %",
+   "default": 0.1,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "TGT_PCT",
+   "label": "Tgt %",
+   "default": 0.15,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "LAST_ENTRY",
+   "label": "Last entry",
+   "default": "14:45",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "SQUARE_OFF",
+   "label": "Square off",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 55.44,
+  "slippage_measured": true,
+  "ref_lot": 67.4157
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

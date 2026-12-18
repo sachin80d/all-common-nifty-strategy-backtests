@@ -1,0 +1,76 @@
+{
+ "id": "rsi-signal-line-cross",
+ "name": "RSI signal-line cross",
+ "description": "Buys two NIFTY futures lots at the next open when daily RSI(14) crosses above its 9-day EMA, and exits when it crosses back under.",
+ "category": "directional_futures",
+ "category_label": "Futures · technical",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "RSI signal line crossover"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "RSI_PERIOD",
+   "label": "RSI period",
+   "default": 14,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SMOOTHING",
+   "label": "Smoothing",
+   "default": 9,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ATR_PERIOD",
+   "label": "ATR period",
+   "default": 14,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ATR_MULT",
+   "label": "ATR mult",
+   "default": 2.5,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "ROLL_TIME",
+   "label": "Roll time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 2,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 376.77,
+  "slippage_measured": true,
+  "ref_lot": 67.9167
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

@@ -1,0 +1,139 @@
+{
+ "id": "ema-trend-volume-burst-buy",
+ "name": "EMA trend volume-burst buy",
+ "description": "Buys the NIFTY ATM call or put when 5-minute futures show an EMA 20/50 trend, a breakout, a volume spike and strong RSI; risks ₹500 for ₹1,000.",
+ "category": "option_buying",
+ "category_label": "Option buying",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "momentum breakout algo-options-platform"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "BAR_MINUTES",
+   "label": "Bar minutes",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EMA_FAST",
+   "label": "EMA fast",
+   "default": 20,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EMA_SLOW",
+   "label": "EMA slow",
+   "default": 50,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LOOKBACK",
+   "label": "Lookback",
+   "default": 12,
+   "type": "int",
+   "advanced": true
+  },
+  {
+   "name": "NEAR_HIGH_PCT",
+   "label": "Near high %",
+   "default": 99.8,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "VOL_MULT",
+   "label": "Vol mult",
+   "default": 1.4,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "VOL_AVG_BARS",
+   "label": "Vol avg bars",
+   "default": 20,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "RSI_LONG",
+   "label": "RSI long",
+   "default": 58,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "STOP_RS",
+   "label": "Stop rs",
+   "default": 500,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "TARGET_R",
+   "label": "Target r",
+   "default": 2.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "DAILY_STOP_RS",
+   "label": "Daily stop rs",
+   "default": 1000,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "MAX_TRADES",
+   "label": "Max trades",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LAST_ENTRY",
+   "label": "Last entry",
+   "default": "14:45",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:14",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 6.25,
+  "slippage_measured": true,
+  "ref_lot": 67.5575
+ },
+ "capital": {
+  "kind": "Premium only",
+  "per_lot": 20390,
+  "basis": "peak premium the strategy had deployed at once"
+ },
+ "notes": []
+}

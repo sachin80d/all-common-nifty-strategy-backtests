@@ -1,0 +1,123 @@
+{
+ "id": "uneven-wing-credit-call-fly",
+ "name": "Uneven-wing credit call fly",
+ "description": "Two sessions before NIFTY weekly expiry, opens a call butterfly with one narrow and one wide wing for a net credit, held to expiry with a stop at half the maximum loss.",
+ "category": "positional_options",
+ "category_label": "Option selling · positional",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "medium",
+ "aliases": [
+  "BWB",
+  "skip-strike butterfly"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "SIDE",
+   "label": "Side",
+   "default": "call",
+   "type": "select",
+   "options": [
+    "call",
+    "put"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "15:00",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_DTE_TRADING_DAYS",
+   "label": "Entry DTE trading days",
+   "default": 2,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "NARROW_WING",
+   "label": "Narrow wing",
+   "default": 200,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "WIDE_WING",
+   "label": "Wide wing",
+   "default": 300,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "MIN_CREDIT",
+   "label": "Min credit",
+   "default": 0.5,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "MAX_SHIFT_STRIKES",
+   "label": "Max shift strikes",
+   "default": 12,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "MIN_ATM_IV",
+   "label": "Min ATM IV",
+   "default": 9.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "STOP_PCT_OF_MAX_LOSS",
+   "label": "Stop % of max loss",
+   "default": 50,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EVENT_DATES",
+   "label": "Event dates",
+   "default": "2025-10-01,2025-12-05,2026-02-01,2026-02-06,2026-04-08,2026-06-05,2026-08-05,2026-10-07",
+   "type": "text",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 0.0,
+  "slippage_measured": true,
+  "ref_lot": 65.0
+ },
+ "capital": {
+  "kind": "Hedged option-selling margin",
+  "per_lot": 65000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

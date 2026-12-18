@@ -1,0 +1,93 @@
+{
+ "id": "pcr-band-breakout-futures",
+ "name": "PCR band breakout futures",
+ "description": "Trades NIFTY futures when the daily put-call OI ratio breaks out of its own Bollinger Bands: long above, short below, flat when it reverts to average.",
+ "category": "market_structure",
+ "category_label": "OI · PCR · VIX signals",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "WINDOW",
+   "label": "Window",
+   "default": 20,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "BAND_SIGMA",
+   "label": "Band sigma",
+   "default": 1.5,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "STOP_PCT",
+   "label": "Stop %",
+   "default": 1.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "DIRECTION",
+   "label": "Direction",
+   "default": "both",
+   "type": "select",
+   "options": [
+    "both",
+    "long_only",
+    "short_only"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "SIGNAL_TIME",
+   "label": "Signal time",
+   "default": "15:20",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "09:20",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "ROLL_TIME",
+   "label": "Roll time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 152.26,
+  "slippage_measured": true,
+  "ref_lot": 67.5
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

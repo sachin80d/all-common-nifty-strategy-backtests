@@ -1,0 +1,104 @@
+{
+ "id": "straddle-stop-flip-long",
+ "name": "Straddle stop flips long",
+ "description": "Shorts the NIFTY ATM straddle at 09:20; when a leg's stop triggers, buys an option of that type to follow the move. Everything closes at 15:15.",
+ "category": "intraday_option_selling",
+ "category_label": "Option selling · intraday",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "medium",
+ "aliases": [
+  "RE ASAP reverse",
+  "RE COST reverse",
+  "SL and reverse straddle",
+  "buy the breakout leg"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "09:20",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "SHORT_SL_PCT",
+   "label": "Short SL %",
+   "default": 30,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "REVERSE_MODE",
+   "label": "Reverse mode",
+   "default": "REVERSE_ASAP",
+   "type": "select",
+   "options": [
+    "REVERSE_ASAP",
+    "REVERSE_COST"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "LONG_SL_PCT",
+   "label": "Long SL %",
+   "default": 20,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LONG_TARGET_PCT",
+   "label": "Long target %",
+   "default": 0,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "MAX_REVERSALS",
+   "label": "Max reversals",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "NO_REVERSE_AFTER",
+   "label": "No reverse after",
+   "default": "14:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 25.79,
+  "slippage_measured": true,
+  "ref_lot": 67.4734
+ },
+ "capital": {
+  "kind": "Full option-selling margin",
+  "per_lot": 140000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

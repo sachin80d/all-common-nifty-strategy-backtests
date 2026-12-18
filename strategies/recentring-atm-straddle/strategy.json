@@ -1,0 +1,74 @@
+{
+ "id": "recentring-atm-straddle",
+ "name": "Re-centring ATM straddle",
+ "description": "Shorts the NIFTY ATM straddle at 10:00 and moves it to the new ATM strike after every 0.4% index move, allowing three straddles a day, all closed at 15:15.",
+ "category": "intraday_option_selling",
+ "category_label": "Option selling · intraday",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "medium",
+ "aliases": [
+  "rolling straddle",
+  "auto straddle",
+  "re-centring straddle",
+  "930 rolling straddle",
+  "10:00 ATM short straddle that is rolled to the new ATM whenever spot moves 0.4% from the last reference, max 3 straddles/day",
+  "intraday rolling straddle"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "10:00",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "ROLL_TRIGGER_PCT",
+   "label": "Roll trigger %",
+   "default": 0.4,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "MAX_STRADDLES",
+   "label": "Max straddles",
+   "default": 3,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 7.61,
+  "slippage_measured": true,
+  "ref_lot": 67.0123
+ },
+ "capital": {
+  "kind": "Full option-selling margin",
+  "per_lot": 140000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

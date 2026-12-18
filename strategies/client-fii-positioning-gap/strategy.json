@@ -1,0 +1,105 @@
+{
+ "id": "client-fii-positioning-gap",
+ "name": "Client-FII positioning gap",
+ "description": "Trades NIFTY futures against retail when clients and FIIs hold opposite extreme index-futures long-short ratios for three sessions, exiting when the gap closes.",
+ "category": "market_structure",
+ "category_label": "OI · PCR · VIX signals",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "retail long short ratio contrarian",
+  "participant oi divergence"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "CLIENT_HI",
+   "label": "Client hi",
+   "default": 2.5,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "FII_LO",
+   "label": "Fii lo",
+   "default": 0.4,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "CLIENT_LO",
+   "label": "Client lo",
+   "default": 0.6,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "FII_HI",
+   "label": "Fii hi",
+   "default": 1.5,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "CONFIRM_DAYS",
+   "label": "Confirm days",
+   "default": 3,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ATR_N",
+   "label": "ATR n",
+   "default": 14,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ATR_MULT",
+   "label": "ATR mult",
+   "default": 1.5,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "09:20",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 152.24,
+  "slippage_measured": true,
+  "ref_lot": 66.1111
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

@@ -1,0 +1,109 @@
+{
+ "id": "thirty-minute-range-vwap-gate",
+ "name": "30-min range break, VWAP gate",
+ "description": "Trades a 5-minute close beyond NIFTY futures' first 30-minute range, only on wide-range days and with VWAP agreeing; target twice the risk.",
+ "category": "directional_futures",
+ "category_label": "Futures · technical",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "30 min ORB",
+  "volatility filtered ORB"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "OR_END",
+   "label": "Or end",
+   "default": "09:45",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "MIN_OR_WIDTH_PTS",
+   "label": "Min or width points",
+   "default": 40,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "BAR_MINUTES",
+   "label": "Bar minutes",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_CUTOFF",
+   "label": "Entry cutoff",
+   "default": "13:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "SQUARE_OFF",
+   "label": "Square off",
+   "default": "14:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "STOP_AT",
+   "label": "Stop at",
+   "default": "opposite",
+   "type": "select",
+   "options": [
+    "opposite",
+    "mid"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "TARGET_R",
+   "label": "Target r",
+   "default": 2.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "CAPITAL",
+   "label": "Capital",
+   "default": 0,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "RISK_PCT",
+   "label": "Risk %",
+   "default": 1.0,
+   "type": "float",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 125.54,
+  "slippage_measured": true,
+  "ref_lot": 67.5
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

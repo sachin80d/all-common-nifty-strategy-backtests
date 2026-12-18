@@ -1,0 +1,92 @@
+{
+ "id": "first-candle-break-atm-buy",
+ "name": "First-candle break option buy",
+ "description": "Buys the NIFTY ATM call on a break above the opening 5-minute candle, or the ATM put on a break below, with a 30-point stop and 60-point target.",
+ "category": "option_buying",
+ "category_label": "Option buying",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "first candle breakout",
+  "5 min opening candle break",
+  "9:20 candle break"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "CANDLE_MINUTES",
+   "label": "Candle minutes",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SL_INDEX_PTS",
+   "label": "SL index points",
+   "default": 30,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "TARGET_RR",
+   "label": "Target rr",
+   "default": 2.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "GAP_ONLY",
+   "label": "Gap only",
+   "default": false,
+   "type": "bool",
+   "advanced": false
+  },
+  {
+   "name": "GAP_MIN_PCT",
+   "label": "Gap min %",
+   "default": 0.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "LAST_ENTRY",
+   "label": "Last entry",
+   "default": "14:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 7.31,
+  "slippage_measured": true,
+  "ref_lot": 67.439
+ },
+ "capital": {
+  "kind": "Premium only",
+  "per_lot": 21320,
+  "basis": "peak premium the strategy had deployed at once"
+ },
+ "notes": []
+}

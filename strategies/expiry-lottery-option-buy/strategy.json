@@ -1,0 +1,88 @@
+{
+ "id": "expiry-lottery-option-buy",
+ "name": "Expiry lottery option buy",
+ "description": "On NIFTY expiry-day afternoons, buys a call or put priced at ₹10 or less when the morning range gives way, targeting five times the cost or letting it expire.",
+ "category": "expiry_day",
+ "category_label": "Expiry day",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "zero to hero",
+  "hero zero",
+  "gamma blast buy",
+  "Expiry-day 'zero to hero' cheap OTM option buy (premium < Rs 5)",
+  "zero hero",
+  "expiry day lottery buying"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_START",
+   "label": "Entry start",
+   "default": "14:00",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_END",
+   "label": "Entry end",
+   "default": "14:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "MAX_PREMIUM",
+   "label": "Max premium",
+   "default": 10.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "TARGET_MULTIPLE",
+   "label": "Target multiple",
+   "default": 5.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "STOP_PCT",
+   "label": "Stop %",
+   "default": 0,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:25",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 2,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 1.92,
+  "slippage_measured": true,
+  "ref_lot": 68.1579
+ },
+ "capital": {
+  "kind": "Premium only",
+  "per_lot": 1492,
+  "basis": "peak premium the strategy had deployed at once"
+ },
+ "notes": []
+}

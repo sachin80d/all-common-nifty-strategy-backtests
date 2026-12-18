@@ -1,0 +1,124 @@
+{
+ "id": "renko-brick-ema-stack",
+ "name": "Renko brick EMA stack",
+ "description": "Builds 12.5-point Renko bricks on NIFTY futures and enters when a brick clears a 5/21/44 EMA stack, exiting two bricks back or on a reversal brick.",
+ "category": "directional_futures",
+ "category_label": "Futures · technical",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "medium",
+ "aliases": [
+  "renko EMA",
+  "renko 9 21",
+  "Renko (12.5-pt bricks) with EMA9/EMA21 on brick closes: fresh entries beyond both EMAs, pullback re-entries, stop at previous brick, exit on 1.5R then opposite brick"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "BOX_MODE",
+   "label": "Box mode",
+   "default": "points",
+   "type": "select",
+   "options": [
+    "points",
+    "pct"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "BOX_POINTS",
+   "label": "Box points",
+   "default": 12.5,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "BOX_PCT",
+   "label": "Box %",
+   "default": 0.05,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "EMA_FAST",
+   "label": "EMA fast",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EMA_MID",
+   "label": "EMA mid",
+   "default": 21,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EMA_SLOW",
+   "label": "EMA slow",
+   "default": 44,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "RR_COLOUR_EXIT",
+   "label": "Rr colour exit",
+   "default": 1.5,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_FROM",
+   "label": "Entry from",
+   "default": "09:20",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LAST_ENTRY",
+   "label": "Last entry",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "SQUARE_OFF",
+   "label": "Square off",
+   "default": "15:20",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "WARMUP_DAYS",
+   "label": "Warmup days",
+   "default": 7,
+   "type": "int",
+   "advanced": true
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 71.73,
+  "slippage_measured": true,
+  "ref_lot": 66.68
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

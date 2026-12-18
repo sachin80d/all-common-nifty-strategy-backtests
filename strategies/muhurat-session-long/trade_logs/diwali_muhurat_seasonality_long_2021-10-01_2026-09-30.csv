@@ -1,0 +1,4 @@
+date,entry_time,exit_time,side,entry_px,exit_px,exit_reason,qty,orders,muhurat_source,gross_pnl,slippage,brokerage,taxes,net_pnl,margin
+2021-11-03,2021-11-03 15:29:00,2021-11-04 21:27:00,long,17855.1,17916.7,Muhurat close,65,2,F1 lake,4004.0,175.45,47.2,197.29,3584.06,139270
+2022-10-21,2022-10-21 15:29:00,2022-10-24 19:16:00,long,17574.1,17736.0,Muhurat close,65,2,F1 lake,10523.5,175.45,47.2,195.0,10105.85,137078
+2025-10-20,2025-10-20 15:29:00,2025-10-21 14:44:00,long,25930.2,25912.8,Muhurat close,65,2,spot + basis,-1131.0,175.45,47.2,447.32,-1800.97,202256

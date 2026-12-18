@@ -1,0 +1,109 @@
+{
+ "id": "rollover-consensus-series-trade",
+ "name": "Rollover consensus series trade",
+ "description": "At each monthly futures expiry, checks rollover percentage, roll cost and the series trend; when all three point the same way, trades NIFTY futures that way for the next series.",
+ "category": "market_structure",
+ "category_label": "OI · PCR · VIX signals",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "medium",
+ "aliases": [
+  "rollover analysis",
+  "high rollover bullish",
+  "rollover cost",
+  "Series rollover signal: rollover % vs 3-month avg + cost of carry + price/OI -> next-series bias",
+  "long rollover",
+  "short rollover"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "AVG_SERIES",
+   "label": "Avg series",
+   "default": 3,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "HIGH_MARGIN_PTS",
+   "label": "High margin points",
+   "default": 5.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "MEASURE_DAYS_BEFORE",
+   "label": "Measure days before",
+   "default": 0,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "NEED_ROLL_COST",
+   "label": "Need roll cost",
+   "default": false,
+   "type": "bool",
+   "advanced": false
+  },
+  {
+   "name": "HOLD_SESSIONS",
+   "label": "Hold sessions",
+   "default": 0,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ATR_N",
+   "label": "ATR n",
+   "default": 14,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ATR_MULT",
+   "label": "ATR mult",
+   "default": 2.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "09:20",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 0.0,
+  "slippage_measured": true,
+  "ref_lot": 65.0
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

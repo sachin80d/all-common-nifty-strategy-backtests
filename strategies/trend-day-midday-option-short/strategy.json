@@ -1,0 +1,112 @@
+{
+ "id": "trend-day-midday-option-short",
+ "name": "Trend-day midday option short",
+ "description": "On a wide-range day, if a midday 5-minute bar closes at the day's extreme on the trend side of VWAP, shorts the opposite NIFTY ATM option to go with the trend.",
+ "category": "intraday_option_selling",
+ "category_label": "Option selling · intraday",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "medium",
+ "aliases": [
+  "CPR AI Trend-Day Rider",
+  "Trend-day rider: 11:00-13:30, day range > ATR5 and close in outer 15% on VWAP side -> sell opposite ATM option, VWAP stop"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "WINDOW_START",
+   "label": "Window start",
+   "default": "11:00",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "WINDOW_END",
+   "label": "Window end",
+   "default": "13:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "OUTER_PCT",
+   "label": "Outer %",
+   "default": 15,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "RANGE_ATR_MULT",
+   "label": "Range ATR mult",
+   "default": 1.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "VWAP_CONFLUENCE_ATR",
+   "label": "VWAP confluence ATR",
+   "default": 0.35,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_DELAY_S",
+   "label": "Entry delay s",
+   "default": 120,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "RETRACE_PCT",
+   "label": "Retrace %",
+   "default": 70,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "MAX_LOSS_PER_LOT",
+   "label": "Max loss per lot",
+   "default": 5500,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "BAR_S",
+   "label": "Bar s",
+   "default": 300,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 6.28,
+  "slippage_measured": true,
+  "ref_lot": 68.0357
+ },
+ "capital": {
+  "kind": "Full option-selling margin",
+  "per_lot": 140000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

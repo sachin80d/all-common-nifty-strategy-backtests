@@ -1,0 +1,148 @@
+{
+ "id": "sixteen-delta-monthly-strangle-managed",
+ "name": "16-delta monthly strangle, managed",
+ "description": "Shorts a 16-delta NIFTY monthly strangle about 45 days out; takes profit at 50% of the credit and exits at 21 days to expiry or a loss of twice the credit.",
+ "category": "positional_options",
+ "category_label": "Option selling · positional",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "medium",
+ "aliases": [
+  "tasty strangle nifty",
+  "45 DTE strangle",
+  "1 SD monthly strangle"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "15:00",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_DTE",
+   "label": "Entry DTE",
+   "default": 45,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "DTE_WINDOW",
+   "label": "DTE window",
+   "default": 3,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SHORT_DELTA",
+   "label": "Short delta",
+   "default": 0.16,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "SKIP_VIX_ABOVE",
+   "label": "Skip VIX above",
+   "default": 35,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "TP_PCT",
+   "label": "Target %",
+   "default": 50,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LOSS_MULT",
+   "label": "Loss mult",
+   "default": 2.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "MANAGE_DTE",
+   "label": "Manage DTE",
+   "default": 21,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:00",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "TESTED_DELTA",
+   "label": "Tested delta",
+   "default": 0.35,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "ROLL_TO_DELTA",
+   "label": "Roll to delta",
+   "default": 0.3,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "MAX_ROLLS",
+   "label": "Max rolls",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "CHECK_EVERY",
+   "label": "Check every",
+   "default": "5m",
+   "type": "text",
+   "advanced": false
+  },
+  {
+   "name": "LATE_ENTRY_FALLBACK",
+   "label": "Late entry fallback",
+   "default": true,
+   "type": "bool",
+   "advanced": true
+  },
+  {
+   "name": "FALLBACK_MIN_DTE",
+   "label": "Fallback min DTE",
+   "default": 5,
+   "type": "int",
+   "advanced": true
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 65.75,
+  "slippage_measured": true,
+  "ref_lot": 67.9032
+ },
+ "capital": {
+  "kind": "Full option-selling margin",
+  "per_lot": 140000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

@@ -1,0 +1,101 @@
+{
+ "id": "heikin-ashi-midband-reclaim",
+ "name": "Heikin-Ashi mid-band reclaim",
+ "description": "After a Heikin-Ashi candle tags a Bollinger Band, trades NIFTY futures when the Heikin-Ashi close crosses back over the middle band, held until the opposite signal or a stop.",
+ "category": "directional_futures",
+ "category_label": "Futures · technical",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "heikin ashi bollinger"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "BAR_MINUTES",
+   "label": "Bar minutes",
+   "default": 15,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "BB_PERIOD",
+   "label": "Bb period",
+   "default": 20,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "BB_STD",
+   "label": "Bb std",
+   "default": 2.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "MODE",
+   "label": "Mode",
+   "default": "positional",
+   "type": "select",
+   "options": [
+    "positional",
+    "intraday"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "LAST_ENTRY",
+   "label": "Last entry",
+   "default": "14:45",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "ROLL_TIME",
+   "label": "Roll time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "WARMUP_DAYS",
+   "label": "Warmup days",
+   "default": 10,
+   "type": "int",
+   "advanced": true
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 144.56,
+  "slippage_measured": true,
+  "ref_lot": 67.4051
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

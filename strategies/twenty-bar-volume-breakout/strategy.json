@@ -1,0 +1,122 @@
+{
+ "id": "twenty-bar-volume-breakout",
+ "name": "20-bar volume breakout",
+ "description": "Buys NIFTY futures when a 5-minute candle closes above the prior 20 candles' high on 1.5x normal volume; 1-ATR stop, target twice the risk.",
+ "category": "directional_futures",
+ "category_label": "Futures · technical",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "momentum breakout edge repo"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "BAR_MINUTES",
+   "label": "Bar minutes",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "N",
+   "label": "N",
+   "default": 20,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "VOL_MULT",
+   "label": "Vol mult",
+   "default": 1.5,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "ATR_PERIOD",
+   "label": "ATR period",
+   "default": 14,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "STOP_ATR",
+   "label": "Stop ATR",
+   "default": 1.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "TARGET_R",
+   "label": "Target r",
+   "default": 2.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "DIRECTION",
+   "label": "Direction",
+   "default": "long_only",
+   "type": "select",
+   "options": [
+    "long_only",
+    "both"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_FROM",
+   "label": "Entry from",
+   "default": "09:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TO",
+   "label": "Entry to",
+   "default": "14:45",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "SQUARE_OFF",
+   "label": "Square off",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "WARMUP_DAYS",
+   "label": "Warmup days",
+   "default": 5,
+   "type": "int",
+   "advanced": true
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 83.16,
+  "slippage_measured": true,
+  "ref_lot": 67.6974
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

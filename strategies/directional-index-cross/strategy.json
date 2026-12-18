@@ -1,0 +1,70 @@
+{
+ "id": "directional-index-cross",
+ "name": "Directional index cross",
+ "description": "Trades NIFTY futures on a daily +DI/−DI cross when ADX is 25 or higher, with a signal-candle stop that later trails the prior day.",
+ "category": "directional_futures",
+ "category_label": "Futures · technical",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "DMI crossover",
+  "ADX DI cross"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "ADX_PERIOD",
+   "label": "ADX period",
+   "default": 14,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ADX_MIN",
+   "label": "ADX min",
+   "default": 25.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "TRAIL",
+   "label": "Trail",
+   "default": true,
+   "type": "bool",
+   "advanced": false
+  },
+  {
+   "name": "ROLL_TIME",
+   "label": "Roll time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 300.59,
+  "slippage_measured": true,
+  "ref_lot": 65.0
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

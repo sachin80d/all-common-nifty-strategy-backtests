@@ -1,0 +1,161 @@
+{
+ "id": "volume-confirmed-rsi-vwap-scalp",
+ "name": "Volume-confirmed RSI-VWAP scalp",
+ "description": "Buys the NIFTY ATM call or put when a double-volume 5-minute bar crosses RSI 50 on the matching side of VWAP, taking profit in three parts.",
+ "category": "option_buying",
+ "category_label": "Option buying",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "sfs5 scalping",
+  "vwap rsi option buying"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "VOL_MULT",
+   "label": "Vol mult",
+   "default": 2.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "VOL_AVG_BARS",
+   "label": "Vol avg bars",
+   "default": 20,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "RSI_N",
+   "label": "RSI n",
+   "default": 14,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "VIX_MIN",
+   "label": "VIX min",
+   "default": 12.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "VIX_MAX",
+   "label": "VIX max",
+   "default": 18.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "SL_PCT",
+   "label": "SL %",
+   "default": 27.5,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "T1_PCT",
+   "label": "T1 %",
+   "default": 35,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "T1_SHARE_PCT",
+   "label": "T1 share %",
+   "default": 50,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "T2_PCT",
+   "label": "T2 %",
+   "default": 70,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "T2_SHARE_PCT",
+   "label": "T2 share %",
+   "default": 30,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "MAX_HOLD_MIN",
+   "label": "Max hold min",
+   "default": 45,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_START",
+   "label": "Entry start",
+   "default": "09:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_END",
+   "label": "Entry end",
+   "default": "14:45",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "MAX_TRADES",
+   "label": "Max trades",
+   "default": 4,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "DAILY_LOSS_PCT",
+   "label": "Daily loss %",
+   "default": 4.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "CAPITAL",
+   "label": "Capital",
+   "default": 200000,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 10,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 18.92,
+  "slippage_measured": true,
+  "ref_lot": 65.3704
+ },
+ "capital": {
+  "kind": "Premium only",
+  "per_lot": 205368,
+  "basis": "peak premium the strategy had deployed at once"
+ },
+ "notes": []
+}

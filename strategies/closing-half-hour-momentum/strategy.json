@@ -1,0 +1,70 @@
+{
+ "id": "closing-half-hour-momentum",
+ "name": "Closing half-hour momentum",
+ "description": "Takes its direction from NIFTY's move between yesterday's close and 09:45, then holds futures only during the final 30 minutes of the session.",
+ "category": "directional_futures",
+ "category_label": "Futures · technical",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "first half hour predicts last half hour",
+  "3:15 momentum"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "FIRST_WINDOW_END",
+   "label": "First window end",
+   "default": "09:45",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LAST_WINDOW_MIN",
+   "label": "Last window min",
+   "default": 30,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_BEFORE_CLOSE_MIN",
+   "label": "Exit before close min",
+   "default": 2,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "MIN_ABS_R1_PCT",
+   "label": "Min abs r1 %",
+   "default": 0.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 108.43,
+  "slippage_measured": true,
+  "ref_lot": 67.4464
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

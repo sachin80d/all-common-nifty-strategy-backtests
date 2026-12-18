@@ -1,0 +1,71 @@
+{
+ "id": "three-percent-covered-call",
+ "name": "3% covered call",
+ "description": "Keeps one NIFTY futures lot long and each monthly series shorts a call roughly 3% above the market, keeping the premium unless NIFTY rallies through it.",
+ "category": "positional_options",
+ "category_label": "Option selling · positional",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "nifty covered call",
+  "buy-write",
+  "futures covered call"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "OTM_PCT",
+   "label": "OTM %",
+   "default": 3.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "09:20",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "CALL_FALLBACK",
+   "label": "Call fallback",
+   "default": true,
+   "type": "bool",
+   "advanced": true
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 47.93,
+  "slippage_measured": true,
+  "ref_lot": 67.3077
+ },
+ "capital": {
+  "kind": "Futures and options margin",
+  "per_lot": 200000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

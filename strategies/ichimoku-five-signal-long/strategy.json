@@ -1,0 +1,119 @@
+{
+ "id": "ichimoku-five-signal-long",
+ "name": "Ichimoku five-signal long",
+ "description": "Buys NIFTY futures on hourly bars only when five Ichimoku and MACD-divergence conditions line up at once; 3.5R target and a time stop.",
+ "category": "directional_futures",
+ "category_label": "Futures · technical",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "medium",
+ "aliases": [
+  "ichimoku cloud breakout",
+  "ichimoku TSL"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "BAR_MINUTES",
+   "label": "Bar minutes",
+   "default": 60,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "TENKAN",
+   "label": "Tenkan",
+   "default": 9,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "KIJUN",
+   "label": "Kijun",
+   "default": 26,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SENKOU_B",
+   "label": "Senkou b",
+   "default": 52,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "PIVOT",
+   "label": "Pivot",
+   "default": 3,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "DIV_LOOKBACK",
+   "label": "Div lookback",
+   "default": 30,
+   "type": "int",
+   "advanced": true
+  },
+  {
+   "name": "KUMO_LOOKBACK",
+   "label": "Kumo lookback",
+   "default": 20,
+   "type": "int",
+   "advanced": true
+  },
+  {
+   "name": "RR",
+   "label": "Rr",
+   "default": 3.5,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "MAX_BARS",
+   "label": "Max bars",
+   "default": 105,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ROLL_TIME",
+   "label": "Roll time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "WARMUP_SESSIONS",
+   "label": "Warmup sessions",
+   "default": 40,
+   "type": "int",
+   "advanced": true
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 86.85,
+  "slippage_measured": true,
+  "ref_lot": 67.5
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

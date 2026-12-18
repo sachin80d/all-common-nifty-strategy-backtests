@@ -1,0 +1,105 @@
+{
+ "id": "trend-aligned-prior-break-buy",
+ "name": "Trend-aligned prior-day break buy",
+ "description": "Buys the NIFTY ATM call on a break of yesterday's high in a daily uptrend, or the put on a break of the low in a downtrend, with ATR exits.",
+ "category": "option_buying",
+ "category_label": "Option buying",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "Velocity-5",
+  "Golden trend daily breakout"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "EMA_FAST",
+   "label": "EMA fast",
+   "default": 9,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EMA_SLOW",
+   "label": "EMA slow",
+   "default": 20,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "RSI_MID",
+   "label": "RSI mid",
+   "default": 50,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "BREAK_PCT",
+   "label": "Break %",
+   "default": 0.1,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "TGT_ATR",
+   "label": "Tgt ATR",
+   "default": 0.5,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "SL_ATR",
+   "label": "SL ATR",
+   "default": 0.25,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_START",
+   "label": "Entry start",
+   "default": "09:16",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LAST_ENTRY",
+   "label": "Last entry",
+   "default": "14:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 9.18,
+  "slippage_measured": true,
+  "ref_lot": 67.2581
+ },
+ "capital": {
+  "kind": "Premium only",
+  "per_lot": 19376,
+  "basis": "peak premium the strategy had deployed at once"
+ },
+ "notes": []
+}

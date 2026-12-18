@@ -1,0 +1,126 @@
+{
+ "id": "trend-gated-spread-roll",
+ "name": "Trend-gated spread roll",
+ "description": "Shorts a NIFTY weekly credit spread in the direction of a slow 5-minute Supertrend when ADX confirms trend, rolling it forward once nearly all profit is in.",
+ "category": "positional_options",
+ "category_label": "Option selling · positional",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "medium",
+ "aliases": [
+  "fully automated nifty options trading",
+  "supertrend put spread"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "ST_PERIOD",
+   "label": "St period",
+   "default": 80,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ST_MULTIPLIER",
+   "label": "St multiplier",
+   "default": 3.6,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "ADX_N",
+   "label": "ADX n",
+   "default": 14,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ADX_MIN",
+   "label": "ADX min",
+   "default": 30,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ITM_STRIKES",
+   "label": "ITM strikes",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SPREAD_WIDTH",
+   "label": "Spread width",
+   "default": 50,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "PROFIT_TAKE_PCT",
+   "label": "Profit take %",
+   "default": 95,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "MIN_DTE",
+   "label": "Min DTE",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_FROM",
+   "label": "Entry from",
+   "default": "09:20",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "NO_ENTRY_AFTER",
+   "label": "No entry after",
+   "default": "15:00",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "WARMUP_DAYS",
+   "label": "Warmup days",
+   "default": 14,
+   "type": "int",
+   "advanced": true
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 20.54,
+  "slippage_measured": true,
+  "ref_lot": 67.3256
+ },
+ "capital": {
+  "kind": "Hedged option-selling margin",
+  "per_lot": 65000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

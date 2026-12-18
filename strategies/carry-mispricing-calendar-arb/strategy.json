@@ -1,0 +1,84 @@
+{
+ "id": "carry-mispricing-calendar-arb",
+ "name": "Carry mispricing calendar arb",
+ "description": "Compares the next-month vs near-month NIFTY futures gap with its fair carry, shorting the rich month and buying the cheap one when the gap strays.",
+ "category": "stock_fno",
+ "category_label": "Stock F&O",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "futures calendar spread arbitrage",
+  "roll spread arbitrage"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "CHECK_TIME",
+   "label": "Check time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "RATE_PCT",
+   "label": "Rate %",
+   "default": 6.5,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "DIV_YIELD_PCT",
+   "label": "Div yield %",
+   "default": 0.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "THRESHOLD_PCT",
+   "label": "Threshold %",
+   "default": 0.15,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_BAND_PCT",
+   "label": "Exit band %",
+   "default": 0.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_SESSIONS_BEFORE_EXPIRY",
+   "label": "Exit sessions before expiry",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 504.21,
+  "slippage_measured": true,
+  "ref_lot": 66.4286
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

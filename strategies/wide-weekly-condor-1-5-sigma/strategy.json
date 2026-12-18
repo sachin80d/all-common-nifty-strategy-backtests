@@ -1,0 +1,83 @@
+{
+ "id": "wide-weekly-condor-1-5-sigma",
+ "name": "Wide weekly condor (1.5σ)",
+ "description": "Three sessions before the NIFTY weekly expiry, sells an iron condor about 1.5 standard deviations away and holds to expiry unless losses reach double the credit.",
+ "category": "positional_options",
+ "category_label": "Option selling · positional",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "medium",
+ "aliases": [
+  "1.5 sigma weekly condor"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "15:25",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "CHECK_TIME",
+   "label": "Check time",
+   "default": "15:25",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_DTE_TRADING_DAYS",
+   "label": "Entry DTE trading days",
+   "default": 3,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SD_MULT",
+   "label": "SD mult",
+   "default": 1.5,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "WING_PCT",
+   "label": "Wing %",
+   "default": 2.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "STOP_MULT",
+   "label": "Stop mult",
+   "default": 3.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 2.15,
+  "slippage_measured": true,
+  "ref_lot": 67.4
+ },
+ "capital": {
+  "kind": "Hedged option-selling margin",
+  "per_lot": 65000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

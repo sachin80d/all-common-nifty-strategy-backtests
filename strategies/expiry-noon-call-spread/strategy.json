@@ -1,0 +1,103 @@
+{
+ "id": "expiry-noon-call-spread",
+ "name": "Expiry noon call spread",
+ "description": "At 11:00 on NIFTY weekly expiry, shorts a 50-point call spread about 175 points above spot and exits within an hour or at half the credit.",
+ "category": "expiry_day",
+ "category_label": "Expiry day",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "theta zone credit spread"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "11:00",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "OTM_PTS",
+   "label": "OTM points",
+   "default": 175,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "WIDTH_PTS",
+   "label": "Width points",
+   "default": 50,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SIDE",
+   "label": "Side",
+   "default": "call",
+   "type": "select",
+   "options": [
+    "call",
+    "put",
+    "both",
+    "trend"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "TARGET_PCT",
+   "label": "Target %",
+   "default": 50,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "STOP_X_CREDIT",
+   "label": "Stop x credit",
+   "default": 0,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_AFTER_MIN",
+   "label": "Exit after min",
+   "default": 60,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "13:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 2.32,
+  "slippage_measured": true,
+  "ref_lot": 67.5
+ },
+ "capital": {
+  "kind": "Hedged option-selling margin",
+  "per_lot": 65000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

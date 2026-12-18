@@ -1,0 +1,95 @@
+{
+ "id": "two-period-rsi-snapback",
+ "name": "Two-period RSI snapback",
+ "description": "Buys NIFTY futures after a daily close with RSI(2) under 5 and shorts above 95, scales in on deeper extremes, and exits when RSI(2) returns to 50.",
+ "category": "directional_futures",
+ "category_label": "Futures · technical",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": null,
+ "aliases": [],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "RSI_PERIOD",
+   "label": "RSI period",
+   "default": 2,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LONG_TH",
+   "label": "Long th",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SHORT_TH",
+   "label": "Short th",
+   "default": 95,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_LEVEL",
+   "label": "Exit level",
+   "default": 50,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "MAX_LOTS",
+   "label": "Max lots",
+   "default": 3,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "TREND_FILTER",
+   "label": "Trend filter",
+   "default": false,
+   "type": "bool",
+   "advanced": false
+  },
+  {
+   "name": "TREND_SMA",
+   "label": "Trend SMA",
+   "default": 200,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ROLL_TIME",
+   "label": "Roll time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 326.31,
+  "slippage_measured": true,
+  "ref_lot": 66.3636
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

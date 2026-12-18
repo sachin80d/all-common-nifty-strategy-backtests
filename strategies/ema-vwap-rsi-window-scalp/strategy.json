@@ -1,0 +1,132 @@
+{
+ "id": "ema-vwap-rsi-window-scalp",
+ "name": "EMA-VWAP-RSI window scalp",
+ "description": "Buys the NIFTY ATM call or put when a 5-minute close sits above, or below, both the 9 EMA and VWAP with RSI confirming, only in set morning and afternoon windows.",
+ "category": "option_buying",
+ "category_label": "Option buying",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "vwap ema rsi scalping nifty"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "EMA_N",
+   "label": "EMA n",
+   "default": 9,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "RSI_N",
+   "label": "RSI n",
+   "default": 14,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "RSI_LONG",
+   "label": "RSI long",
+   "default": 55,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "RSI_SHORT",
+   "label": "RSI short",
+   "default": 45,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SL_PCT_INDEX",
+   "label": "SL % index",
+   "default": 0.175,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "T1_PCT_INDEX",
+   "label": "T1 % index",
+   "default": 0.3,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "STALE_MINUTES",
+   "label": "Stale minutes",
+   "default": 10,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "WIN1_START",
+   "label": "Win1 start",
+   "default": "09:20",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "WIN1_END",
+   "label": "Win1 end",
+   "default": "10:45",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "WIN2_START",
+   "label": "Win2 start",
+   "default": "13:45",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "WIN2_END",
+   "label": "Win2 end",
+   "default": "15:10",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "MAX_TRADES",
+   "label": "Max trades",
+   "default": 2,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:10",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 2,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 7.73,
+  "slippage_measured": true,
+  "ref_lot": 67.4694
+ },
+ "capital": {
+  "kind": "Premium only",
+  "per_lot": 41736,
+  "basis": "peak premium the strategy had deployed at once"
+ },
+ "notes": []
+}

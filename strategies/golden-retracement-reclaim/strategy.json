@@ -1,0 +1,74 @@
+{
+ "id": "golden-retracement-reclaim",
+ "name": "Golden retracement reclaim",
+ "description": "Buys NIFTY futures when price climbs back over the 61.8% retracement of yesterday's range; stop at 78.6%, target yesterday's high.",
+ "category": "directional_futures",
+ "category_label": "Futures · technical",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "LEVEL",
+   "label": "Level",
+   "default": 0.618,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "STOP_LEVEL",
+   "label": "Stop level",
+   "default": 0.786,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_FROM",
+   "label": "Entry from",
+   "default": "09:16",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TO",
+   "label": "Entry to",
+   "default": "15:00",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 102.76,
+  "slippage_measured": true,
+  "ref_lot": 67.5843
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

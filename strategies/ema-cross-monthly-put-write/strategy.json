@@ -1,0 +1,140 @@
+{
+ "id": "ema-cross-monthly-put-write",
+ "name": "EMA-cross monthly put write",
+ "description": "When the 5-day EMA crosses above the 10-day with IV percentile over 50, shorts a 30-delta NIFTY monthly put and holds it roughly 15 days.",
+ "category": "positional_options",
+ "category_label": "Option selling · positional",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "IVP put write",
+  "roll ITM puts"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "IVP_THRESHOLD",
+   "label": "IV percentile threshold",
+   "default": 50,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LOOKBACK_DAYS",
+   "label": "Lookback days",
+   "default": 252,
+   "type": "int",
+   "advanced": true
+  },
+  {
+   "name": "MIN_IV_DAYS",
+   "label": "Min IV days",
+   "default": 40,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "IV_MIN_DTE",
+   "label": "IV min DTE",
+   "default": 7,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SCAN_TIME",
+   "label": "Scan time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "09:20",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "PUT_DELTA",
+   "label": "Put delta",
+   "default": 0.3,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "MIN_DTE",
+   "label": "Min DTE",
+   "default": 15,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LATE_FALLBACK",
+   "label": "Late fallback",
+   "default": true,
+   "type": "bool",
+   "advanced": true
+  },
+  {
+   "name": "FALLBACK_MIN_DTE",
+   "label": "Fallback min DTE",
+   "default": 5,
+   "type": "int",
+   "advanced": true
+  },
+  {
+   "name": "TP_PCT",
+   "label": "Target %",
+   "default": 80,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SL_PCT",
+   "label": "SL %",
+   "default": 100,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "HOLD_DAYS",
+   "label": "Hold days",
+   "default": 15,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 114.53,
+  "slippage_measured": true,
+  "ref_lot": 65.0
+ },
+ "capital": {
+  "kind": "Full option-selling margin",
+  "per_lot": 140000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

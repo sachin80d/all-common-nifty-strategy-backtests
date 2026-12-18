@@ -1,0 +1,136 @@
+{
+ "id": "chain-iv-vs-vix-divergence",
+ "name": "Chain IV vs VIX divergence",
+ "description": "Trades the NIFTY monthly ATM straddle, long or short, when option-chain IV and India VIX z-scores diverge sharply, exiting when they converge.",
+ "category": "market_structure",
+ "category_label": "OI · PCR · VIX signals",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "high",
+ "aliases": [
+  "iv vix spread"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "Z_WINDOW",
+   "label": "Z window",
+   "default": 20,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_SIGMA",
+   "label": "Entry sigma",
+   "default": 1.5,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_SIGMA",
+   "label": "Exit sigma",
+   "default": 0.2,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "MAX_HOLD_DAYS",
+   "label": "Max hold days",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXPIRY_KIND",
+   "label": "Expiry kind",
+   "default": "monthly",
+   "type": "select",
+   "options": [
+    "monthly",
+    "any"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "MIN_IV_DTE",
+   "label": "Min IV DTE",
+   "default": 15,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "MAX_IV_DTE",
+   "label": "Max IV DTE",
+   "default": 45,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "MONEYNESS_LO",
+   "label": "Moneyness lo",
+   "default": 0.85,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "MONEYNESS_HI",
+   "label": "Moneyness hi",
+   "default": 1.15,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "WINSOR_PCT",
+   "label": "Winsor %",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SNAP_TIME",
+   "label": "Snap time",
+   "default": "15:20",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "09:20",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "MIN_TRADE_DTE",
+   "label": "Min trade DTE",
+   "default": 10,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 79.61,
+  "slippage_measured": true,
+  "ref_lot": 68.75
+ },
+ "capital": {
+  "kind": "Full option-selling margin",
+  "per_lot": 140000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

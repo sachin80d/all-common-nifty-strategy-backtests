@@ -1,0 +1,102 @@
+{
+ "id": "nightly-retuned-supertrend",
+ "name": "Nightly-retuned Supertrend",
+ "description": "Trades intraday Supertrend flips on NIFTY futures only on strong-trend days, re-selecting the Supertrend settings each evening from the last 30 sessions.",
+ "category": "directional_futures",
+ "category_label": "Futures · technical",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "medium",
+ "aliases": [],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "PERIODS",
+   "label": "Periods",
+   "default": "7,10,14,20",
+   "type": "text",
+   "advanced": false
+  },
+  {
+   "name": "MULTS",
+   "label": "Mults",
+   "default": "1,2,3,4",
+   "type": "text",
+   "advanced": false
+  },
+  {
+   "name": "OPT_DAYS",
+   "label": "Opt days",
+   "default": 30,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ADX_N",
+   "label": "ADX n",
+   "default": 14,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ADX_MIN",
+   "label": "ADX min",
+   "default": 30,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "BAR_MINUTES",
+   "label": "Bar minutes",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_FROM",
+   "label": "Entry from",
+   "default": "09:20",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TO",
+   "label": "Entry to",
+   "default": "15:00",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 91.74,
+  "slippage_measured": true,
+  "ref_lot": 65.0
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

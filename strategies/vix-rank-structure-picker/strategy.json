@@ -1,0 +1,146 @@
+{
+ "id": "vix-rank-structure-picker",
+ "name": "VIX-rank structure picker",
+ "description": "Each month chooses a NIFTY option structure from India VIX rank: a double calendar when volatility is cheap, an iron condor when middling, a short strangle when rich.",
+ "category": "positional_options",
+ "category_label": "Option selling · positional",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "high",
+ "aliases": [
+  "IV rank structure choice"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "LOW_TH",
+   "label": "Low th",
+   "default": 30,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "HIGH_TH",
+   "label": "High th",
+   "default": 60,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "VIX_LOOKBACK",
+   "label": "VIX lookback",
+   "default": 252,
+   "type": "int",
+   "advanced": true
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "09:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_DTE",
+   "label": "Entry DTE",
+   "default": 45,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "MIN_ENTRY_DTE",
+   "label": "Min entry DTE",
+   "default": 28,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "CAL_DELTA",
+   "label": "Cal delta",
+   "default": 0.25,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "SHORT_DELTA",
+   "label": "Short delta",
+   "default": 0.16,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "WING_DELTA",
+   "label": "Wing delta",
+   "default": 0.05,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "TARGET_CREDIT_PCT",
+   "label": "Target credit %",
+   "default": 50,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "STOP_CREDIT_X",
+   "label": "Stop credit x",
+   "default": 2.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "TARGET_DEBIT_PCT",
+   "label": "Target debit %",
+   "default": 25,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "STOP_DEBIT_PCT",
+   "label": "Stop debit %",
+   "default": 50,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_DTE",
+   "label": "Exit DTE",
+   "default": 21,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 26.81,
+  "slippage_measured": true,
+  "ref_lot": 68.0
+ },
+ "capital": {
+  "kind": "Full option-selling margin",
+  "per_lot": 140000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

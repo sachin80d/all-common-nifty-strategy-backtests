@@ -1,0 +1,140 @@
+{
+ "id": "one-minute-momentum-stack-scalp",
+ "name": "1-min momentum stack scalp",
+ "description": "Buys the NIFTY ATM call or put when price, the 9 EMA, RSI and MACD all show momentum on 1-minute bars; 20-point stop, 40-point target.",
+ "category": "option_buying",
+ "category_label": "Option buying",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "1-min dual-momentum option scalper: price vs EMA9 + RSI 60/40 + MACD histogram sign; fixed 20-pt SL / 40-pt target",
+  "banknifty scalper"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "EMA_N",
+   "label": "EMA n",
+   "default": 9,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "RSI_N",
+   "label": "RSI n",
+   "default": 14,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "RSI_LONG",
+   "label": "RSI long",
+   "default": 60,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "RSI_SHORT",
+   "label": "RSI short",
+   "default": 40,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "MACD_FAST",
+   "label": "Macd fast",
+   "default": 12,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "MACD_SLOW",
+   "label": "Macd slow",
+   "default": 26,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "MACD_SIGNAL",
+   "label": "Macd signal",
+   "default": 9,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SL_POINTS",
+   "label": "SL points",
+   "default": 20,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "TARGET_POINTS",
+   "label": "Target points",
+   "default": 40,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_START",
+   "label": "Entry start",
+   "default": "09:20",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_END",
+   "label": "Entry end",
+   "default": "15:00",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "MAX_TRADES",
+   "label": "Max trades",
+   "default": 6,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "DAILY_LOSS_RS",
+   "label": "Daily loss rs",
+   "default": 5000,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 9.6,
+  "slippage_measured": true,
+  "ref_lot": 67.1355
+ },
+ "capital": {
+  "kind": "Premium only",
+  "per_lot": 20842,
+  "basis": "peak premium the strategy had deployed at once"
+ },
+ "notes": []
+}

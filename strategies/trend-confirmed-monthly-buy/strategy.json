@@ -1,0 +1,153 @@
+{
+ "id": "trend-confirmed-monthly-buy",
+ "name": "Trend-confirmed monthly option buy",
+ "description": "About 12 days before NIFTY monthly expiry, buys the ATM call in an EMA-confirmed uptrend or the ATM put in a downtrend; 45% stop, 100% target.",
+ "category": "option_buying",
+ "category_label": "Option buying",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "long only banknifty monthly options"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "DAYS_BEFORE_EXPIRY",
+   "label": "Days before expiry",
+   "default": 12,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "MIN_DTE",
+   "label": "Min DTE",
+   "default": 3,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "09:20",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "TREND_EMA",
+   "label": "Trend EMA",
+   "default": 200,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "FAST_EMA",
+   "label": "Fast EMA",
+   "default": 20,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SLOW_EMA",
+   "label": "Slow EMA",
+   "default": 50,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "RSI_N",
+   "label": "RSI n",
+   "default": 14,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "BULL_RSI_LO",
+   "label": "Bull RSI lo",
+   "default": 40,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "BULL_RSI_HI",
+   "label": "Bull RSI hi",
+   "default": 75,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "BEAR_RSI_LO",
+   "label": "Bear RSI lo",
+   "default": 25,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "BEAR_RSI_HI",
+   "label": "Bear RSI hi",
+   "default": 60,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "OTM_PCT",
+   "label": "OTM %",
+   "default": 0.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "SL_PCT",
+   "label": "SL %",
+   "default": 45,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "TGT_PCT",
+   "label": "Tgt %",
+   "default": 100,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_DAYS_BEFORE",
+   "label": "Exit days before",
+   "default": 0,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 19.96,
+  "slippage_measured": true,
+  "ref_lot": 68.3333
+ },
+ "capital": {
+  "kind": "Premium only",
+  "per_lot": 20364,
+  "basis": "peak premium the strategy had deployed at once"
+ },
+ "notes": []
+}

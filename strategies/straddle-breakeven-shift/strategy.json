@@ -1,0 +1,78 @@
+{
+ "id": "straddle-breakeven-shift",
+ "name": "Straddle, breakeven shift",
+ "description": "Shorts the NIFTY ATM straddle at 09:20 with a 25% stop on each leg. When one leg stops out, the survivor's stop is moved to its own entry price.",
+ "category": "intraday_option_selling",
+ "category_label": "Option selling · intraday",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "920 straddle SL to cost",
+  "trail SL to break-even",
+  "partial square-off straddle"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "09:20",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LEG_SL",
+   "label": "Leg SL",
+   "default": 25,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SL_UNIT",
+   "label": "SL unit",
+   "default": "pct",
+   "type": "text",
+   "advanced": false
+  },
+  {
+   "name": "COST_BUFFER_PCT",
+   "label": "Cost buffer %",
+   "default": 0,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:10",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 29.73,
+  "slippage_measured": true,
+  "ref_lot": 67.439
+ },
+ "capital": {
+  "kind": "Full option-selling margin",
+  "per_lot": 140000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

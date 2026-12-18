@@ -1,0 +1,119 @@
+{
+ "id": "atr-buffered-ema-cross",
+ "name": "ATR-buffered EMA cross",
+ "description": "Trades a 15-minute 9/21 EMA cross on NIFTY futures that clears a quarter-ATR buffer and agrees with the 200-bar SMA; 1.5-ATR stop, exit by 14:30.",
+ "category": "directional_futures",
+ "category_label": "Futures · technical",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "9 21 EMA",
+  "volatility buffered EMA crossover"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "BAR_MINUTES",
+   "label": "Bar minutes",
+   "default": 15,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "FAST",
+   "label": "Fast",
+   "default": 9,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SLOW",
+   "label": "Slow",
+   "default": 21,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ATR_PERIOD",
+   "label": "ATR period",
+   "default": 14,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "GAMMA",
+   "label": "Gamma",
+   "default": 0.25,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "TREND_SMA",
+   "label": "Trend SMA",
+   "default": 200,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "STOP_ATR",
+   "label": "Stop ATR",
+   "default": 1.5,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_FROM",
+   "label": "Entry from",
+   "default": "09:45",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LAST_ENTRY",
+   "label": "Last entry",
+   "default": "13:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "14:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "WARMUP_DAYS",
+   "label": "Warmup days",
+   "default": 20,
+   "type": "int",
+   "advanced": true
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 63.34,
+  "slippage_measured": true,
+  "ref_lot": 67.9231
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

@@ -1,0 +1,99 @@
+{
+ "id": "balanced-premium-straddle",
+ "name": "Balanced-premium straddle",
+ "description": "After 09:20, shorts the NIFTY ATM straddle once the call and put prices are close together, with 50% leg stops and a 15:20 exit.",
+ "category": "intraday_option_selling",
+ "category_label": "Option selling · intraday",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "medium",
+ "aliases": [
+  "skew-matched straddle",
+  "signalx straddle",
+  "Short ATM straddle entered only when CE/PE premiums are within ~15 pts; stop-losses at breakeven strikes; 60% trailing profit-book per leg; 35% target"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "START_TIME",
+   "label": "Start time",
+   "default": "09:20",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "SKEW_WINDOW_MIN",
+   "label": "Skew window min",
+   "default": 10,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "MAX_SKEW_PCT",
+   "label": "Max skew %",
+   "default": 10,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "THRESHOLD_SKEW_PCT",
+   "label": "Threshold skew %",
+   "default": 20,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "TAKE_TRADE_IRRESPECTIVE",
+   "label": "Take trade irrespective",
+   "default": false,
+   "type": "bool",
+   "advanced": false
+  },
+  {
+   "name": "SLM_PCT",
+   "label": "Slm %",
+   "default": 50,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "HEDGE_DISTANCE",
+   "label": "Hedge distance",
+   "default": 0,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:20",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 21.85,
+  "slippage_measured": true,
+  "ref_lot": 67.3246
+ },
+ "capital": {
+  "kind": "Full option-selling margin",
+  "per_lot": 140000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

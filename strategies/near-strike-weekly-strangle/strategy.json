@@ -1,0 +1,102 @@
+{
+ "id": "near-strike-weekly-strangle",
+ "name": "Near-strike weekly strangle",
+ "description": "At 09:20, shorts a NIFTY weekly call and put one strike either side of ATM; 50% stop per leg, all closed at 15:15.",
+ "category": "intraday_option_selling",
+ "category_label": "Option selling · intraday",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "delta strangle",
+  "inverted strangle"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "STRIKE_MODE",
+   "label": "Strike mode",
+   "default": "distance",
+   "type": "select",
+   "options": [
+    "distance",
+    "delta"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "DISTANCE_STRIKES",
+   "label": "Distance strikes",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "TARGET_DELTA",
+   "label": "Target delta",
+   "default": 0.3,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "INVERTED",
+   "label": "Inverted",
+   "default": false,
+   "type": "bool",
+   "advanced": false
+  },
+  {
+   "name": "WING_STRIKES",
+   "label": "Wing strikes",
+   "default": 0,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "09:20",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LEG_SL_PCT",
+   "label": "Leg SL %",
+   "default": 50,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 20.33,
+  "slippage_measured": true,
+  "ref_lot": 67.4082
+ },
+ "capital": {
+  "kind": "Full option-selling margin",
+  "per_lot": 140000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

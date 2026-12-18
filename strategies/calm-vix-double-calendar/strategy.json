@@ -1,0 +1,112 @@
+{
+ "id": "calm-vix-double-calendar",
+ "name": "Calm-VIX double calendar",
+ "description": "When India VIX is calm, shorts this week's 15-delta NIFTY call and put and buys similar-priced next-week options, exiting at a small margin-based gain or loss.",
+ "category": "positional_options",
+ "category_label": "Option selling · positional",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "high",
+ "aliases": [
+  "ratio double calendar",
+  "double diagonal weekly"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "09:31",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "VIX_MIN",
+   "label": "VIX min",
+   "default": 10.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "VIX_MAX",
+   "label": "VIX max",
+   "default": 13.5,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "SHORT_DELTA",
+   "label": "Short delta",
+   "default": 0.15,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "MAX_SPREAD_PCT",
+   "label": "Max spread %",
+   "default": 8.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "MAX_LTP_GAP_PCT",
+   "label": "Max ltp gap %",
+   "default": 8.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "MARGIN_PER_LOT",
+   "label": "Margin per lot",
+   "default": 60000,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "TARGET_MARGIN_PCT",
+   "label": "Target margin %",
+   "default": 1.5,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "STOP_MARGIN_PCT",
+   "label": "Stop margin %",
+   "default": 2.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 23.11,
+  "slippage_measured": true,
+  "ref_lot": 68.4483
+ },
+ "capital": {
+  "kind": "Hedged option-selling margin",
+  "per_lot": 65000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

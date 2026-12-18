@@ -1,0 +1,99 @@
+{
+ "id": "straddle-joint-target-stop-reentry",
+ "name": "Straddle joint target and stop",
+ "description": "Shorts the NIFTY ATM straddle at 09:20 with one target and one stop on the total premium, then sells a fresh straddle after either hits, up to three per day.",
+ "category": "intraday_option_selling",
+ "category_label": "Option selling · intraday",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "net premium straddle",
+  "combined SL straddle",
+  "straddle with target risk control"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "09:20",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "TARGET_PCT",
+   "label": "Target %",
+   "default": 20,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SL_MULTIPLIER",
+   "label": "SL multiplier",
+   "default": 1.5,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "MAX_ENTRIES",
+   "label": "Max entries",
+   "default": 3,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "NO_ENTRY_AFTER",
+   "label": "No entry after",
+   "default": "14:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "REENTRY_DELAY_S",
+   "label": "Reentry delay s",
+   "default": 60,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SKIP_EXPIRY_DAY",
+   "label": "Skip expiry day",
+   "default": false,
+   "type": "bool",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 7.86,
+  "slippage_measured": true,
+  "ref_lot": 67.4384
+ },
+ "capital": {
+  "kind": "Full option-selling margin",
+  "per_lot": 140000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

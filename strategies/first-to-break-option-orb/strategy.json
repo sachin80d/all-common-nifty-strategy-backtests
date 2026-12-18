@@ -1,0 +1,77 @@
+{
+ "id": "first-to-break-option-orb",
+ "name": "First-to-break option ORB",
+ "description": "Buys whichever NIFTY ATM option, call or put, first trades above its own opening 15-minute high; stop at its range low, target twice the risk.",
+ "category": "option_buying",
+ "category_label": "Option buying",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "option premium ORB",
+  "CE PE first candle high GTT"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "ATM_TIME",
+   "label": "ATM time",
+   "default": "09:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "OR_MINUTES",
+   "label": "Or minutes",
+   "default": 15,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "TARGET_R",
+   "label": "Target r",
+   "default": 2.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "LAST_ENTRY",
+   "label": "Last entry",
+   "default": "14:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 8.27,
+  "slippage_measured": true,
+  "ref_lot": 67.4686
+ },
+ "capital": {
+  "kind": "Premium only",
+  "per_lot": 25448,
+  "basis": "peak premium the strategy had deployed at once"
+ },
+ "notes": []
+}

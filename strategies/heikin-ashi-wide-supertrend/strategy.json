@@ -1,0 +1,83 @@
+{
+ "id": "heikin-ashi-wide-supertrend",
+ "name": "Heikin-Ashi wide Supertrend",
+ "description": "Keeps one NIFTY futures lot long or short at all times, following a wide Supertrend on 5-minute Heikin-Ashi candles and reversing only on a flip.",
+ "category": "directional_futures",
+ "category_label": "Futures · technical",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "HA supertrend"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "BAR_MINUTES",
+   "label": "Bar minutes",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ATR_PERIOD",
+   "label": "ATR period",
+   "default": 6,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "MULTIPLIER",
+   "label": "Multiplier",
+   "default": 6.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "MEDIAN_LEN",
+   "label": "Median len",
+   "default": 3,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ROLL_TIME",
+   "label": "Roll time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "WARMUP_DAYS",
+   "label": "Warmup days",
+   "default": 10,
+   "type": "int",
+   "advanced": true
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 98.39,
+  "slippage_measured": true,
+  "ref_lot": 67.381
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

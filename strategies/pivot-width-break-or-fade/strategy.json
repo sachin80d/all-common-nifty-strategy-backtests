@@ -1,0 +1,99 @@
+{
+ "id": "pivot-width-break-or-fade",
+ "name": "Pivot-width break or fade",
+ "description": "Lets the width of the prior day's Central Pivot Range pick the play for NIFTY futures: follow a breakout on narrow days, fade the range on wide ones. One trade per day.",
+ "category": "directional_futures",
+ "category_label": "Futures · technical",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "medium",
+ "aliases": [
+  "CPR strategy",
+  "narrow CPR trend day",
+  "central pivot range"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "RANK_DAYS",
+   "label": "Rank days",
+   "default": 20,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "NARROW_RANK",
+   "label": "Narrow rank",
+   "default": 20,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "WIDE_RANK",
+   "label": "Wide rank",
+   "default": 80,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "RR",
+   "label": "Rr",
+   "default": 2.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "FADE_STOP_PCT",
+   "label": "Fade stop %",
+   "default": 0.2,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "BAR_MINUTES",
+   "label": "Bar minutes",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_UNTIL",
+   "label": "Entry until",
+   "default": "14:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 106.23,
+  "slippage_measured": true,
+  "ref_lot": 67.1649
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

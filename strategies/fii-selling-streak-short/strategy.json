@@ -1,0 +1,112 @@
+{
+ "id": "fii-selling-streak-short",
+ "name": "FII selling-streak short",
+ "description": "Shorts NIFTY futures for three sessions after FIIs sell ₹10,000 crore or more across five consecutive sessions, with a one-ATR stop.",
+ "category": "market_structure",
+ "category_label": "OI · PCR · VIX signals",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "fii selling streak",
+  "fii dii flow",
+  "FII/DII 5-day cash-flow regimes as NIFTY futures position sizer",
+  "FII flow signal",
+  "FII DII ratio"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "MODE",
+   "label": "Mode",
+   "default": "streak",
+   "type": "select",
+   "options": [
+    "streak",
+    "magnitude"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "STREAK_DAYS",
+   "label": "Streak days",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "STREAK_CUM_CR",
+   "label": "Streak cum cr",
+   "default": 10000,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "MAGNITUDE_CR",
+   "label": "Magnitude cr",
+   "default": 2000,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "HOLD_DAYS",
+   "label": "Hold days",
+   "default": 3,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ATR_N",
+   "label": "ATR n",
+   "default": 14,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ATR_MULT",
+   "label": "ATR mult",
+   "default": 1.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "09:20",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 51.96,
+  "slippage_measured": true,
+  "ref_lot": 67.9412
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

@@ -1,0 +1,104 @@
+{
+ "id": "vix-sized-monthly-condor",
+ "name": "VIX-sized monthly condor",
+ "description": "Each month, shorts NIFTY options at the one-month move implied by India VIX on each side, buys wings 300 points beyond, and holds to expiry.",
+ "category": "positional_options",
+ "category_label": "Option selling · positional",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "VIX expected move condor"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "09:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "K_SD",
+   "label": "K SD",
+   "default": 1.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "WING_STRIKES",
+   "label": "Wing strikes",
+   "default": 3,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "WING_STEP",
+   "label": "Wing step",
+   "default": 100,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "STOP_MULT",
+   "label": "Stop mult",
+   "default": 0.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "TARGET_PCT",
+   "label": "Target %",
+   "default": 0.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LATE_ENTRY_FALLBACK",
+   "label": "Late entry fallback",
+   "default": true,
+   "type": "bool",
+   "advanced": true
+  },
+  {
+   "name": "FALLBACK_MIN_DTE",
+   "label": "Fallback min DTE",
+   "default": 5,
+   "type": "int",
+   "advanced": true
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 15.17,
+  "slippage_measured": true,
+  "ref_lot": 67.3077
+ },
+ "capital": {
+  "kind": "Hedged option-selling margin",
+  "per_lot": 65000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

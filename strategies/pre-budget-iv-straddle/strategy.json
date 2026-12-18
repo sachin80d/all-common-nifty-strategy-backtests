@@ -1,0 +1,102 @@
+{
+ "id": "pre-budget-iv-straddle",
+ "name": "Pre-Budget IV straddle",
+ "description": "Buys the NIFTY ATM straddle five sessions before the Union Budget and sells it the session before the speech, playing rising volatility.",
+ "category": "event",
+ "category_label": "Events & results",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "budget straddle",
+  "pre budget volatility trade",
+  "Pre-Budget long volatility: buy straddle/strangle T-5, exit T-1 (before IV crush)",
+  "pre budget long strangle",
+  "budget IV run-up"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "BUDGET_DATES",
+   "label": "Budget dates",
+   "default": "2024-02-01,2024-07-23,2025-02-01,2026-02-01",
+   "type": "text",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_DAYS_BEFORE",
+   "label": "Entry days before",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "15:20",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_DAY",
+   "label": "Exit day",
+   "default": "day_before",
+   "type": "select",
+   "options": [
+    "day_before",
+    "event_day"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:20",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXPIRY",
+   "label": "Expiry",
+   "default": "nearest",
+   "type": "select",
+   "options": [
+    "nearest",
+    "monthly"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "STRIKE_OFFSET_PCT",
+   "label": "Strike offset %",
+   "default": 0.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 5.69,
+  "slippage_measured": true,
+  "ref_lot": 65.0
+ },
+ "capital": {
+  "kind": "Premium only",
+  "per_lot": 35961,
+  "basis": "peak premium the strategy had deployed at once"
+ },
+ "notes": []
+}

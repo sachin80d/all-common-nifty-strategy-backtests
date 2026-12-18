@@ -1,0 +1,81 @@
+{
+ "id": "rbi-eve-long-straddle",
+ "name": "RBI-eve long straddle",
+ "description": "Buys the NIFTY ATM straddle at 15:15 the session before an RBI policy decision and sells at 11:30 on decision day, betting on a sizeable move.",
+ "category": "event",
+ "category_label": "Events & results",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "rbi policy straddle",
+  "credit policy day options"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "EVENT_DATES",
+   "label": "Event dates",
+   "default": "2025-10-01,2025-12-05,2026-02-06,2026-04-08,2026-06-05,2026-08-05,2026-10-07,2026-12-04,2027-02-05",
+   "type": "text",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "11:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXPIRY",
+   "label": "Expiry",
+   "default": "nearest",
+   "type": "select",
+   "options": [
+    "nearest",
+    "monthly"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "STRANGLE_WIDTH_PCT",
+   "label": "Strangle width %",
+   "default": 0.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 8.95,
+  "slippage_measured": true,
+  "ref_lot": 67.0
+ },
+ "capital": {
+  "kind": "Premium only",
+  "per_lot": 43202,
+  "basis": "peak premium the strategy had deployed at once"
+ },
+ "notes": []
+}

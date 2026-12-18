@@ -1,0 +1,132 @@
+{
+ "id": "skew-side-overnight-spread",
+ "name": "Skew-side overnight spread",
+ "description": "Each day at 15:20, shorts a 0.20-delta NIFTY credit spread on whichever side volatility skew makes richer, and covers at 09:20 the next morning.",
+ "category": "positional_options",
+ "category_label": "Option selling · positional",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "medium",
+ "aliases": [
+  "zen curvature",
+  "overnight theta",
+  "Overnight (BTST) credit spread at 15:20: RSI picks bull-put / bear-call / short strangle; shorts at 1.3x the VIX-implied 2-day expected move; exit next morning",
+  "overnight theta spread"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "15:20",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "09:20",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "SIDE_MODE",
+   "label": "Side mode",
+   "default": "skew",
+   "type": "select",
+   "options": [
+    "skew",
+    "rsi"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "SKEW_DELTA",
+   "label": "Skew delta",
+   "default": 0.25,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "SHORT_DELTA",
+   "label": "Short delta",
+   "default": 0.2,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "WING_STRIKES",
+   "label": "Wing strikes",
+   "default": 4,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "AVOID_EXPIRY_MORNING",
+   "label": "Avoid expiry morning",
+   "default": true,
+   "type": "bool",
+   "advanced": false
+  },
+  {
+   "name": "VIX_MAX",
+   "label": "VIX max",
+   "default": 22,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "RSI_BULL",
+   "label": "RSI bull",
+   "default": 44,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "RSI_BEAR",
+   "label": "RSI bear",
+   "default": 62,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "RSI_NEUTRAL_LO",
+   "label": "RSI neutral lo",
+   "default": 48,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "RSI_NEUTRAL_HI",
+   "label": "RSI neutral hi",
+   "default": 58,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 4.69,
+  "slippage_measured": true,
+  "ref_lot": 67.4793
+ },
+ "capital": {
+  "kind": "Hedged option-selling margin",
+  "per_lot": 65000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

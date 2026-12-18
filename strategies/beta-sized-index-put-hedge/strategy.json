@@ -1,0 +1,91 @@
+{
+ "id": "beta-sized-index-put-hedge",
+ "name": "Beta-sized index put hedge",
+ "description": "Protects a stock portfolio with 0.20-delta NIFTY monthly puts sized from its value and beta, adding more when India VIX is high, rolled monthly.",
+ "category": "stock_fno",
+ "category_label": "Stock F&O",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "beta hedge nifty puts",
+  "portfolio put hedge calculator"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "PORTFOLIO_VALUE",
+   "label": "Portfolio value",
+   "default": 5000000,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "PORTFOLIO_BETA",
+   "label": "Portfolio beta",
+   "default": 1.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "PUT_DELTA",
+   "label": "Put delta",
+   "default": 0.2,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "VIX_BOOST_THRESHOLD",
+   "label": "VIX boost threshold",
+   "default": 15.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "VIX_BOOST_DIVISOR",
+   "label": "VIX boost divisor",
+   "default": 50.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "ROLL_SESSIONS",
+   "label": "Roll sessions",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "09:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "MAX_LOTS",
+   "label": "Max lots",
+   "default": 100,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 349.25,
+  "slippage_measured": true,
+  "ref_lot": 68.0769
+ },
+ "capital": {
+  "kind": "Premium only",
+  "per_lot": 323694,
+  "basis": "peak premium the strategy had deployed at once"
+ },
+ "notes": []
+}

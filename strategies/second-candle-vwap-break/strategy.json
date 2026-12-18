@@ -1,0 +1,76 @@
+{
+ "id": "second-candle-vwap-break",
+ "name": "Second-candle VWAP break",
+ "description": "Uses the 09:30–09:45 candle plus VWAP to set a direction, then trades a break of that candle in NIFTY futures with its far end as the stop.",
+ "category": "directional_futures",
+ "category_label": "Futures · technical",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "VWAP second candle banknifty"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "CANDLE_FROM",
+   "label": "Candle from",
+   "default": "09:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "CANDLE_TO",
+   "label": "Candle to",
+   "default": "09:45",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "TICK_SIZE",
+   "label": "Tick size",
+   "default": 0.1,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "LAST_ENTRY",
+   "label": "Last entry",
+   "default": "15:00",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "SQUARE_OFF",
+   "label": "Square off",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 40.71,
+  "slippage_measured": true,
+  "ref_lot": 67.1875
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

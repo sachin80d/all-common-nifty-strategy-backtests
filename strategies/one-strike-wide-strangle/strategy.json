@@ -1,0 +1,89 @@
+{
+ "id": "one-strike-wide-strangle",
+ "name": "One-strike-wide strangle",
+ "description": "At 09:20, shorts the NIFTY call one strike above ATM and the put one strike below; each leg stops at a 25% rise, the remainder closes at 15:06.",
+ "category": "intraday_option_selling",
+ "category_label": "Option selling · intraday",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "0920 strangle",
+  "ATM+-100 strangle",
+  "930 strangle"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "OFFSET_POINTS",
+   "label": "Offset points",
+   "default": 50,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "09:20",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LEG_SL_PCT",
+   "label": "Leg SL %",
+   "default": 25,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "MOVE_OTHER_TO_COST",
+   "label": "Move other to cost",
+   "default": false,
+   "type": "bool",
+   "advanced": false
+  },
+  {
+   "name": "DAYS_FILTER",
+   "label": "Days filter",
+   "default": "all",
+   "type": "select",
+   "options": [
+    "all",
+    "expiry_and_day_before"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:06",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 24.67,
+  "slippage_measured": true,
+  "ref_lot": 67.4082
+ },
+ "capital": {
+  "kind": "Full option-selling margin",
+  "per_lot": 140000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

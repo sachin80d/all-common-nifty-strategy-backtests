@@ -1,0 +1,119 @@
+{
+ "id": "one-minute-ema-vwap-scalp",
+ "name": "1-min EMA VWAP scalp",
+ "description": "Buys the NIFTY ATM call or put on a 1-minute 9/21 EMA cross on the right side of VWAP, exiting on a close back across VWAP or the signal candle's stop.",
+ "category": "option_buying",
+ "category_label": "Option buying",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "vwap pullback scalp"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "SETUP",
+   "label": "Setup",
+   "default": "cross",
+   "type": "select",
+   "options": [
+    "cross",
+    "pullback"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "FAST",
+   "label": "Fast",
+   "default": 9,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SLOW",
+   "label": "Slow",
+   "default": 21,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "PULLBACK_EMA",
+   "label": "Pullback EMA",
+   "default": 20,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_MODE",
+   "label": "Exit mode",
+   "default": "vwap",
+   "type": "select",
+   "options": [
+    "vwap",
+    "rr"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "RR",
+   "label": "Rr",
+   "default": 1.5,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_FROM",
+   "label": "Entry from",
+   "default": "09:20",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LAST_ENTRY",
+   "label": "Last entry",
+   "default": "14:45",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "MAX_TRADES",
+   "label": "Max trades",
+   "default": 3,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 6.69,
+  "slippage_measured": true,
+  "ref_lot": 67.4163
+ },
+ "capital": {
+  "kind": "Premium only",
+  "per_lot": 20335,
+  "basis": "peak premium the strategy had deployed at once"
+ },
+ "notes": []
+}

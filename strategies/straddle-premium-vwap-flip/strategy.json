@@ -1,0 +1,94 @@
+{
+ "id": "straddle-premium-vwap-flip",
+ "name": "Straddle premium VWAP flip",
+ "description": "Shorts the NIFTY ATM straddle when its combined premium closes a 5-minute bar under its own VWAP and covers on a close above, up to three times a day.",
+ "category": "intraday_option_selling",
+ "category_label": "Option selling · intraday",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "medium",
+ "aliases": [
+  "straddle VWAP",
+  "combined premium VWAP short",
+  "straddle chart VWAP",
+  "Short ATM straddle when the 5-min combined-premium (straddle chart) candle closes below its VWAP; exit on close above VWAP; 50% leg SL with trail-to-cost; 0-DTE filter option",
+  "rolling straddle with indicators"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "BAR_MINUTES",
+   "label": "Bar minutes",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LEG_SL_PCT",
+   "label": "Leg SL %",
+   "default": 50,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "TRAIL_TO_COST",
+   "label": "Trail to cost",
+   "default": true,
+   "type": "bool",
+   "advanced": false
+  },
+  {
+   "name": "MAX_TRADES_PER_DAY",
+   "label": "Max trades per day",
+   "default": 3,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LAST_ENTRY_TIME",
+   "label": "Last entry time",
+   "default": "15:00",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXPIRY_DAY_ONLY",
+   "label": "Expiry day only",
+   "default": false,
+   "type": "bool",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 11.45,
+  "slippage_measured": true,
+  "ref_lot": 67.5
+ },
+ "capital": {
+  "kind": "Full option-selling margin",
+  "per_lot": 140000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

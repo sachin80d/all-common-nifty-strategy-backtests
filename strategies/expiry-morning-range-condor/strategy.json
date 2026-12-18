@@ -1,0 +1,90 @@
+{
+ "id": "expiry-morning-range-condor",
+ "name": "Expiry-morning range condor",
+ "description": "On calm-looking NIFTY weekly expiry days, shorts an iron condor just beyond the first half hour's range, booking at 60% of the credit or at 14:30.",
+ "category": "expiry_day",
+ "category_label": "Expiry day",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "expiry morning condor"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "RANGE_MINUTES",
+   "label": "Range minutes",
+   "default": 30,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "BUFFER_PTS",
+   "label": "Buffer points",
+   "default": 50,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "WING_PTS",
+   "label": "Wing points",
+   "default": 100,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "PCR_MIN",
+   "label": "PCR min",
+   "default": 0.7,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "PCR_MAX",
+   "label": "PCR max",
+   "default": 1.4,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "TP_PCT",
+   "label": "Target %",
+   "default": 60,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "14:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 1.62,
+  "slippage_measured": true,
+  "ref_lot": 66.6
+ },
+ "capital": {
+  "kind": "Hedged option-selling margin",
+  "per_lot": 65000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

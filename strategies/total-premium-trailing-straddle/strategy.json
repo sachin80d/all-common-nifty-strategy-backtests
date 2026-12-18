@@ -1,0 +1,94 @@
+{
+ "id": "total-premium-trailing-straddle",
+ "name": "Total-premium trailing straddle",
+ "description": "Shorts the NIFTY ATM straddle at 09:20 with one stop on the combined premium that trails its low, re-selling up to three times a day as ATM shifts.",
+ "category": "intraday_option_selling",
+ "category_label": "Option selling · intraday",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "combined premium trailing straddle",
+  "straddle combined SL trail",
+  "ATM short straddle with combined-premium stop at entry+N points, trailed down point-by-point",
+  "combined premium straddle",
+  "combined SL trailing straddle"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "09:20",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "INITIAL_SL_PCT",
+   "label": "Initial SL %",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "TO_COST_AFTER_DECAY_PCT",
+   "label": "To cost after decay %",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "TRAIL_BUFFER_PCT",
+   "label": "Trail buffer %",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "MAX_CYCLES",
+   "label": "Max cycles",
+   "default": 3,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "NO_ENTRY_AFTER",
+   "label": "No entry after",
+   "default": "14:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 12.06,
+  "slippage_measured": true,
+  "ref_lot": 67.4791
+ },
+ "capital": {
+  "kind": "Full option-selling margin",
+  "per_lot": 140000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

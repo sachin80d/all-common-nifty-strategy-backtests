@@ -1,0 +1,123 @@
+{
+ "id": "vix-scheduled-straddle",
+ "name": "VIX-scheduled straddle",
+ "description": "Shorts the NIFTY ATM straddle at an entry time and points stop picked from yesterday's India VIX close, closing at 15:15 if not stopped.",
+ "category": "intraday_option_selling",
+ "category_label": "Option selling · intraday",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "medium",
+ "aliases": [
+  "straddle VIX router",
+  "VIX filtered straddle",
+  "Intraday NIFTY short strangle with stop-loss chosen by India VIX band (and VIX x DTE grid)",
+  "vix adaptive strangle",
+  "920 strangle vix sl"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "VIX_LOW",
+   "label": "VIX low",
+   "default": 12,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "VIX_HIGH",
+   "label": "VIX high",
+   "default": 16,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_LOW",
+   "label": "Entry low",
+   "default": "10:45",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_MID",
+   "label": "Entry mid",
+   "default": "11:45",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_HIGH",
+   "label": "Entry high",
+   "default": "12:45",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "SL_POINTS_LOW",
+   "label": "SL points low",
+   "default": 20,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SL_POINTS_MID",
+   "label": "SL points mid",
+   "default": 60,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SL_POINTS_HIGH",
+   "label": "SL points high",
+   "default": 60,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SKIP_WEEKDAY",
+   "label": "Skip weekday",
+   "default": "none",
+   "type": "select",
+   "options": [
+    "none",
+    "Mon",
+    "Tue",
+    "Wed",
+    "Thu",
+    "Fri"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 12.58,
+  "slippage_measured": true,
+  "ref_lot": 67.439
+ },
+ "capital": {
+  "kind": "Full option-selling margin",
+  "per_lot": 140000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

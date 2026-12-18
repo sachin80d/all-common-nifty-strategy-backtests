@@ -1,0 +1,70 @@
+{
+ "id": "half-range-thrust-intraday",
+ "name": "Half-range thrust day trade",
+ "description": "Goes long or short NIFTY futures once price travels half of the past five days' range from today's open, squaring off by 15:15.",
+ "category": "directional_futures",
+ "category_label": "Futures · technical",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "dual thrust",
+  "Dual Thrust: open +/- k x max(HH-LC, HC-LL) over N days, stop-and-reverse, flat at day end"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "N_DAYS",
+   "label": "N days",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "K1",
+   "label": "K1",
+   "default": 0.5,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "K2",
+   "label": "K2",
+   "default": 0.5,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 61.92,
+  "slippage_measured": true,
+  "ref_lot": 67.439
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

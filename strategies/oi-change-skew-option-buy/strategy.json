@@ -1,0 +1,106 @@
+{
+ "id": "oi-change-skew-option-buy",
+ "name": "OI-change skew option buy",
+ "description": "Buys the NIFTY ATM call when near-money puts add much more open interest than calls during the session, and the ATM put in the reverse case.",
+ "category": "market_structure",
+ "category_label": "OI · PCR · VIX signals",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "change in oi pcr",
+  "coi difference signal",
+  "put writing vs call writing intraday"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "HALF_WINDOW",
+   "label": "Half window",
+   "default": 7,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "THRESHOLD_PCT",
+   "label": "Threshold %",
+   "default": 10,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "OI_REF",
+   "label": "OI ref",
+   "default": "09:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "FIRST_CHECK",
+   "label": "First check",
+   "default": "09:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LAST_CHECK",
+   "label": "Last check",
+   "default": "14:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "CHECK_EVERY_MIN",
+   "label": "Check every min",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SL_PCT",
+   "label": "SL %",
+   "default": 30,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "TARGET_PCT",
+   "label": "Target %",
+   "default": 60,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 7.14,
+  "slippage_measured": true,
+  "ref_lot": 67.3529
+ },
+ "capital": {
+  "kind": "Premium only",
+  "per_lot": 20761,
+  "basis": "peak premium the strategy had deployed at once"
+ },
+ "notes": []
+}

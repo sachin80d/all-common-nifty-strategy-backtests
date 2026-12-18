@@ -1,0 +1,89 @@
+{
+ "id": "costless-futures-collar",
+ "name": "Costless futures collar",
+ "description": "Holds long NIFTY futures each month, protected by a put about 1% below and financed by a call of equal premium, rolled at every monthly expiry.",
+ "category": "positional_options",
+ "category_label": "Option selling · positional",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "zero cost collar",
+  "protective put + covered call on futures",
+  "fence"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "09:20",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "PUT_OTM_PCT",
+   "label": "Put OTM %",
+   "default": 1.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "CALL_SELECT",
+   "label": "Call select",
+   "default": "premium_match",
+   "type": "select",
+   "options": [
+    "premium_match",
+    "otm_pct"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "CALL_OTM_PCT",
+   "label": "Call OTM %",
+   "default": 2.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "CHAIN_FALLBACK",
+   "label": "Chain fallback",
+   "default": true,
+   "type": "bool",
+   "advanced": true
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 60.33,
+  "slippage_measured": true,
+  "ref_lot": 67.3077
+ },
+ "capital": {
+  "kind": "Futures and options margin",
+  "per_lot": 200000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

@@ -1,0 +1,88 @@
+{
+ "id": "fib-ratio-range-break",
+ "name": "Fib-ratio range break",
+ "description": "Trades the first NIFTY futures break of levels placed 0.618 × (yesterday's range plus the opening range) from yesterday's close, with a 0.5% stop.",
+ "category": "directional_futures",
+ "category_label": "Futures · technical",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "golden number strategy",
+  "banknifty golden ratio"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "options": [
+    "NIFTY",
+    "BANKNIFTY"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "OR_MINUTES",
+   "label": "Or minutes",
+   "default": 10,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "RATIO",
+   "label": "Ratio",
+   "default": 0.618,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "SL_PCT",
+   "label": "SL %",
+   "default": 0.5,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "TARGET_PCT",
+   "label": "Target %",
+   "default": 2.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "LAST_ENTRY",
+   "label": "Last entry",
+   "default": "14:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 78.84,
+  "slippage_measured": true,
+  "ref_lot": 67.1898
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

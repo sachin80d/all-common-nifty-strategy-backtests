@@ -1,0 +1,90 @@
+{
+ "id": "rsi-midline-higher-high",
+ "name": "RSI midline higher-high",
+ "description": "Buys NIFTY futures when a 5-minute candle makes a higher high with RSI(14) over 50, and exits when RSI closes back under 50; long-only, intraday.",
+ "category": "directional_futures",
+ "category_label": "Futures · technical",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "Stock_Market_Live_Trading_using_AI RSI bot"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "RSI_LEN",
+   "label": "RSI len",
+   "default": 14,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "RSI_ENTRY",
+   "label": "RSI entry",
+   "default": 50.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "RSI_EXIT",
+   "label": "RSI exit",
+   "default": 50.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "BAR_MINUTES",
+   "label": "Bar minutes",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_FROM",
+   "label": "Entry from",
+   "default": "09:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TO",
+   "label": "Entry to",
+   "default": "15:00",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 95.13,
+  "slippage_measured": true,
+  "ref_lot": 67.285
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

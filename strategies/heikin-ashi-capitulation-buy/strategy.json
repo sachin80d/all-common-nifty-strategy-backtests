@@ -1,0 +1,63 @@
+{
+ "id": "heikin-ashi-capitulation-buy",
+ "name": "Heikin-Ashi capitulation buy",
+ "description": "Buys NIFTY futures after a growing bearish Heikin-Ashi daily candle with no upper wick, adds up to three lots, and exits after two clean bullish candles.",
+ "category": "directional_futures",
+ "category_label": "Futures · technical",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "heikin ashi reversal",
+  "Heikin-Ashi exhaustion entry: buy after a growing bearish HA candle with no upper shadow following another bearish HA candle; exit on two bullish no-lower-shadow HA candles; max 3 units"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "MAX_UNITS",
+   "label": "Max units",
+   "default": 3,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "TOL_POINTS",
+   "label": "Tol points",
+   "default": 0.05,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "ROLL_TIME",
+   "label": "Roll time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 251.32,
+  "slippage_measured": true,
+  "ref_lot": 67.3529
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

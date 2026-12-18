@@ -1,0 +1,123 @@
+{
+ "id": "half-range-open-breakout",
+ "name": "Half-range open breakout",
+ "description": "Goes long or short one NIFTY futures lot when a 1-minute candle closes half of yesterday's range beyond today's open; stop at the open, exit 15:15.",
+ "category": "directional_futures",
+ "category_label": "Futures · technical",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "volatility breakout"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "ANCHOR",
+   "label": "Anchor",
+   "default": "open",
+   "type": "select",
+   "options": [
+    "open",
+    "prev_close"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "BAND",
+   "label": "Band",
+   "default": "range",
+   "type": "select",
+   "options": [
+    "range",
+    "atr"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "K",
+   "label": "K",
+   "default": 0.5,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "ATR_K",
+   "label": "ATR k",
+   "default": 0.3,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "BAR_MINUTES",
+   "label": "Bar minutes",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "STOP_MODE",
+   "label": "Stop mode",
+   "default": "anchor",
+   "type": "select",
+   "options": [
+    "anchor",
+    "pct"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "SL_PCT",
+   "label": "SL %",
+   "default": 2.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "TP_PCT",
+   "label": "Target %",
+   "default": 4.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "LAST_ENTRY",
+   "label": "Last entry",
+   "default": "14:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 80.68,
+  "slippage_measured": true,
+  "ref_lot": 67.5294
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

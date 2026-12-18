@@ -1,0 +1,118 @@
+{
+ "id": "fii-short-heavy-reversal-long",
+ "name": "FII short-heavy reversal long",
+ "description": "At the start of a monthly series, if FIIs hold roughly seven short index futures per long, buys NIFTY futures and holds to expiry or a 1.5-ATR stop.",
+ "category": "market_structure",
+ "category_label": "OI · PCR · VIX signals",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "fii long short ratio",
+  "fii long %",
+  "fii short covering rally"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "MODE",
+   "label": "Mode",
+   "default": "ratio",
+   "type": "select",
+   "options": [
+    "ratio",
+    "long_pct",
+    "weekly_shift"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "LS_THRESHOLD",
+   "label": "Ls threshold",
+   "default": 0.15,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "LONG_PCT_LOW",
+   "label": "Long % low",
+   "default": 20.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "LONG_PCT_HIGH",
+   "label": "Long % high",
+   "default": 80.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "WEEKLY_SHIFT_CONTRACTS",
+   "label": "Weekly shift contracts",
+   "default": 50000,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "WEEKLY_HOLD_SESSIONS",
+   "label": "Weekly hold sessions",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ATR_N",
+   "label": "ATR n",
+   "default": 14,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ATR_MULT",
+   "label": "ATR mult",
+   "default": 1.5,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "09:20",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 88.16,
+  "slippage_measured": true,
+  "ref_lot": 65.0
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

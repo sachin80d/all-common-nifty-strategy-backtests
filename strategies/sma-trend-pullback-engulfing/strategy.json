@@ -1,0 +1,165 @@
+{
+ "id": "sma-trend-pullback-engulfing",
+ "name": "SMA trend pullback engulfing",
+ "description": "In a 200-SMA trend, trades 5-minute NIFTY futures pullbacks to the 20 SMA on an engulfing candle; candle-based stop, 2-ATR target.",
+ "category": "directional_futures",
+ "category_label": "Futures · technical",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "medium",
+ "aliases": [
+  "Goldmine",
+  "Money Machine",
+  "Profit Shooter",
+  "SMA20/SMA200 trend pullback to SMA20 with a candle trigger (engulfing / compressed-range marubozu breakout / pin-bar break), target 2 ATR or 1.5R"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "VARIANT",
+   "label": "Variant",
+   "default": "goldmine",
+   "type": "select",
+   "options": [
+    "goldmine",
+    "money_machine",
+    "profit_shooter"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "DIRECTION",
+   "label": "Direction",
+   "default": "both",
+   "type": "select",
+   "options": [
+    "both",
+    "long_only"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "BAR_MINUTES",
+   "label": "Bar minutes",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SMA_FAST",
+   "label": "SMA fast",
+   "default": 20,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SMA_SLOW",
+   "label": "SMA slow",
+   "default": 200,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ATR_N",
+   "label": "ATR n",
+   "default": 14,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "PULLBACK_ATR",
+   "label": "Pullback ATR",
+   "default": 0.5,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "COMPRESS_ATR",
+   "label": "Compress ATR",
+   "default": 0.75,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "TARGET_ATR",
+   "label": "Target ATR",
+   "default": 2.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "MAX_BARS",
+   "label": "Max bars",
+   "default": 6,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "BREAK_TICK",
+   "label": "Break tick",
+   "default": 0.05,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "ROLL_SKIP_SESSIONS",
+   "label": "Roll skip sessions",
+   "default": 3,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_FROM",
+   "label": "Entry from",
+   "default": "09:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TO",
+   "label": "Entry to",
+   "default": "14:45",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "WARMUP_DAYS",
+   "label": "Warmup days",
+   "default": 10,
+   "type": "int",
+   "advanced": true
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 104.03,
+  "slippage_measured": true,
+  "ref_lot": 67.515
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

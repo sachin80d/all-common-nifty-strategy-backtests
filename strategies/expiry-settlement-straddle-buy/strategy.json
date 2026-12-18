@@ -1,0 +1,63 @@
+{
+ "id": "expiry-settlement-straddle-buy",
+ "name": "Expiry settlement straddle buy",
+ "description": "On NIFTY weekly expiry, buys the ATM straddle ten minutes before the close for a late settlement move; sells at double the cost or two minutes before the bell.",
+ "category": "expiry_day",
+ "category_label": "Expiry day",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "CAS 3:20 straddle",
+  "closing auction straddle"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_BEFORE_CLOSE",
+   "label": "Entry before close",
+   "default": 10,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_BEFORE_CLOSE",
+   "label": "Exit before close",
+   "default": 2,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "TARGET_MULT",
+   "label": "Target mult",
+   "default": 2.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 2.05,
+  "slippage_measured": true,
+  "ref_lot": 67.5
+ },
+ "capital": {
+  "kind": "Premium only",
+  "per_lot": 21713,
+  "basis": "peak premium the strategy had deployed at once"
+ },
+ "notes": []
+}

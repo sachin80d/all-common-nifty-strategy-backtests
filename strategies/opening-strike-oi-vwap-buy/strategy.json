@@ -1,0 +1,125 @@
+{
+ "id": "opening-strike-oi-vwap-buy",
+ "name": "Opening-strike OI at VWAP buy",
+ "description": "Buys the NIFTY ATM call or put when put-call OI change around the opening strike leans one way and a 5-minute candle at VWAP confirms; stepped 20-point stop.",
+ "category": "market_structure",
+ "category_label": "OI · PCR · VIX signals",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "medium",
+ "aliases": [
+  "opening strike PCR VWAP ATR"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "STRIKE_WINDOW",
+   "label": "Strike window",
+   "default": 3,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "PCR_BULL",
+   "label": "PCR bull",
+   "default": 1.2,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "PCR_BEAR",
+   "label": "PCR bear",
+   "default": 0.8,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "BAR_MIN",
+   "label": "Bar min",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ATR_N",
+   "label": "ATR n",
+   "default": 14,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "MIN_BARS",
+   "label": "Min bars",
+   "default": 3,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "VWAP_ATR_BUFFER",
+   "label": "VWAP ATR buffer",
+   "default": 0.5,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "SL_POINTS",
+   "label": "SL points",
+   "default": 20,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ALLOW_REPEAT",
+   "label": "Allow repeat",
+   "default": false,
+   "type": "bool",
+   "advanced": false
+  },
+  {
+   "name": "FIRST_ENTRY",
+   "label": "First entry",
+   "default": "09:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LAST_ENTRY",
+   "label": "Last entry",
+   "default": "14:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 28.38,
+  "slippage_measured": true,
+  "ref_lot": 67.4535
+ },
+ "capital": {
+  "kind": "Premium only",
+  "per_lot": 29757,
+  "basis": "peak premium the strategy had deployed at once"
+ },
+ "notes": []
+}

@@ -1,0 +1,144 @@
+{
+ "id": "writer-flow-otm-buy",
+ "name": "Writer-flow OTM buy",
+ "description": "Measures whether near-the-money calls or puts are being written or bought since 09:20, and buys the first OTM option on the side that flow supports.",
+ "category": "market_structure",
+ "category_label": "OI · PCR · VIX signals",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "medium",
+ "aliases": [
+  "put writing vs call writing",
+  "oi flow quadrants"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "REF_TIME",
+   "label": "Ref time",
+   "default": "09:20",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "FIRST_CHECK",
+   "label": "First check",
+   "default": "10:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LAST_CHECK",
+   "label": "Last check",
+   "default": "14:00",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "CHECK_EVERY_MIN",
+   "label": "Check every min",
+   "default": 15,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "STRIKES_EACH_SIDE",
+   "label": "Strikes each side",
+   "default": 4,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "RATIO",
+   "label": "Ratio",
+   "default": 1.25,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "REQUIRE_LONG_FLOW",
+   "label": "Require long flow",
+   "default": true,
+   "type": "bool",
+   "advanced": false
+  },
+  {
+   "name": "COVERING",
+   "label": "Covering",
+   "default": "economic",
+   "type": "select",
+   "options": [
+    "economic",
+    "source"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "ATR_N",
+   "label": "ATR n",
+   "default": 14,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SL_ATR_MULT",
+   "label": "SL ATR mult",
+   "default": 0.6,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "MIN_SL_FRACTION",
+   "label": "Min SL fraction",
+   "default": 0.5,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "TGT_ATR_MULT",
+   "label": "Tgt ATR mult",
+   "default": 1.2,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "BOOK_PCT",
+   "label": "Book %",
+   "default": 50,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 2,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 6.36,
+  "slippage_measured": true,
+  "ref_lot": 67.4082
+ },
+ "capital": {
+  "kind": "Premium only",
+  "per_lot": 37128,
+  "basis": "peak premium the strategy had deployed at once"
+ },
+ "notes": []
+}

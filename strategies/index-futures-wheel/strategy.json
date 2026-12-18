@@ -1,0 +1,63 @@
+{
+ "id": "index-futures-wheel",
+ "name": "Index futures wheel",
+ "description": "Shorts a monthly NIFTY put; if it finishes in the money, takes long futures and writes monthly calls until one finishes in the money, then repeats.",
+ "category": "positional_options",
+ "category_label": "Option selling · positional",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "medium",
+ "aliases": [
+  "nifty wheel",
+  "cash-secured put + covered call on futures"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "PREMIUM_PCT",
+   "label": "Premium %",
+   "default": 1.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "09:20",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "FULL_SERIES_DAYS",
+   "label": "Full series days",
+   "default": 28,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 45.38,
+  "slippage_measured": true,
+  "ref_lot": 67.1053
+ },
+ "capital": {
+  "kind": "Futures and options margin",
+  "per_lot": 200000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

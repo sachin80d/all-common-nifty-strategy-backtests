@@ -1,0 +1,6 @@
+numpy
+pandas
+pyarrow
+scipy
+requests
+nsefo-lake @ git+https://github.com/sachin80d/india-stockmarket-nse-sensex-future-options-datalake

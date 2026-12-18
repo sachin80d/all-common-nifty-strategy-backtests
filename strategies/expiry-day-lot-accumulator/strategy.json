@@ -1,0 +1,54 @@
+{
+ "id": "expiry-day-lot-accumulator",
+ "name": "Expiry-day lot accumulator",
+ "description": "Adds one NIFTY futures lot at the close of every monthly expiry, never sells, and rolls the whole growing position each month.",
+ "category": "calendar_seasonality",
+ "category_label": "Calendar & seasonality",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "expiry-day SIP",
+  "EXP-SIP vs FTD-SIP"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "BUY_DAY",
+   "label": "Buy day",
+   "default": "monthly_expiry",
+   "type": "select",
+   "options": [
+    "monthly_expiry",
+    "first_trading_day",
+    "expiry_minus_1"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "LOTS_PER_MONTH",
+   "label": "Lots per month",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 122.1,
+  "slippage_measured": true,
+  "ref_lot": 65.7692
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

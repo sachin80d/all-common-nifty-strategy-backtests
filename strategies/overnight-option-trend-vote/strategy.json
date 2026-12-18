@@ -1,0 +1,140 @@
+{
+ "id": "overnight-option-trend-vote",
+ "name": "Overnight option trend vote",
+ "description": "At 15:00, buys a NIFTY call or put one strike OTM when four of five trend indicators agree, and sells it at 09:40 the next morning.",
+ "category": "option_buying",
+ "category_label": "Option buying",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "medium",
+ "aliases": [
+  "btst options nifty",
+  "buy today sell tomorrow option"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "15:00",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "09:40",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "MIN_SCORE",
+   "label": "Min score",
+   "default": 4,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "VIX_MAX",
+   "label": "VIX max",
+   "default": 20,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "RSI_N",
+   "label": "RSI n",
+   "default": 14,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "RSI_BULL",
+   "label": "RSI bull",
+   "default": 55,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "RSI_BEAR",
+   "label": "RSI bear",
+   "default": 45,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ADX_MIN",
+   "label": "ADX min",
+   "default": 20,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EMA_FAST",
+   "label": "EMA fast",
+   "default": 9,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EMA_SLOW",
+   "label": "EMA slow",
+   "default": 21,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ST_PERIOD",
+   "label": "St period",
+   "default": 10,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ST_MULT",
+   "label": "St mult",
+   "default": 3.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "BAR_MINUTES",
+   "label": "Bar minutes",
+   "default": 15,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "STOP_PCT",
+   "label": "Stop %",
+   "default": 0,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 10.11,
+  "slippage_measured": true,
+  "ref_lot": 67.8169
+ },
+ "capital": {
+  "kind": "Premium only",
+  "per_lot": 18603,
+  "basis": "peak premium the strategy had deployed at once"
+ },
+ "notes": []
+}

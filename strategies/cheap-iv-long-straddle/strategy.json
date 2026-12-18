@@ -1,0 +1,126 @@
+{
+ "id": "cheap-iv-long-straddle",
+ "name": "Cheap-IV long straddle",
+ "description": "Buys the next-expiry NIFTY ATM straddle when IV is in the lowest fifth of the past year, exiting on stop, target or an IV rebound.",
+ "category": "market_structure",
+ "category_label": "OI · PCR · VIX signals",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "buy when ivp < 20",
+  "cheap options"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "SCAN_TIME",
+   "label": "Scan time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "IVP_MAX",
+   "label": "IV percentile max",
+   "default": 20,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "IVP_EXIT",
+   "label": "IV percentile exit",
+   "default": 50,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LOOKBACK_DAYS",
+   "label": "Lookback days",
+   "default": 252,
+   "type": "int",
+   "advanced": true
+  },
+  {
+   "name": "MIN_IV_DAYS",
+   "label": "Min IV days",
+   "default": 40,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "IV_MIN_DTE",
+   "label": "IV min DTE",
+   "default": 7,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SL_PCT",
+   "label": "SL %",
+   "default": 30,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "TGT_PCT",
+   "label": "Tgt %",
+   "default": 40,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_DTE",
+   "label": "Exit DTE",
+   "default": 3,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "VIX_GATE",
+   "label": "VIX gate",
+   "default": false,
+   "type": "bool",
+   "advanced": false
+  },
+  {
+   "name": "VIX_RANK_MAX",
+   "label": "VIX rank max",
+   "default": 15,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 11.81,
+  "slippage_measured": true,
+  "ref_lot": 72.3333
+ },
+ "capital": {
+  "kind": "Premium only",
+  "per_lot": 26794,
+  "basis": "peak premium the strategy had deployed at once"
+ },
+ "notes": []
+}

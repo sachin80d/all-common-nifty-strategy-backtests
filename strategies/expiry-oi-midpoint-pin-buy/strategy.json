@@ -1,0 +1,102 @@
+{
+ "id": "expiry-oi-midpoint-pin-buy",
+ "name": "Expiry OI-midpoint pin buy",
+ "description": "On NIFTY weekly expiry, buys the ATM option that gains if the index drifts back to the midpoint between its largest call-OI and put-OI strikes.",
+ "category": "expiry_day",
+ "category_label": "Expiry day",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "max pain convergence",
+  "OI pin reversion"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "CHECK_TIME_1",
+   "label": "Check time 1",
+   "default": "11:00",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "CHECK_TIME_2",
+   "label": "Check time 2",
+   "default": "13:00",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LAST_ENTRY",
+   "label": "Last entry",
+   "default": "14:00",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "PIN_BAND_PTS",
+   "label": "Pin band points",
+   "default": 30,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "PIN_METHOD",
+   "label": "Pin method",
+   "default": "mid_max_oi",
+   "type": "select",
+   "options": [
+    "mid_max_oi",
+    "max_pain"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "STOP_PCT",
+   "label": "Stop %",
+   "default": 30,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "OI_DELAY_SECS",
+   "label": "OI delay secs",
+   "default": 120,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 12.02,
+  "slippage_measured": true,
+  "ref_lot": 67.9032
+ },
+ "capital": {
+  "kind": "Premium only",
+  "per_lot": 5174,
+  "basis": "peak premium the strategy had deployed at once"
+ },
+ "notes": []
+}

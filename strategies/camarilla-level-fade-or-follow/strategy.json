@@ -1,0 +1,107 @@
+{
+ "id": "camarilla-level-fade-or-follow",
+ "name": "Camarilla level fade or follow",
+ "description": "Uses the prior day's Camarilla levels on NIFTY futures: fades a failed test of H3/L3, or follows a 5-minute close past H4/L4. One trade per day.",
+ "category": "directional_futures",
+ "category_label": "Futures · technical",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "medium",
+ "aliases": [
+  "camarilla pivot strategy",
+  "H3 L3 reversal",
+  "H4 L4 breakout"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "BAR_MINUTES",
+   "label": "Bar minutes",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EMA_FILTER",
+   "label": "EMA filter",
+   "default": 20,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "BREAKOUT_TARGET",
+   "label": "Breakout target",
+   "default": "rr",
+   "type": "select",
+   "options": [
+    "rr",
+    "h5"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "BREAKOUT_RR",
+   "label": "Breakout rr",
+   "default": 2.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "REVERSAL_TARGET",
+   "label": "Reversal target",
+   "default": "opposite",
+   "type": "select",
+   "options": [
+    "opposite",
+    "pivot"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "LAST_ENTRY",
+   "label": "Last entry",
+   "default": "14:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "WARMUP_DAYS",
+   "label": "Warmup days",
+   "default": 5,
+   "type": "int",
+   "advanced": true
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 104.41,
+  "slippage_measured": true,
+  "ref_lot": 67.5926
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

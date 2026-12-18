@@ -1,0 +1,153 @@
+{
+ "id": "ema-vwap-squeeze-option-buy",
+ "name": "EMA-VWAP squeeze option buy",
+ "description": "Buys the NIFTY weekly ATM call or put when a 9/20 EMA cross, the VWAP side and a Bollinger squeeze breaking open all agree on 5-minute bars; 15% stop, 30% target.",
+ "category": "option_buying",
+ "category_label": "Option buying",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "medium",
+ "aliases": [
+  "confluence gamma scalper"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "SL_PCT",
+   "label": "SL %",
+   "default": 15,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "TGT_PCT",
+   "label": "Tgt %",
+   "default": 30,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "BB_LEN",
+   "label": "Bb len",
+   "default": 20,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "BB_STD",
+   "label": "Bb std",
+   "default": 2.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "SQUEEZE_PCTILE",
+   "label": "Squeeze pctile",
+   "default": 20,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SQUEEZE_LOOKBACK",
+   "label": "Squeeze lookback",
+   "default": 100,
+   "type": "int",
+   "advanced": true
+  },
+  {
+   "name": "CROSS_BARS",
+   "label": "Cross bars",
+   "default": 3,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_FROM",
+   "label": "Entry from",
+   "default": "09:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LAST_ENTRY",
+   "label": "Last entry",
+   "default": "14:45",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "MAX_TRADES",
+   "label": "Max trades",
+   "default": 4,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "CAPITAL",
+   "label": "Capital",
+   "default": 100000,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "DAILY_LOSS_PCT",
+   "label": "Daily loss %",
+   "default": 3.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "PAUSE_AFTER_STOPS",
+   "label": "Pause after stops",
+   "default": 3,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "PAUSE_SESSIONS",
+   "label": "Pause sessions",
+   "default": 2,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "WARMUP_DAYS",
+   "label": "Warmup days",
+   "default": 12,
+   "type": "int",
+   "advanced": true
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 6.12,
+  "slippage_measured": true,
+  "ref_lot": 66.8033
+ },
+ "capital": {
+  "kind": "Premium only",
+  "per_lot": 20114,
+  "basis": "peak premium the strategy had deployed at once"
+ },
+ "notes": []
+}

@@ -1,0 +1,152 @@
+{
+ "id": "rich-put-skew-spread",
+ "name": "Rich put-skew spread",
+ "description": "When NIFTY put skew is in its top tenth for the year, shorts a 25-delta monthly put and buys a 10-delta put, exiting on target, stop, skew easing or near expiry.",
+ "category": "market_structure",
+ "category_label": "OI · PCR · VIX signals",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "medium",
+ "aliases": [
+  "skew trade",
+  "risk reversal nifty",
+  "25 delta skew"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "SCAN_TIME",
+   "label": "Scan time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "SKEW_DELTA",
+   "label": "Skew delta",
+   "default": 0.25,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "SKEW_PCT_HI",
+   "label": "Skew % hi",
+   "default": 90,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SKEW_PCT_EXIT",
+   "label": "Skew % exit",
+   "default": 50,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LOOKBACK_DAYS",
+   "label": "Lookback days",
+   "default": 252,
+   "type": "int",
+   "advanced": true
+  },
+  {
+   "name": "MIN_SKEW_DAYS",
+   "label": "Min skew days",
+   "default": 40,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "IV_MIN_DTE",
+   "label": "IV min DTE",
+   "default": 7,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "STRUCTURE",
+   "label": "Structure",
+   "default": "put_spread",
+   "type": "select",
+   "options": [
+    "put_spread",
+    "risk_reversal"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "SHORT_DELTA",
+   "label": "Short delta",
+   "default": 0.25,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "WING_DELTA",
+   "label": "Wing delta",
+   "default": 0.1,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "MIN_DTE",
+   "label": "Min DTE",
+   "default": 10,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "STOP_X",
+   "label": "Stop x",
+   "default": 2.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "TP_PCT",
+   "label": "Target %",
+   "default": 50,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_DTE",
+   "label": "Exit DTE",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 153.21,
+  "slippage_measured": true,
+  "ref_lot": 65.0
+ },
+ "capital": {
+  "kind": "Hedged option-selling margin",
+  "per_lot": 65000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

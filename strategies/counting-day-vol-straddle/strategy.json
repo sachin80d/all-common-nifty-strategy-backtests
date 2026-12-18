@@ -1,0 +1,116 @@
+{
+ "id": "counting-day-vol-straddle",
+ "name": "Counting-day vol straddle",
+ "description": "Buys a NIFTY monthly ATM straddle five sessions before an election counting day and sells on an IV spike or at 09:30 on counting morning.",
+ "category": "event",
+ "category_label": "Events & results",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "election result straddle",
+  "exit poll trade",
+  "General-election volatility: long vol into results, short vol / long index after results",
+  "election result day",
+  "lok sabha results nifty"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "COUNT_DATES",
+   "label": "Count dates",
+   "default": "2024-06-04,2025-11-14,2026-05-04",
+   "type": "text",
+   "advanced": false
+  },
+  {
+   "name": "MODE",
+   "label": "Mode",
+   "default": "long_into_count",
+   "type": "select",
+   "options": [
+    "long_into_count",
+    "short_after_count"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "EXPIRY",
+   "label": "Expiry",
+   "default": "monthly",
+   "type": "select",
+   "options": [
+    "monthly",
+    "nearest"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_SESSIONS_BEFORE",
+   "label": "Entry sessions before",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "IV_EXIT",
+   "label": "IV exit",
+   "default": 60.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "COUNT_EXIT_TIME",
+   "label": "Count exit time",
+   "default": "09:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "HOLD_AFTER",
+   "label": "Hold after",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 78.09,
+  "slippage_measured": true,
+  "ref_lot": 70.0
+ },
+ "capital": {
+  "kind": "Premium only",
+  "per_lot": 70489,
+  "basis": "peak premium the strategy had deployed at once"
+ },
+ "notes": []
+}

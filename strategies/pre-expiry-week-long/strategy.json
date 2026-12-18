@@ -1,0 +1,82 @@
+{
+ "id": "pre-expiry-week-long",
+ "name": "Pre-expiry week long",
+ "description": "Buys one NIFTY futures lot at the close four sessions before monthly expiry and sells at the close on expiry day, no stop or target.",
+ "category": "calendar_seasonality",
+ "category_label": "Calendar & seasonality",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "pre-expiry drift",
+  "expiry week return"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "DAYS_BEFORE_EXPIRY",
+   "label": "Days before expiry",
+   "default": 4,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXPIRY_TYPE",
+   "label": "Expiry type",
+   "default": "monthly",
+   "type": "select",
+   "options": [
+    "monthly",
+    "weekly"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "EXIT_ON",
+   "label": "Exit on",
+   "default": "expiry",
+   "type": "select",
+   "options": [
+    "expiry",
+    "before"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "DIRECTION",
+   "label": "Direction",
+   "default": "long",
+   "type": "select",
+   "options": [
+    "long",
+    "short"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 100.4,
+  "slippage_measured": true,
+  "ref_lot": 67.5
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

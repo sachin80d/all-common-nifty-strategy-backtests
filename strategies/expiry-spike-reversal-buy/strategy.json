@@ -1,0 +1,90 @@
+{
+ "id": "expiry-spike-reversal-buy",
+ "name": "Expiry spike reversal buy",
+ "description": "On NIFTY weekly expiry afternoons, buys a near-money put after a sharp 15-minute rally, or a call after a sharp drop, expecting a partial reversal by the close.",
+ "category": "expiry_day",
+ "category_label": "Expiry day",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "expiry afternoon fade"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "CHECK_BEFORE_CLOSE",
+   "label": "Check before close",
+   "default": 60,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LOOKBACK_MIN",
+   "label": "Lookback min",
+   "default": 15,
+   "type": "int",
+   "advanced": true
+  },
+  {
+   "name": "MOVE_TH_PCT",
+   "label": "Move th %",
+   "default": 0.3,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "STRIKE_SHIFT",
+   "label": "Strike shift",
+   "default": 10,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SL_PCT",
+   "label": "SL %",
+   "default": 40,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "TARGET_MULT",
+   "label": "Target mult",
+   "default": 2.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_BEFORE_CLOSE",
+   "label": "Exit before close",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 0.0,
+  "slippage_measured": false,
+  "ref_lot": 75
+ },
+ "capital": {
+  "kind": "Premium only",
+  "per_lot": 18000,
+  "basis": "option-buying capital per lot"
+ },
+ "notes": []
+}

@@ -1,0 +1,112 @@
+{
+ "id": "expiry-writer-follow-short",
+ "name": "Expiry writer-follow short",
+ "description": "On NIFTY expiry day, shorts the strike where writers are adding the most open interest while its price falls, with a stop at that option's day high.",
+ "category": "expiry_day",
+ "category_label": "Expiry day",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "medium",
+ "aliases": [
+  "follow the writers",
+  "OI change expiry selling"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "SCAN_FROM",
+   "label": "Scan from",
+   "default": "09:45",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LAST_ENTRY",
+   "label": "Last entry",
+   "default": "14:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "SCAN_EVERY_MIN",
+   "label": "Scan every min",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "STRIKES_AROUND",
+   "label": "Strikes around",
+   "default": 10,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "OI_THRESHOLD_LOTS",
+   "label": "OI threshold lots",
+   "default": 20000,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_OI_LOTS",
+   "label": "Exit OI lots",
+   "default": 10000,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "OI_LAG_S",
+   "label": "OI lag s",
+   "default": 60,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "FALL_LOOKBACK_MIN",
+   "label": "Fall lookback min",
+   "default": 15,
+   "type": "int",
+   "advanced": true
+  },
+  {
+   "name": "MIN_PREMIUM",
+   "label": "Min premium",
+   "default": 2.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "MAX_TRADES",
+   "label": "Max trades",
+   "default": 2,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 16.92,
+  "slippage_measured": true,
+  "ref_lot": 67.4242
+ },
+ "capital": {
+  "kind": "Full option-selling margin",
+  "per_lot": 140000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

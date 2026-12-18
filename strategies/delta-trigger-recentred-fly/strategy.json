@@ -1,0 +1,94 @@
+{
+ "id": "delta-trigger-recentred-fly",
+ "name": "Delta-trigger re-centred fly",
+ "description": "Shorts a NIFTY ATM straddle with cheap 0.10-delta wings, and closes and re-centres the whole position whenever a short leg's delta passes 0.65.",
+ "category": "intraday_option_selling",
+ "category_label": "Option selling · intraday",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "medium",
+ "aliases": [
+  "delta hedged straddle",
+  "re-centring iron fly",
+  "ATM straddle / 1-SD 20-delta strangle with 5-minute delta checks: add or roll legs at delta 0.2/0.3 depending on VIX direction; flat at delta 0.9 or 2% capital loss",
+  "non-directional options strategy",
+  "delta-neutral adjustment straddle"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "09:20",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "WING_DELTA",
+   "label": "Wing delta",
+   "default": 0.1,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "DELTA_THRESHOLD",
+   "label": "Delta threshold",
+   "default": 0.65,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "MAX_ADJUSTMENTS",
+   "label": "Max adjustments",
+   "default": 3,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "CHECK_MIN",
+   "label": "Check min",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LAST_RECENTRE",
+   "label": "Last recentre",
+   "default": "14:45",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 4.39,
+  "slippage_measured": true,
+  "ref_lot": 67.691
+ },
+ "capital": {
+  "kind": "Hedged option-selling margin",
+  "per_lot": 65000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

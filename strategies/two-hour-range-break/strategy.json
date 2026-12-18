@@ -1,0 +1,95 @@
+{
+ "id": "two-hour-range-break",
+ "name": "Two-hour range break",
+ "description": "Trades a 5-minute close outside the NIFTY futures 09:15–11:15 range, with the far side as stop and a target one range-width away.",
+ "category": "directional_futures",
+ "category_label": "Futures · technical",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "2 hour ORB",
+  "ORB 11:15"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "RANGE_END",
+   "label": "Range end",
+   "default": "11:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "BAR_MINUTES",
+   "label": "Bar minutes",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "TARGET_MODE",
+   "label": "Target mode",
+   "default": "width",
+   "type": "select",
+   "options": [
+    "width",
+    "points"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "TARGET_WIDTH_MULT",
+   "label": "Target width mult",
+   "default": 1.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "TARGET_POINTS",
+   "label": "Target points",
+   "default": 150,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LAST_ENTRY",
+   "label": "Last entry",
+   "default": "14:45",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "SQUARE_OFF",
+   "label": "Square off",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 103.85,
+  "slippage_measured": true,
+  "ref_lot": 67.2269
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

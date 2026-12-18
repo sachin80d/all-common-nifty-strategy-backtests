@@ -1,0 +1,69 @@
+{
+ "id": "forty-percent-premium-strangle",
+ "name": "40%-premium strangle",
+ "description": "At 10:00, shorts the NIFTY call and put priced near 40% of the ATM option, each leg with its own 1.75x stop, closing at 15:15.",
+ "category": "intraday_option_selling",
+ "category_label": "Option selling · intraday",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "decoupled 1.75x stops"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "10:00",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "PREMIUM_RATIO",
+   "label": "Premium ratio",
+   "default": 0.4,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "LEG_SL_MULT",
+   "label": "Leg SL mult",
+   "default": 1.75,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 11.96,
+  "slippage_measured": true,
+  "ref_lot": 67.439
+ },
+ "capital": {
+  "kind": "Full option-selling margin",
+  "per_lot": 140000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

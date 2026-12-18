@@ -1,0 +1,116 @@
+{
+ "id": "rupee-managed-midday-straddle",
+ "name": "Rupee-managed midday straddle",
+ "description": "Shorts the NIFTY ATM straddle at 11:45 and manages it purely on rupee P&L per lot: ₹1,000 target, ₹250 stop and a trailing profit lock.",
+ "category": "intraday_option_selling",
+ "category_label": "Option selling · intraday",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "medium",
+ "aliases": [
+  "MTM based straddle",
+  "lock and trail",
+  "broker level trail SL",
+  "account MTM square-off",
+  "1-strike-OTM short strangle at a fixed late-morning time, exit on combined MTM target or MTM stop",
+  "mtm based strangle"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "11:45",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "STRIKES_OTM",
+   "label": "Strikes OTM",
+   "default": 0,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "TARGET_PER_LOT",
+   "label": "Target per lot",
+   "default": 1000,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "STOP_PER_LOT",
+   "label": "Stop per lot",
+   "default": 250,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "USE_LOCK_TRAIL",
+   "label": "Use lock trail",
+   "default": true,
+   "type": "bool",
+   "advanced": false
+  },
+  {
+   "name": "LOCK_TRIGGER_PER_LOT",
+   "label": "Lock trigger per lot",
+   "default": 500,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LOCK_PER_LOT",
+   "label": "Lock per lot",
+   "default": 150,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "TRAIL_STEP_PER_LOT",
+   "label": "Trail step per lot",
+   "default": 200,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "TRAIL_LOCK_PER_LOT",
+   "label": "Trail lock per lot",
+   "default": 100,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 10.05,
+  "slippage_measured": true,
+  "ref_lot": 67.439
+ },
+ "capital": {
+  "kind": "Full option-selling margin",
+  "per_lot": 140000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

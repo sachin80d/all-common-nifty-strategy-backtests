@@ -1,0 +1,95 @@
+{
+ "id": "swing-high-break-call",
+ "name": "Swing-high break call",
+ "description": "Buys a 0.5-delta NIFTY call when price breaks the latest swing high of a rising 5-minute swing structure; stop at the last higher low, 2:1 target.",
+ "category": "option_buying",
+ "category_label": "Option buying",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "medium",
+ "aliases": [],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "BAR_MINUTES",
+   "label": "Bar minutes",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "FRACTAL",
+   "label": "Fractal",
+   "default": 2,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "CALL_DELTA",
+   "label": "Call delta",
+   "default": 0.5,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "RR",
+   "label": "Rr",
+   "default": 2.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_START",
+   "label": "Entry start",
+   "default": "09:45",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LAST_ENTRY",
+   "label": "Last entry",
+   "default": "14:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "AVOID_0DTE",
+   "label": "Avoid 0dte",
+   "default": true,
+   "type": "bool",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 9.68,
+  "slippage_measured": true,
+  "ref_lot": 68.1481
+ },
+ "capital": {
+  "kind": "Premium only",
+  "per_lot": 19477,
+  "basis": "peak premium the strategy had deployed at once"
+ },
+ "notes": []
+}

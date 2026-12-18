@@ -1,0 +1,82 @@
+{
+ "id": "pivot-reclaim-scale-in",
+ "name": "Pivot reclaim scale-in",
+ "description": "Trades NIFTY futures when price crosses back through the daily pivot after opening beyond it, adds at S1/R1, and books at S2/S3 or R2/R3.",
+ "category": "directional_futures",
+ "category_label": "Futures · technical",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "pivot point strategy"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "PIVOT_TYPE",
+   "label": "Pivot type",
+   "default": "classic",
+   "type": "select",
+   "options": [
+    "classic",
+    "woodie",
+    "camarilla",
+    "fibonacci"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "T1_LOTS",
+   "label": "T1 lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "T2_LOTS",
+   "label": "T2 lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ADD_LOTS",
+   "label": "Add lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LAST_ENTRY",
+   "label": "Last entry",
+   "default": "14:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 53.72,
+  "slippage_measured": true,
+  "ref_lot": 67.7203
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

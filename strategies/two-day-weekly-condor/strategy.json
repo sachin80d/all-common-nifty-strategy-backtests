@@ -1,0 +1,77 @@
+{
+ "id": "two-day-weekly-condor",
+ "name": "Two-day weekly condor",
+ "description": "At 15:00 two sessions before the NIFTY weekly expiry, sells an iron condor three strikes wide of ATM and leaves it untouched until 15:15 on expiry day.",
+ "category": "positional_options",
+ "category_label": "Option selling · positional",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "streak time based iron condor",
+  "Tuesday 3pm condor (old Thursday expiry)"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "15:00",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_DTE_TRADING_DAYS",
+   "label": "Entry DTE trading days",
+   "default": 2,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SHORT_OFFSET",
+   "label": "Short offset",
+   "default": 3,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "WING_OFFSET",
+   "label": "Wing offset",
+   "default": 4,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 5.23,
+  "slippage_measured": true,
+  "ref_lot": 67.5
+ },
+ "capital": {
+  "kind": "Hedged option-selling margin",
+  "per_lot": 65000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

@@ -1,0 +1,209 @@
+{
+ "id": "regime-picked-credit-structures",
+ "name": "Regime-picked credit structures",
+ "description": "Shorts a NIFTY weekly credit spread or iron condor chosen by daily ADX and Supertrend, only when India VIX is not near its yearly low, held a few days.",
+ "category": "positional_options",
+ "category_label": "Option selling · positional",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "high",
+ "aliases": [
+  "NiftyOptionsSystem"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "MIN_DTE",
+   "label": "Min DTE",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "MAX_DTE",
+   "label": "Max DTE",
+   "default": 9,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "IV_RANK_FLOOR",
+   "label": "IV rank floor",
+   "default": 20,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "IVR_LOOKBACK",
+   "label": "IV rank lookback",
+   "default": 252,
+   "type": "int",
+   "advanced": true
+  },
+  {
+   "name": "ADX_N",
+   "label": "ADX n",
+   "default": 14,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ADX_TREND",
+   "label": "ADX trend",
+   "default": 20,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ST_PERIOD",
+   "label": "St period",
+   "default": 10,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ST_MULT",
+   "label": "St mult",
+   "default": 3.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "RANGE_SCORE_TH",
+   "label": "Range score th",
+   "default": 60,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "MP_BAND_PCT",
+   "label": "Mp band %",
+   "default": 2.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "PCR_BAND",
+   "label": "PCR band",
+   "default": 0.5,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "CONC_STRIKES",
+   "label": "Conc strikes",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "CONC_SCALE",
+   "label": "Conc scale",
+   "default": 2.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "SHORT_DELTA",
+   "label": "Short delta",
+   "default": 0.175,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "MAX_POT",
+   "label": "Max pot",
+   "default": 0.35,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "WALL_K",
+   "label": "Wall k",
+   "default": 2.5,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "NEAR_WALL_STRIKES",
+   "label": "Near wall strikes",
+   "default": 0,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "WALL_STRIKES",
+   "label": "Wall strikes",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "WIDTH_STRIKES",
+   "label": "Width strikes",
+   "default": 4,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "TP_PCT",
+   "label": "Target %",
+   "default": 50,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SL_PCT",
+   "label": "SL %",
+   "default": 100,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "MIN_DTE_EXIT",
+   "label": "Min DTE exit",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 107.97,
+  "slippage_measured": true,
+  "ref_lot": 65.5814
+ },
+ "capital": {
+  "kind": "Hedged option-selling margin",
+  "per_lot": 65000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

@@ -1,0 +1,85 @@
+{
+ "id": "fifteen-delta-strangle-with-mtm-caps",
+ "name": "15-delta strangle with MTM caps",
+ "description": "At 09:20, shorts the NIFTY call and put nearest 0.15 delta. Each leg has a 30% stop, and the trade also exits at a ₹2,000 loss or ₹1,500 profit per lot.",
+ "category": "intraday_option_selling",
+ "category_label": "Option selling · intraday",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "medium",
+ "aliases": [
+  "15 delta strangle",
+  "20 delta strangle",
+  "delta strangle intraday"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "TARGET_DELTA",
+   "label": "Target delta",
+   "default": 0.15,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "09:20",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LEG_SL_PCT",
+   "label": "Leg SL %",
+   "default": 30,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "MTM_SL_PER_LOT",
+   "label": "MTM SL per lot",
+   "default": 2000,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "MTM_TARGET_PER_LOT",
+   "label": "MTM target per lot",
+   "default": 1500,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:20",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 9.26,
+  "slippage_measured": true,
+  "ref_lot": 67.439
+ },
+ "capital": {
+  "kind": "Full option-selling margin",
+  "per_lot": 140000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

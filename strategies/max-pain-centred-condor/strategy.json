@@ -1,0 +1,94 @@
+{
+ "id": "max-pain-centred-condor",
+ "name": "Max-pain centred condor",
+ "description": "Three sessions before NIFTY weekly expiry, shorts an iron condor centred on the max-pain strike and holds to expiry, closing a side if breached.",
+ "category": "market_structure",
+ "category_label": "OI · PCR · VIX signals",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "medium",
+ "aliases": [
+  "iron condor using max pain",
+  "max pain positional straddle",
+  "1-DTE short strangle centred on max pain: sell call and put equidistant (e.g. 200 pts) from max pain, hold to expiry",
+  "max pain strangle",
+  "max pain convergence sell"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "DAYS_BEFORE_EXPIRY",
+   "label": "Days before expiry",
+   "default": 3,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "10:00",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "DIST_PTS",
+   "label": "Dist points",
+   "default": 200,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "WINGS",
+   "label": "Wings",
+   "default": true,
+   "type": "bool",
+   "advanced": false
+  },
+  {
+   "name": "WING_PTS",
+   "label": "Wing points",
+   "default": 200,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "MAX_LOSS_X_CREDIT",
+   "label": "Max loss x credit",
+   "default": 0,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 5.0,
+  "slippage_measured": true,
+  "ref_lot": 67.3529
+ },
+ "capital": {
+  "kind": "Hedged option-selling margin",
+  "per_lot": 65000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

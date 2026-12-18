@@ -1,0 +1,84 @@
+{
+ "id": "hourly-rsi-65-40-trend",
+ "name": "Hourly RSI 65/40 trend",
+ "description": "Goes long NIFTY futures when hourly RSI(14) rises through 65 and stays in, overnight if needed, until hourly RSI closes under 40.",
+ "category": "directional_futures",
+ "category_label": "Futures · technical",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "RSI 65 40",
+  "RSI breakout momentum"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "RSI_PERIOD",
+   "label": "RSI period",
+   "default": 14,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_LEVEL",
+   "label": "Entry level",
+   "default": 65,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_LEVEL",
+   "label": "Exit level",
+   "default": 40,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "BAR_MINUTES",
+   "label": "Bar minutes",
+   "default": 60,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ROLL_TIME",
+   "label": "Roll time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "WARMUP_DAYS",
+   "label": "Warmup days",
+   "default": 20,
+   "type": "int",
+   "advanced": true
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 122.14,
+  "slippage_measured": true,
+  "ref_lot": 68.1579
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

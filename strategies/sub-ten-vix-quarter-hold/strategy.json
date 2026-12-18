@@ -1,0 +1,81 @@
+{
+ "id": "sub-ten-vix-quarter-hold",
+ "name": "Sub-10 VIX quarter hold",
+ "description": "Buys NIFTY futures the morning after India VIX first closes under 10 in two months and holds about three months, rolling monthly.",
+ "category": "market_structure",
+ "category_label": "OI · PCR · VIX signals",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "vix below 10",
+  "complacency signal"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "VIX_MODE",
+   "label": "VIX mode",
+   "default": "absolute",
+   "type": "select",
+   "options": [
+    "absolute",
+    "rank"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "VIX_LEVEL",
+   "label": "VIX level",
+   "default": 10.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "RANK_PCT",
+   "label": "Rank %",
+   "default": 15.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "MIN_GAP_SESSIONS",
+   "label": "Min gap sessions",
+   "default": 42,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "HOLD_DAYS",
+   "label": "Hold days",
+   "default": 63,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 72.44,
+  "slippage_measured": true,
+  "ref_lot": 70.0
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

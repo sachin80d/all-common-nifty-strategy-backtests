@@ -1,0 +1,106 @@
+{
+ "id": "strong-open-range-extension",
+ "name": "Strong-open range extension",
+ "description": "After a decisive one-way first half hour in NIFTY futures, trades that way only if price clears the last five 30-minute candles' range by a full range, held 90 minutes.",
+ "category": "directional_futures",
+ "category_label": "Futures · technical",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "open drive",
+  "opening drive",
+  "market profile open drive"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "OPEN_NEAR_PCT",
+   "label": "Open near %",
+   "default": 10.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "CLOSE_IN_PCT",
+   "label": "Close in %",
+   "default": 20.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "ATR_MULT",
+   "label": "ATR mult",
+   "default": 0.5,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "ATR_DAYS",
+   "label": "ATR days",
+   "default": 20,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LOOKBACK_BARS",
+   "label": "Lookback bars",
+   "default": 5,
+   "type": "int",
+   "advanced": true
+  },
+  {
+   "name": "BREAKOUT_MULT",
+   "label": "Breakout mult",
+   "default": 1.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "HOLD_BARS",
+   "label": "Hold bars",
+   "default": 3,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_CUTOFF",
+   "label": "Entry cutoff",
+   "default": "14:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 38.98,
+  "slippage_measured": true,
+  "ref_lot": 65.0
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

@@ -1,0 +1,92 @@
+{
+ "id": "put-call-ratio-three-day-fade",
+ "name": "Put-call ratio three-day fade",
+ "description": "Trades NIFTY futures against an unusually high or low daily put-call ratio and holds three sessions with no stop or target.",
+ "category": "research_anomaly",
+ "category_label": "Research Anomaly",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "medium",
+ "aliases": [
+  "put call ratio contrarian",
+  "PCR extremes"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "PCR_TYPE",
+   "label": "PCR type",
+   "default": "volume",
+   "type": "select",
+   "options": [
+    "volume",
+    "oi"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "SIGN",
+   "label": "Sign",
+   "default": "contrarian",
+   "type": "select",
+   "options": [
+    "contrarian",
+    "momentum"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "Z_TH",
+   "label": "Z th",
+   "default": 1.5,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "HOLD_SESSIONS",
+   "label": "Hold sessions",
+   "default": 3,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "WINDOW",
+   "label": "Window",
+   "default": 250,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "PCR_EXPIRIES",
+   "label": "PCR expiries",
+   "default": 3,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 165.99,
+  "slippage_measured": true,
+  "ref_lot": 66.0526
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

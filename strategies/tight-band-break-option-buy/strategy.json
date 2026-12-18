@@ -1,0 +1,160 @@
+{
+ "id": "tight-band-break-option-buy",
+ "name": "Tight-band break option buy",
+ "description": "Buys the NIFTY ATM call or put when a 5-minute bar breaks out of narrow Bollinger Bands with trend, RSI and volume in agreement, exiting on small index moves.",
+ "category": "option_buying",
+ "category_label": "Option buying",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "medium",
+ "aliases": [
+  "Confluence Gamma Scalper"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "BB_LEN",
+   "label": "Bb len",
+   "default": 20,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "BB_STD",
+   "label": "Bb std",
+   "default": 2.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "SQUEEZE_PCT",
+   "label": "Squeeze %",
+   "default": 30,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SQUEEZE_BARS",
+   "label": "Squeeze bars",
+   "default": 40,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SQUEEZE_RECENT",
+   "label": "Squeeze recent",
+   "default": 4,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "RSI_CALL_LO",
+   "label": "RSI call lo",
+   "default": 54,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "RSI_CALL_HI",
+   "label": "RSI call hi",
+   "default": 75,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "RSI_PUT_LO",
+   "label": "RSI put lo",
+   "default": 25,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "RSI_PUT_HI",
+   "label": "RSI put hi",
+   "default": 46,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "VOL_BARS",
+   "label": "Vol bars",
+   "default": 20,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "TGT_ATR",
+   "label": "Tgt ATR",
+   "default": 0.5,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "SL_ATR",
+   "label": "SL ATR",
+   "default": 0.25,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_FROM",
+   "label": "Entry from",
+   "default": "09:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LAST_ENTRY",
+   "label": "Last entry",
+   "default": "14:45",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "MAX_TRADES",
+   "label": "Max trades",
+   "default": 3,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "WARMUP_DAYS",
+   "label": "Warmup days",
+   "default": 10,
+   "type": "int",
+   "advanced": true
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 6.23,
+  "slippage_measured": true,
+  "ref_lot": 67.6168
+ },
+ "capital": {
+  "kind": "Premium only",
+  "per_lot": 20137,
+  "basis": "peak premium the strategy had deployed at once"
+ },
+ "notes": []
+}

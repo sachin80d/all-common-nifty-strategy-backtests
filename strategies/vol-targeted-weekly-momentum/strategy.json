@@ -1,0 +1,91 @@
+{
+ "id": "vol-targeted-weekly-momentum",
+ "name": "Vol-targeted weekly momentum",
+ "description": "Each week, goes long NIFTY futures if the trailing 12-month return is positive, short if negative, sizing lots to a 15% volatility target.",
+ "category": "research_anomaly",
+ "category_label": "Research Anomaly",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "medium",
+ "aliases": [
+  "absolute momentum NSE futures",
+  "trend following stock futures"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "LOOKBACK_WEEKS",
+   "label": "Lookback weeks",
+   "default": 52,
+   "type": "int",
+   "advanced": true
+  },
+  {
+   "name": "SKIP_WEEKS",
+   "label": "Skip weeks",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "TARGET_VOL_PCT",
+   "label": "Target vol %",
+   "default": 15.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "VOL_DAYS",
+   "label": "Vol days",
+   "default": 60,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "BASE_LOTS",
+   "label": "Base lots",
+   "default": 2,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "MAX_LOTS",
+   "label": "Max lots",
+   "default": 6,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "REBALANCE_TIME",
+   "label": "Rebalance time",
+   "default": "09:20",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "ROLL_TIME",
+   "label": "Roll time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 51.45,
+  "slippage_measured": true,
+  "ref_lot": 68.9623
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

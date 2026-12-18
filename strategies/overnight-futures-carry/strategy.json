@@ -1,0 +1,60 @@
+{
+ "id": "overnight-futures-carry",
+ "name": "Overnight futures carry",
+ "description": "Every session, buys one NIFTY futures lot at 15:15 and sells it at 09:16 the next morning, so the position is held only overnight.",
+ "category": "calendar_seasonality",
+ "category_label": "Calendar & seasonality",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "BTST nifty futures",
+  "buy close sell open",
+  "overnight anomaly nifty",
+  "night vs day split",
+  "Overnight hold: buy NIFTY futures at 15:15, sell next morning (09:30)",
+  "BTST"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "09:16",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 130.13,
+  "slippage_measured": true,
+  "ref_lot": 67.449
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

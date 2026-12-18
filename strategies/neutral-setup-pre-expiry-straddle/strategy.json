@@ -1,0 +1,97 @@
+{
+ "id": "neutral-setup-pre-expiry-straddle",
+ "name": "Neutral-setup pre-expiry straddle",
+ "description": "The session before NIFTY weekly expiry, buys the ATM straddle at 10:00 if the put-call ratio is near 1, VIX is low and price sits at VWAP.",
+ "category": "expiry_day",
+ "category_label": "Expiry day",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "Wednesday straddle (old Thursday expiry)"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "10:00",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "PCR_MIN",
+   "label": "PCR min",
+   "default": 0.9,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "PCR_MAX",
+   "label": "PCR max",
+   "default": 1.1,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "VIX_MAX",
+   "label": "VIX max",
+   "default": 16.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "VWAP_BAND_PCT",
+   "label": "VWAP band %",
+   "default": 0.1,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "TARGET_PCT",
+   "label": "Target %",
+   "default": 40,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SL_PCT",
+   "label": "SL %",
+   "default": 80,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:00",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 3.48,
+  "slippage_measured": true,
+  "ref_lot": 68.75
+ },
+ "capital": {
+  "kind": "Premium only",
+  "per_lot": 13029,
+  "basis": "peak premium the strategy had deployed at once"
+ },
+ "notes": []
+}

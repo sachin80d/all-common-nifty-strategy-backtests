@@ -1,0 +1,102 @@
+{
+ "id": "carry-premium-deviation",
+ "name": "Carry premium deviation",
+ "description": "Each day, compares NIFTY futures' premium to spot with fair carry, and trades the future for five sessions when that premium is unusually rich or cheap.",
+ "category": "stock_fno",
+ "category_label": "Stock F&O",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "premium discount futures signal",
+  "cost of carry signal"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "MODE",
+   "label": "Mode",
+   "default": "trend",
+   "type": "select",
+   "options": [
+    "trend",
+    "contrarian"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "Z_WINDOW",
+   "label": "Z window",
+   "default": 60,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "Z_ENTRY",
+   "label": "Z entry",
+   "default": 1.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "RATE_PCT",
+   "label": "Rate %",
+   "default": 5.5,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "DIV_YIELD_PCT",
+   "label": "Div yield %",
+   "default": 1.2,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "SIGNAL_TIME",
+   "label": "Signal time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "HOLD_DAYS",
+   "label": "Hold days",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 87.5,
+  "slippage_measured": true,
+  "ref_lot": 67.1212
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

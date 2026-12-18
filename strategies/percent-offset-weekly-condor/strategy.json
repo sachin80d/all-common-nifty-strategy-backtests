@@ -1,0 +1,104 @@
+{
+ "id": "percent-offset-weekly-condor",
+ "name": "Percent-offset weekly condor",
+ "description": "Shorts a NIFTY weekly iron condor with short strikes 2% from the index and 150-point wings; exits at half the credit or a 1.5x-credit loss.",
+ "category": "positional_options",
+ "category_label": "Option selling · positional",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "Iron_condor signal pipeline"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "09:20",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "MIN_DTE",
+   "label": "Min DTE",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "MAX_DTE",
+   "label": "Max DTE",
+   "default": 7,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "OTM_PCT",
+   "label": "OTM %",
+   "default": 2.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "WING_PTS",
+   "label": "Wing points",
+   "default": 150,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "MIN_CREDIT",
+   "label": "Min credit",
+   "default": 0.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "TP_PCT",
+   "label": "Target %",
+   "default": 50,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SL_MULT",
+   "label": "SL mult",
+   "default": 1.5,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 8.92,
+  "slippage_measured": true,
+  "ref_lot": 67.6415
+ },
+ "capital": {
+  "kind": "Hedged option-selling margin",
+  "per_lot": 65000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

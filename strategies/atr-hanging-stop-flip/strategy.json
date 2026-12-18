@@ -1,0 +1,99 @@
+{
+ "id": "atr-hanging-stop-flip",
+ "name": "ATR hanging-stop flip",
+ "description": "Always positioned in NIFTY futures: long above an ATR stop hung from the recent high, short below one hung from the recent low, switching on 15-minute closes.",
+ "category": "directional_futures",
+ "category_label": "Futures · technical",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "chandelier exit",
+  "ATR trailing stop",
+  "CE"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "ATR_PERIOD",
+   "label": "ATR period",
+   "default": 22,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "MULTIPLIER",
+   "label": "Multiplier",
+   "default": 3.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "USE_CLOSE_EXTREMES",
+   "label": "Use close extremes",
+   "default": true,
+   "type": "bool",
+   "advanced": false
+  },
+  {
+   "name": "BAR_MINUTES",
+   "label": "Bar minutes",
+   "default": 15,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ZLSMA_FILTER",
+   "label": "Zlsma filter",
+   "default": false,
+   "type": "bool",
+   "advanced": false
+  },
+  {
+   "name": "ZLSMA_PERIOD",
+   "label": "Zlsma period",
+   "default": 50,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ROLL_TIME",
+   "label": "Roll time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "WARMUP_DAYS",
+   "label": "Warmup days",
+   "default": 10,
+   "type": "int",
+   "advanced": true
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 101.01,
+  "slippage_measured": true,
+  "ref_lot": 67.6271
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

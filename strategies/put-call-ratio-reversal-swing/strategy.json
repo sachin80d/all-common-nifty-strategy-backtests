@@ -1,0 +1,92 @@
+{
+ "id": "put-call-ratio-reversal-swing",
+ "name": "Put-call ratio reversal swing",
+ "description": "Checks NIFTY's put-call ratio at 15:20: above 1.3 it goes long futures the next morning, below 0.7 it goes short, and it exits once the ratio is back in its normal band.",
+ "category": "market_structure",
+ "category_label": "OI · PCR · VIX signals",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "pcr contrarian",
+  "pcr above 1.3 buy",
+  "pcr below 0.7 sell"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "UPPER",
+   "label": "Upper",
+   "default": 1.3,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "LOWER",
+   "label": "Lower",
+   "default": 0.7,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "MAX_HOLD_DAYS",
+   "label": "Max hold days",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ATR_N",
+   "label": "ATR n",
+   "default": 14,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ATR_MULT",
+   "label": "ATR mult",
+   "default": 1.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "SIGNAL_TIME",
+   "label": "Signal time",
+   "default": "15:20",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "09:20",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 115.54,
+  "slippage_measured": true,
+  "ref_lot": 67.8889
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

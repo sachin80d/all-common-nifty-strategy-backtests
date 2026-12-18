@@ -1,0 +1,104 @@
+{
+ "id": "one-sigma-vix-strangle",
+ "name": "One-sigma VIX strangle",
+ "description": "Roughly two weeks before NIFTY monthly expiry, shorts a strangle at the one-standard-deviation move implied by India VIX and holds to expiry.",
+ "category": "positional_options",
+ "category_label": "Option selling · positional",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "VIX based strangle",
+  "expected move strangle",
+  "straddle-width strangle"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_CAL_DTE",
+   "label": "Entry cal DTE",
+   "default": 15,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "MIN_DTE",
+   "label": "Min DTE",
+   "default": 3,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "METHOD",
+   "label": "Method",
+   "default": "vix_sd",
+   "type": "select",
+   "options": [
+    "vix_sd",
+    "straddle",
+    "delta"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "SD_MULT",
+   "label": "SD mult",
+   "default": 1.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "DELTA_TARGET",
+   "label": "Delta target",
+   "default": 0.3,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "STOP_MULT",
+   "label": "Stop mult",
+   "default": 0.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 2.39,
+  "slippage_measured": true,
+  "ref_lot": 67.5
+ },
+ "capital": {
+  "kind": "Full option-selling margin",
+  "per_lot": 140000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

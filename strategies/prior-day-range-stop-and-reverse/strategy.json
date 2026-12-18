@@ -1,0 +1,64 @@
+{
+ "id": "prior-day-range-stop-and-reverse",
+ "name": "Prior-day range stop-and-reverse",
+ "description": "Goes long NIFTY futures above yesterday's high and flips short below yesterday's low, carrying the position overnight.",
+ "category": "directional_futures",
+ "category_label": "Futures · technical",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "pdh pdl breakout",
+  "previous day high low breakout",
+  "Previous-day high/low breakout, always in the market (PDH long / PDL short, opposite level is stop)"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "FILTER_PTS",
+   "label": "Filter points",
+   "default": 1.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "LONG_ONLY",
+   "label": "Long only",
+   "default": false,
+   "type": "bool",
+   "advanced": false
+  },
+  {
+   "name": "ROLL_TIME",
+   "label": "Roll time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 133.51,
+  "slippage_measured": true,
+  "ref_lot": 67.6357
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

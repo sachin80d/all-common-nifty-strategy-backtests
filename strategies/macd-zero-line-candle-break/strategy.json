@@ -1,0 +1,73 @@
+{
+ "id": "macd-zero-line-candle-break",
+ "name": "MACD zero-line candle break",
+ "description": "On the day NIFTY futures' daily MACD line crosses zero, trades the first break of that day's high or low, with the stop at the candle's opposite end.",
+ "category": "directional_futures",
+ "category_label": "Futures · technical",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "MACD zero line breakout"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "FAST",
+   "label": "Fast",
+   "default": 12,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SLOW",
+   "label": "Slow",
+   "default": 26,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SIDES",
+   "label": "Sides",
+   "default": "both",
+   "type": "select",
+   "options": [
+    "both",
+    "long_only"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "ROLL_TIME",
+   "label": "Roll time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 294.45,
+  "slippage_measured": true,
+  "ref_lot": 65.9091
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

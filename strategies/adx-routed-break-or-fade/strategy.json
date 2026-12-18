@@ -1,0 +1,113 @@
+{
+ "id": "adx-routed-break-or-fade",
+ "name": "ADX-routed break or fade",
+ "description": "Trades NIFTY futures as an opening-range breakout when 5-minute ADX shows trend, or as a fade back to VWAP when ADX is low.",
+ "category": "directional_futures",
+ "category_label": "Futures · technical",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "medium",
+ "aliases": [
+  "regime adaptive",
+  "ADX regime router: trending -> VWAP-confirmed opening-range breakout; ranging -> fade back to VWAP",
+  "Regime Adaptive strategy"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "ADX_N",
+   "label": "ADX n",
+   "default": 14,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ADX_TREND",
+   "label": "ADX trend",
+   "default": 25,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ADX_RANGE",
+   "label": "ADX range",
+   "default": 20,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "OR_END",
+   "label": "Or end",
+   "default": "09:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "STRETCH_ATR",
+   "label": "Stretch ATR",
+   "default": 1.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "STOP_ATR",
+   "label": "Stop ATR",
+   "default": 0.5,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "LAST_ENTRY",
+   "label": "Last entry",
+   "default": "14:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "MAX_TRADES",
+   "label": "Max trades",
+   "default": 2,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "BAR_MIN",
+   "label": "Bar min",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 141.6,
+  "slippage_measured": true,
+  "ref_lot": 67.5301
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

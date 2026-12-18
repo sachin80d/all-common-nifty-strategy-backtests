@@ -1,0 +1,109 @@
+{
+ "id": "max-pain-pull-futures",
+ "name": "Max-pain pull futures",
+ "description": "Two sessions before the NIFTY weekly expiry, positions futures toward the max-pain strike and exits once the index is within 50 points of it.",
+ "category": "market_structure",
+ "category_label": "OI · PCR · VIX signals",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "medium",
+ "aliases": [
+  "max pain convergence",
+  "max pain magnet"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "DAYS_BEFORE_EXPIRY",
+   "label": "Days before expiry",
+   "default": 2,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "10:00",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "GAP_PCT",
+   "label": "Gap %",
+   "default": 0.3,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "GAP_MAX_PCT",
+   "label": "Gap max %",
+   "default": 1.5,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "VIX_MAX",
+   "label": "VIX max",
+   "default": 14.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "BAND_PTS",
+   "label": "Band points",
+   "default": 50,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ATR_STOP",
+   "label": "ATR stop",
+   "default": 0.75,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "SIDE_MODE",
+   "label": "Side mode",
+   "default": "gravity",
+   "type": "select",
+   "options": [
+    "gravity",
+    "momentum"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 103.45,
+  "slippage_measured": true,
+  "ref_lot": 68.5
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

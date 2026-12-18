@@ -1,0 +1,102 @@
+{
+ "id": "mother-bar-breakout-15m",
+ "name": "Mother-bar breakout (15-min)",
+ "description": "Spots the first 15-minute inside bar of the day on NIFTY futures and trades a break of the bar before it, with the stop at the opposite end and two profit targets.",
+ "category": "directional_futures",
+ "category_label": "Futures · technical",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "inside bar strategy",
+  "mother candle breakout",
+  "inside bar setup nifty",
+  "Opening inside bar: 2nd 15-min candle inside the 1st (mother); trade the break of the mother range, SL other side of the inside bar, 0.7% target",
+  "15 min 2nd inside bar",
+  "inside bar breakout 15 min"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "BAR_MINUTES",
+   "label": "Bar minutes",
+   "default": 15,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_BUFFER_PTS",
+   "label": "Entry buffer points",
+   "default": 3,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "T1_MULT",
+   "label": "T1 mult",
+   "default": 1.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "T2_MULT",
+   "label": "T2 mult",
+   "default": 1.5,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "MAX_MOTHER_RANGE_PCT",
+   "label": "Max mother range %",
+   "default": 0.8,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "STOP_MODE",
+   "label": "Stop mode",
+   "default": "mother",
+   "type": "text",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_UNTIL",
+   "label": "Entry until",
+   "default": "14:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS_PER_TARGET",
+   "label": "Lots per target",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 52.91,
+  "slippage_measured": true,
+  "ref_lot": 67.4675
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

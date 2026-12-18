@@ -1,0 +1,111 @@
+{
+ "id": "golden-cross-atr-trail-option",
+ "name": "Golden-cross ATR-trail option",
+ "description": "Buys a NIFTY ATM call on a 15-minute 50/200 golden cross, or a put on a death cross, trailing with an ATR stop and holding overnight if needed.",
+ "category": "option_buying",
+ "category_label": "Option buying",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "medium",
+ "aliases": [
+  "golden cross option buy nifty"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "FAST_MA",
+   "label": "Fast ma",
+   "default": 50,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SLOW_MA",
+   "label": "Slow ma",
+   "default": 200,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ATR_N",
+   "label": "ATR n",
+   "default": 14,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ATR_MULT",
+   "label": "ATR mult",
+   "default": 2.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "VIX_MIN",
+   "label": "VIX min",
+   "default": 11.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "VIX_MAX",
+   "label": "VIX max",
+   "default": 22.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_START",
+   "label": "Entry start",
+   "default": "09:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_END",
+   "label": "Entry end",
+   "default": "15:00",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "MIN_DTE",
+   "label": "Min DTE",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ROLL_TIME",
+   "label": "Roll time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 14.21,
+  "slippage_measured": true,
+  "ref_lot": 66.4286
+ },
+ "capital": {
+  "kind": "Premium only",
+  "per_lot": 14950,
+  "basis": "peak premium the strategy had deployed at once"
+ },
+ "notes": []
+}

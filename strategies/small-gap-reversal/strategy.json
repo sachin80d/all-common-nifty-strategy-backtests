@@ -1,0 +1,70 @@
+{
+ "id": "small-gap-reversal",
+ "name": "Small-gap reversal",
+ "description": "When NIFTY futures open 0.2%–0.5% away from yesterday's close, waits for the first 15-minute bar to turn against the gap and trades back toward that close.",
+ "category": "directional_futures",
+ "category_label": "Futures · technical",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "gap fill",
+  "gap fade"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "MIN_GAP_PCT",
+   "label": "Min gap %",
+   "default": 0.2,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "MAX_GAP_PCT",
+   "label": "Max gap %",
+   "default": 0.5,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "CONFIRM_BAR_MIN",
+   "label": "Confirm bar min",
+   "default": 15,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 125.56,
+  "slippage_measured": true,
+  "ref_lot": 68.8889
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

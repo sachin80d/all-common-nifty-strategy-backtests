@@ -1,0 +1,102 @@
+{
+ "id": "one-by-two-call-ratio-guard",
+ "name": "1×2 call ratio with guard",
+ "description": "Three sessions before weekly expiry, buys one NIFTY ATM call and shorts two calls 150 points higher, buying a protective call if price nears the shorts.",
+ "category": "positional_options",
+ "category_label": "Option selling · positional",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "medium",
+ "aliases": [
+  "1x2 ratio spread",
+  "call ratio spread"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_SESSIONS_BEFORE_EXPIRY",
+   "label": "Entry sessions before expiry",
+   "default": 3,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "15:00",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "OFFSET_PTS",
+   "label": "Offset points",
+   "default": 150,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "RATIO",
+   "label": "Ratio",
+   "default": 2,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "APPROACH_FRAC",
+   "label": "Approach frac",
+   "default": 0.3,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "ADJUST_MODE",
+   "label": "Adjust mode",
+   "default": "wing",
+   "type": "select",
+   "options": [
+    "wing",
+    "buyback"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "STOP_ABOVE_BREAKEVEN",
+   "label": "Stop above breakeven",
+   "default": true,
+   "type": "bool",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 50.74,
+  "slippage_measured": true,
+  "ref_lot": 67.6203
+ },
+ "capital": {
+  "kind": "Full option-selling margin",
+  "per_lot": 140000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

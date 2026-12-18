@@ -1,0 +1,147 @@
+{
+ "id": "extension-ladder-otm-short",
+ "name": "Extension-ladder OTM short",
+ "description": "As NIFTY breaks yesterday's high or low ahead of weekly expiry, shorts a far OTM option on the opposite side for every 15 points the move extends.",
+ "category": "positional_options",
+ "category_label": "Option selling · positional",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "high",
+ "aliases": [
+  "survivor algorithm",
+  "grid strangle"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "ACTIVE_SESSIONS",
+   "label": "Active sessions",
+   "default": 3,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "OFFSET_PTS",
+   "label": "Offset points",
+   "default": 300,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "NEAR_OFFSET_PTS",
+   "label": "Near offset points",
+   "default": 200,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "NEAR_DTE",
+   "label": "Near DTE",
+   "default": 2,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "STEP_PTS",
+   "label": "Step points",
+   "default": 15,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "RESET_GAP_PTS",
+   "label": "Reset gap points",
+   "default": 90,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LOTS_PER_STEP",
+   "label": "Lots per step",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "MAX_LEGS_PER_SIDE",
+   "label": "Max legs per side",
+   "default": 6,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "MAX_NEW_LEGS_PER_DAY",
+   "label": "Max new legs per day",
+   "default": 6,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LOSS_SAME_DAY_PCT",
+   "label": "Loss same day %",
+   "default": 50,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LOSS_LATER_PCT",
+   "label": "Loss later %",
+   "default": 30,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "TARGET_PREMIUM",
+   "label": "Target premium",
+   "default": 20,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "TARGET_GAIN_PCT",
+   "label": "Target gain %",
+   "default": 50,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "START_TIME",
+   "label": "Start time",
+   "default": "09:20",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LAST_SELL_TIME",
+   "label": "Last sell time",
+   "default": "15:00",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 10.35,
+  "slippage_measured": true,
+  "ref_lot": 67.5527
+ },
+ "capital": {
+  "kind": "Full option-selling margin",
+  "per_lot": 140000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

@@ -1,0 +1,143 @@
+{
+ "id": "low-iv-rank-range-break-buy",
+ "name": "Low IV-rank range-break buy",
+ "description": "Buys the NIFTY ATM call or put on a 15-minute opening-range breakout, only when implied volatility ranks low against its own recent history.",
+ "category": "option_buying",
+ "category_label": "Option buying",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "iv crush avoidance",
+  "buy low iv sell high iv"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "GATE",
+   "label": "Gate",
+   "default": "ivr",
+   "type": "select",
+   "options": [
+    "ivr",
+    "ivp",
+    "off"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "IVR_BUY_MAX",
+   "label": "IV rank buy max",
+   "default": 30,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LOOKBACK_DAYS",
+   "label": "Lookback days",
+   "default": 252,
+   "type": "int",
+   "advanced": true
+  },
+  {
+   "name": "MIN_IV_DAYS",
+   "label": "Min IV days",
+   "default": 20,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "IV_MIN_DTE",
+   "label": "IV min DTE",
+   "default": 2,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "VIX_GATE",
+   "label": "VIX gate",
+   "default": "off",
+   "type": "select",
+   "options": [
+    "off",
+    "below",
+    "above"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "VIX_LEVEL",
+   "label": "VIX level",
+   "default": 15,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "OR_MINUTES",
+   "label": "Or minutes",
+   "default": 15,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LAST_ENTRY",
+   "label": "Last entry",
+   "default": "13:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "MIN_DTE",
+   "label": "Min DTE",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SL_PCT",
+   "label": "SL %",
+   "default": 30,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "TARGET_PCT",
+   "label": "Target %",
+   "default": 60,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 8.89,
+  "slippage_measured": true,
+  "ref_lot": 65.8
+ },
+ "capital": {
+  "kind": "Premium only",
+  "per_lot": 13182,
+  "basis": "peak premium the strategy had deployed at once"
+ },
+ "notes": []
+}

@@ -1,0 +1,132 @@
+{
+ "id": "eighty-rupee-option-high-break",
+ "name": "₹80 option day-high break",
+ "description": "Buys the NIFTY call or put priced just over ₹80 when its own 1-minute chart sets a new day high with RSI over 60; 30% stop, then trailing.",
+ "category": "option_buying",
+ "category_label": "Option buying",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "medium",
+ "aliases": [
+  "OBS"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "PREMIUM_FLOOR",
+   "label": "Premium floor",
+   "default": 80.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "STRIKES_AROUND",
+   "label": "Strikes around",
+   "default": 10,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "RSI_N",
+   "label": "RSI n",
+   "default": 14,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "RSI_LEVEL",
+   "label": "RSI level",
+   "default": 60,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SL_PCT",
+   "label": "SL %",
+   "default": 30,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "TRAIL_ARM_PCT",
+   "label": "Trail arm %",
+   "default": 30,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "TRAIL_PCT",
+   "label": "Trail %",
+   "default": 30,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "WIN1_START",
+   "label": "Win1 start",
+   "default": "09:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "WIN1_END",
+   "label": "Win1 end",
+   "default": "11:00",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "WIN2_START",
+   "label": "Win2 start",
+   "default": "13:00",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "WIN2_END",
+   "label": "Win2 end",
+   "default": "15:00",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "MAX_TRADES",
+   "label": "Max trades",
+   "default": 4,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 16.49,
+  "slippage_measured": true,
+  "ref_lot": 67.4879
+ },
+ "capital": {
+  "kind": "Premium only",
+  "per_lot": 16601,
+  "basis": "peak premium the strategy had deployed at once"
+ },
+ "notes": []
+}

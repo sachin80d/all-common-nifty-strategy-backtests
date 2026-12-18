@@ -1,0 +1,99 @@
+{
+ "id": "straddle-leg-reentry-at-entry-price",
+ "name": "Leg-recycling straddle",
+ "description": "Shorts the NIFTY ATM straddle at 09:20 with a 30% stop per leg. A stopped leg can be re-sold, at most twice, when it returns to its original price.",
+ "category": "intraday_option_selling",
+ "category_label": "Option selling · intraday",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "medium",
+ "aliases": [
+  "RE ASAP",
+  "RE COST",
+  "re-execute",
+  "straddle with 2 re-entries",
+  "re-cost straddle"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "09:20",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LEG_SL_PCT",
+   "label": "Leg SL %",
+   "default": 30,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "REENTRY_MODE",
+   "label": "Reentry mode",
+   "default": "RE_COST",
+   "type": "select",
+   "options": [
+    "RE_COST",
+    "RE_EXECUTE",
+    "RE_MOMENTUM"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "MAX_REENTRIES",
+   "label": "Max reentries",
+   "default": 2,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "MOMENTUM_PCT",
+   "label": "Momentum %",
+   "default": 10,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "NO_REENTRY_AFTER",
+   "label": "No reentry after",
+   "default": "14:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 26.48,
+  "slippage_measured": true,
+  "ref_lot": 67.4405
+ },
+ "capital": {
+  "kind": "Full option-selling margin",
+  "per_lot": 140000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

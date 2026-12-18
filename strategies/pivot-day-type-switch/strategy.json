@@ -1,0 +1,145 @@
+{
+ "id": "pivot-day-type-switch",
+ "name": "Pivot day-type switch",
+ "description": "Labels each NIFTY session sideways or trending from yesterday's pivot levels at 09:25, then trades futures with Stoch-RSI reversals or VWAP reclaims to suit.",
+ "category": "directional_futures",
+ "category_label": "Futures · technical",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "high",
+ "aliases": [
+  "CPR Algo 4",
+  "intraday SRSI VWAP",
+  "CPR day-type switch at 09:25: sideways -> StochRSI 20/80 crosses; trending -> VWAP reclaim (40% body) with RSI/EMA filters; buy ATM CE/PE, targets on the pivot ladder"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "DAY_TYPE_TIME",
+   "label": "Day type time",
+   "default": "09:25",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "SRSI_OS",
+   "label": "Srsi os",
+   "default": 20,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SRSI_OB",
+   "label": "Srsi ob",
+   "default": 80,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "BODY_BEYOND_VWAP_PCT",
+   "label": "Body beyond VWAP %",
+   "default": 40,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "RSI_LONG_MIN",
+   "label": "RSI long min",
+   "default": 50,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "RSI_SHORT_MAX",
+   "label": "RSI short max",
+   "default": 50,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "MAX_STOP_PTS",
+   "label": "Max stop points",
+   "default": 30,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LEVEL_BUFFER",
+   "label": "Level buffer",
+   "default": 2,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_MODE",
+   "label": "Exit mode",
+   "default": "TARGET",
+   "type": "select",
+   "options": [
+    "TARGET",
+    "TRAIL"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "TARGET_R",
+   "label": "Target r",
+   "default": 1.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "MAX_TRADES_PER_DAY",
+   "label": "Max trades per day",
+   "default": 3,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_FROM",
+   "label": "Entry from",
+   "default": "09:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TO",
+   "label": "Entry to",
+   "default": "15:00",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 122.03,
+  "slippage_measured": true,
+  "ref_lot": 67.7425
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

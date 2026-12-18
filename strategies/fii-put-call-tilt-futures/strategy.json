@@ -1,0 +1,123 @@
+{
+ "id": "fii-put-call-tilt-futures",
+ "name": "FII put-call tilt futures",
+ "description": "Trades NIFTY futures for up to five sessions in the direction FIIs lean when their long index puts versus long index calls exceed 1.5 or fall below 0.6.",
+ "category": "market_structure",
+ "category_label": "OI · PCR · VIX signals",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "fii option pcr",
+  "fii put call positioning"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "MODE",
+   "label": "Mode",
+   "default": "follow",
+   "type": "select",
+   "options": [
+    "follow",
+    "contrarian"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "PCR_HI",
+   "label": "PCR hi",
+   "default": 1.5,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "PCR_LO",
+   "label": "PCR lo",
+   "default": 0.6,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "NORMAL_LO",
+   "label": "Normal lo",
+   "default": 0.8,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "NORMAL_HI",
+   "label": "Normal hi",
+   "default": 1.2,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "HOLD_DAYS",
+   "label": "Hold days",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "COOLDOWN_DAYS",
+   "label": "Cooldown days",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ATR_N",
+   "label": "ATR n",
+   "default": 14,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "ATR_MULT",
+   "label": "ATR mult",
+   "default": 1.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "09:20",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 196.84,
+  "slippage_measured": true,
+  "ref_lot": 66.5
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

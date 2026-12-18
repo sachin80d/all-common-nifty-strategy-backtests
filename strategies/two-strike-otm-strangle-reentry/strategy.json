@@ -1,0 +1,98 @@
+{
+ "id": "two-strike-otm-strangle-reentry",
+ "name": "Two-strike OTM strangle, re-entry",
+ "description": "At 09:20, shorts a NIFTY call and put two strikes OTM; both close at a 20% gain or a 1.5x premium loss, with one re-entry allowed.",
+ "category": "intraday_option_selling",
+ "category_label": "Option selling · intraday",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "strangle with target risk control",
+  "OTM strangle net premium exit"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "09:20",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "STRIKES_OTM",
+   "label": "Strikes OTM",
+   "default": 2,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "TARGET_PCT",
+   "label": "Target %",
+   "default": 20,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SL_MULTIPLIER",
+   "label": "SL multiplier",
+   "default": 1.5,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "MAX_ENTRIES",
+   "label": "Max entries",
+   "default": 2,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "NO_ENTRY_AFTER",
+   "label": "No entry after",
+   "default": "14:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "REENTRY_DELAY_S",
+   "label": "Reentry delay s",
+   "default": 60,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 7.06,
+  "slippage_measured": true,
+  "ref_lot": 67.5779
+ },
+ "capital": {
+  "kind": "Full option-selling margin",
+  "per_lot": 140000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

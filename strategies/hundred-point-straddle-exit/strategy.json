@@ -1,0 +1,69 @@
+{
+ "id": "hundred-point-straddle-exit",
+ "name": "100-point straddle exit",
+ "description": "Shorts the NIFTY monthly ATM straddle at 09:17 and closes both legs once either moves 100 points in either direction, or at 14:55.",
+ "category": "intraday_option_selling",
+ "category_label": "Option selling · intraday",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "banknifty 100-point straddle"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "09:17",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_DEADLINE",
+   "label": "Entry deadline",
+   "default": "09:18",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "POINTS",
+   "label": "Points",
+   "default": 100,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "14:55",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 27.98,
+  "slippage_measured": true,
+  "ref_lot": 67.449
+ },
+ "capital": {
+  "kind": "Full option-selling margin",
+  "per_lot": 140000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

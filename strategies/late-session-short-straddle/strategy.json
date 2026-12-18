@@ -1,0 +1,111 @@
+{
+ "id": "late-session-short-straddle",
+ "name": "Late-session short straddle",
+ "description": "Shorts the NIFTY ATM call and put 150 minutes before the close with 30% leg stops, and covers what remains 30 minutes before the close.",
+ "category": "intraday_option_selling",
+ "category_label": "Option selling · intraday",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "1 pm straddle",
+  "afternoon straddle",
+  "last hour option selling",
+  "post 2pm strangle"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "MODE",
+   "label": "Mode",
+   "default": "atm",
+   "type": "select",
+   "options": [
+    "atm",
+    "expiry_strangle"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_MIN_BEFORE_CLOSE",
+   "label": "Entry min before close",
+   "default": 150,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_MIN_BEFORE_CLOSE",
+   "label": "Exit min before close",
+   "default": 30,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LEG_SL_PCT",
+   "label": "Leg SL %",
+   "default": 30,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "STR_ENTRY_MIN_BEFORE_CLOSE",
+   "label": "Str entry min before close",
+   "default": 75,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "STR_EXIT_MIN_BEFORE_CLOSE",
+   "label": "Str exit min before close",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "OTM_DISTANCE_PCT",
+   "label": "OTM distance %",
+   "default": 0.6,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "STR_LEG_SL_PCT",
+   "label": "Str leg SL %",
+   "default": 100,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "RANGE_ATR_MULT",
+   "label": "Range ATR mult",
+   "default": 1.2,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 19.84,
+  "slippage_measured": true,
+  "ref_lot": 67.439
+ },
+ "capital": {
+  "kind": "Full option-selling margin",
+  "per_lot": 140000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

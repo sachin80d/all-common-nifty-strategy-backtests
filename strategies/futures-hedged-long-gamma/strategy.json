@@ -1,0 +1,137 @@
+{
+ "id": "futures-hedged-long-gamma",
+ "name": "Futures-hedged long gamma",
+ "description": "Buys a NIFTY weekly ATM straddle and trades futures to keep delta near zero, banking profit from swings while paying time decay.",
+ "category": "positional_options",
+ "category_label": "Option selling · positional",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "high",
+ "aliases": [
+  "gamma scalping",
+  "long straddle delta hedge"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "09:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "MIN_DTE",
+   "label": "Min DTE",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SIZE_MODE",
+   "label": "Size mode",
+   "default": "gamma",
+   "type": "select",
+   "options": [
+    "gamma",
+    "fixed"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "MOVE_PTS",
+   "label": "Move points",
+   "default": 90,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "MAX_LOTS",
+   "label": "Max lots",
+   "default": 10,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 4,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "DELTA_BAND_LOTS",
+   "label": "Delta band lots",
+   "default": 1.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "CHECK_MIN",
+   "label": "Check min",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "DAILY_LOSS_PCT",
+   "label": "Daily loss %",
+   "default": 20,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "IV_SPIKE_PCT",
+   "label": "IV spike %",
+   "default": 20,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "THETA_DAYS",
+   "label": "Theta days",
+   "default": 3,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "THETA_TIME",
+   "label": "Theta time",
+   "default": "15:00",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_SESSIONS_BEFORE",
+   "label": "Exit sessions before",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 160.77,
+  "slippage_measured": true,
+  "ref_lot": 67.0336
+ },
+ "capital": {
+  "kind": "Futures and options margin",
+  "per_lot": 200000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

@@ -1,0 +1,77 @@
+{
+ "id": "four-day-break-hedged-option-short",
+ "name": "Four-day break hedged short",
+ "description": "When NIFTY closes past its four-day high or low, shorts the opposite-side ATM option with a far hedge and holds until the same time next session.",
+ "category": "positional_options",
+ "category_label": "Option selling · positional",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "4 day high low breakout option selling",
+  "option symposium 4-day range"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "LOOKBACK_DAYS",
+   "label": "Lookback days",
+   "default": 4,
+   "type": "int",
+   "advanced": true
+  },
+  {
+   "name": "CHECK_TIME",
+   "label": "Check time",
+   "default": "15:25",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "HEDGE_STRIKES",
+   "label": "Hedge strikes",
+   "default": 10,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SL_PCT",
+   "label": "SL %",
+   "default": 100,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "HOLD_DAYS",
+   "label": "Hold days",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 14.91,
+  "slippage_measured": true,
+  "ref_lot": 67.623
+ },
+ "capital": {
+  "kind": "Hedged option-selling margin",
+  "per_lot": 65000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

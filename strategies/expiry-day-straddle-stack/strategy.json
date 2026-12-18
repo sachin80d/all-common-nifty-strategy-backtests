@@ -1,0 +1,111 @@
+{
+ "id": "expiry-day-straddle-stack",
+ "name": "Expiry-day straddle stack",
+ "description": "On NIFTY weekly expiry, shorts a hedged ATM straddle at 09:30 and adds another each time ATM moves one VIX-sized step; 2.25x stop per short leg.",
+ "category": "expiry_day",
+ "category_label": "Expiry day",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "medium",
+ "aliases": [
+  "0DTE rolling straddle"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "09:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "VIX_STEP_THRESHOLD",
+   "label": "VIX step threshold",
+   "default": 14.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "STEP_LOW_VIX",
+   "label": "Step low VIX",
+   "default": 50,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "STEP_HIGH_VIX",
+   "label": "Step high VIX",
+   "default": 100,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "HEDGE_DISTANCE",
+   "label": "Hedge distance",
+   "default": 500,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LEG_SL_MULT",
+   "label": "Leg SL mult",
+   "default": 2.25,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "LEAVE_BELOW",
+   "label": "Leave below",
+   "default": 5.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "MAX_STRADDLES",
+   "label": "Max straddles",
+   "default": 6,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LAST_NEW_ENTRY",
+   "label": "Last new entry",
+   "default": "15:10",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:17",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 10.18,
+  "slippage_measured": true,
+  "ref_lot": 67.7534
+ },
+ "capital": {
+  "kind": "Hedged option-selling margin",
+  "per_lot": 65000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

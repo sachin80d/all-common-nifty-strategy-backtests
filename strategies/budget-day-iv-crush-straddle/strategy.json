@@ -1,0 +1,117 @@
+{
+ "id": "budget-day-iv-crush-straddle",
+ "name": "Budget-day IV-crush straddle",
+ "description": "On Union Budget day only, shorts the NIFTY weekly ATM straddle at 10:15 to capture the volatility drop; 20% leg stops, exit at 15:25.",
+ "category": "event",
+ "category_label": "Events & results",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "medium",
+ "aliases": [
+  "budget day straddle sell",
+  "budget IV crush intraday",
+  "Budget day 'wait-and-trade' ATM legs: sell a leg only after it drops 5% from its 09:20 price; 70% leg SL; exit 15:25",
+  "budget day straddle",
+  "w&t straddle budget",
+  "budget iron butterfly"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "BUDGET_DATES",
+   "label": "Budget dates",
+   "default": "2024-02-01,2024-07-23,2025-02-01,2026-02-01",
+   "type": "text",
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_MODE",
+   "label": "Entry mode",
+   "default": "fixed",
+   "type": "select",
+   "options": [
+    "fixed",
+    "wait"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "ENTRY_TIME",
+   "label": "Entry time",
+   "default": "10:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "REF_TIME",
+   "label": "Ref time",
+   "default": "09:20",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "WAIT_PCT",
+   "label": "Wait %",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LAST_ENTRY",
+   "label": "Last entry",
+   "default": "13:00",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "SL_MODE",
+   "label": "SL mode",
+   "default": "per_leg",
+   "type": "select",
+   "options": [
+    "per_leg",
+    "combined"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "LEG_SL_PCT",
+   "label": "Leg SL %",
+   "default": 20,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:25",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 24.21,
+  "slippage_measured": true,
+  "ref_lot": 65.0
+ },
+ "capital": {
+  "kind": "Full option-selling margin",
+  "per_lot": 140000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

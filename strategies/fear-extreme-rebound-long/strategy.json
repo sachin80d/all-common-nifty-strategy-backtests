@@ -1,0 +1,81 @@
+{
+ "id": "fear-extreme-rebound-long",
+ "name": "Fear-extreme rebound long",
+ "description": "Goes long NIFTY futures once India VIX, or a price-derived fear proxy, reaches an extreme, and holds four sessions expecting a bounce.",
+ "category": "market_structure",
+ "category_label": "OI · PCR · VIX signals",
+ "style": "Positional",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "vix spike buy",
+  "vix rank 98",
+  "williams vix fix nifty",
+  "India VIX 20-day z-score > 2.5 -> long NIFTY until z < 0.5",
+  "vix z score fear buy",
+  "Volatility-spike buy: go long the index when VIX closes above a fixed threshold; exit at +/-5%"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "RANK_LOOKBACK",
+   "label": "Rank lookback",
+   "default": 100,
+   "type": "int",
+   "advanced": true
+  },
+  {
+   "name": "RANK_LO",
+   "label": "Rank lo",
+   "default": 98,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "RANK_HI",
+   "label": "Rank hi",
+   "default": 99,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "WVF_PERIOD",
+   "label": "Wvf period",
+   "default": 22,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "HOLD_DAYS",
+   "label": "Hold days",
+   "default": 4,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 119.65,
+  "slippage_measured": true,
+  "ref_lot": 66.3333
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

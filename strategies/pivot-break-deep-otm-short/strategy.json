@@ -1,0 +1,108 @@
+{
+ "id": "pivot-break-deep-otm-short",
+ "name": "Pivot-break deep-OTM short",
+ "description": "After NIFTY breaks above yesterday's R1, shorts a monthly put 500 points OTM (a call after a break below S1), with stop and target set on the index.",
+ "category": "intraday_option_selling",
+ "category_label": "Option selling · intraday",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "pivot point option selling"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "START_TIME",
+   "label": "Start time",
+   "default": "09:20",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LAST_ENTRY",
+   "label": "Last entry",
+   "default": "14:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "OTM_POINTS",
+   "label": "OTM points",
+   "default": 500,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXPIRY",
+   "label": "Expiry",
+   "default": "monthly",
+   "type": "select",
+   "options": [
+    "monthly",
+    "weekly"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "MIN_DTE",
+   "label": "Min DTE",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SPOT_SL_PCT",
+   "label": "Spot SL %",
+   "default": 0.4,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "SPOT_TARGET_PCT",
+   "label": "Spot target %",
+   "default": 1.2,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "MIN_PREMIUM",
+   "label": "Min premium",
+   "default": 2.0,
+   "type": "float",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 20.0,
+  "slippage_measured": true,
+  "ref_lot": 67.7461
+ },
+ "capital": {
+  "kind": "Full option-selling margin",
+  "per_lot": 140000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

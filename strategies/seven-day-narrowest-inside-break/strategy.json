@@ -1,0 +1,91 @@
+{
+ "id": "seven-day-narrowest-inside-break",
+ "name": "Seven-day narrowest inside break",
+ "description": "After NIFTY futures print an inside day that is also the narrowest of seven, trades the next session's break of its high or low, stop at the other extreme.",
+ "category": "directional_futures",
+ "category_label": "Futures · technical",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "NR7",
+  "NR4",
+  "NR7 inside bar",
+  "narrow range inside bar"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "NR_LOOKBACK",
+   "label": "Nr lookback",
+   "default": 7,
+   "type": "int",
+   "advanced": true
+  },
+  {
+   "name": "REQUIRE_INSIDE",
+   "label": "Require inside",
+   "default": true,
+   "type": "bool",
+   "advanced": false
+  },
+  {
+   "name": "HOLD",
+   "label": "Hold",
+   "default": "intraday",
+   "type": "select",
+   "options": [
+    "intraday",
+    "next_day",
+    "5_days"
+   ],
+   "advanced": false
+  },
+  {
+   "name": "LAST_ENTRY",
+   "label": "Last entry",
+   "default": "15:00",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "ROLL_TIME",
+   "label": "Roll time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 174.89,
+  "slippage_measured": true,
+  "ref_lot": 67.0
+ },
+ "capital": {
+  "kind": "Futures margin",
+  "per_lot": 195000,
+  "basis": "approximate exchange margin at NIFTY ~25,000"
+ },
+ "notes": []
+}

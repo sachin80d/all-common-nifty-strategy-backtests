@@ -1,0 +1,94 @@
+{
+ "id": "max-oi-strike-migration-buy",
+ "name": "Max-OI strike migration buy",
+ "description": "Buys the NIFTY ATM call when the highest put-OI strike shifts higher, or the ATM put when the highest call-OI strike shifts lower.",
+ "category": "market_structure",
+ "category_label": "OI · PCR · VIX signals",
+ "style": "Intraday",
+ "symbol": "NIFTY",
+ "complexity": "low",
+ "aliases": [
+  "OI shift alert",
+  "Shift of highest CE/PE OI (or OI-addition) strikes as trend signal",
+  "support shifting up",
+  "resistance shifting down",
+  "oi wall migration"
+ ],
+ "params": [
+  {
+   "name": "SYMBOL",
+   "label": "Symbol",
+   "default": "NIFTY",
+   "type": "symbol",
+   "advanced": false
+  },
+  {
+   "name": "STRIKE_WINDOW",
+   "label": "Strike window",
+   "default": 5,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "BAR_MIN",
+   "label": "Bar min",
+   "default": 15,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "FIRST_CHECK",
+   "label": "First check",
+   "default": "09:45",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LAST_CHECK",
+   "label": "Last check",
+   "default": "14:30",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "MIN_DTE",
+   "label": "Min DTE",
+   "default": 0,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "SL_PCT",
+   "label": "SL %",
+   "default": 30,
+   "type": "int",
+   "advanced": false
+  },
+  {
+   "name": "EXIT_TIME",
+   "label": "Exit time",
+   "default": "15:15",
+   "type": "time",
+   "advanced": false
+  },
+  {
+   "name": "LOTS",
+   "label": "Lots",
+   "default": 1,
+   "type": "int",
+   "advanced": false
+  }
+ ],
+ "costs": {
+  "brokerage_per_order": 20.0,
+  "slippage_per_fill": 6.67,
+  "slippage_measured": true,
+  "ref_lot": 67.1967
+ },
+ "capital": {
+  "kind": "Premium only",
+  "per_lot": 20371,
+  "basis": "peak premium the strategy had deployed at once"
+ },
+ "notes": []
+}
