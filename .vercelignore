@@ -1,0 +1,5 @@
+strategies/
+requirements.txt
+site/build.py
+site/template.html
+site/fonts/
