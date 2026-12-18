@@ -615,13 +615,18 @@ const ART = `<svg width="92" height="76" viewBox="0 0 92 76" fill="none" stroke=
   <path d="M14 22 V58 L36 70 V34 Z" fill="var(--surface)"/><path d="M36 34 V70 L80 58 V22 Z" fill="var(--surface)"/>
   <path d="M42 56 L50 47 L56 51 L64 40 L72 43" stroke="var(--accent)"/><path d="M20 38 h10 M20 44 h8" />
   <rect x="21" y="49" width="9" height="4" rx="1" fill="currentColor"/></svg>`;
+function costLine() {
+  const c = S.costs, parts = [c.tax && 'taxes', c.brk && `brokerage at ₹${S.brk} an order`, c.slip && 'slippage'].filter(Boolean);
+  const what = parts.length ? `after ${parts.length > 1 ? parts.slice(0, -1).join(', ') + ' and ' + parts[parts.length - 1] : parts[0]}` : 'before costs';
+  return `Card P&amp;L is ${what}, at each strategy's suggested lot count: the fewest lots at which brokerage takes no more than ${Math.round(LOT_RULE.share * 100)}% of the profit, up to ${LOT_RULE.maxLots} lots or ${lakh(LOT_RULE.maxCapital)} of capital. Change the costs on any strategy's page.`;
+}
 function renderListView() {
   const L = filtered(), title = navTitle(S.nav);
   const tabs = [['pnl_desc', 'Best P&L'], ['pnl_asc', 'Worst P&L'], ['name', 'Name A–Z']];
   $('#pane').innerHTML = `<div class="lwrap">
     <header class="lhead"><div class="lart">${ART}</div>
       <div class="lname"><span class="pre">strategy.lib/</span><span class="ttl">${esc(title.toLowerCase())}</span></div>
-      <span class="hl">${D.lib.length} commonly shared NIFTY strategies, each backtested over ${D.meta.years} years of 1-minute data instead of the one good year they are usually shown with. ${L.length} on this shelf. P&amp;L is after the costs you tick, at the lot size each strategy needs to cover them.</span>
+      <span class="hl">${D.lib.length} commonly shared NIFTY strategies, each backtested over ${D.meta.years} years of 1-minute data instead of the one good year they are usually shown with. ${L.length} on this shelf. ${costLine()}</span>
       <div class="tabs" role="tablist">${tabs.map(([k, t]) => `<button class="tab${S.sort === k ? ' on' : ''}" data-sort="${k}" role="tab" aria-selected="${S.sort === k}">${t}</button>`).join('')}
         <span class="sp"></span><label class="lsearch">${svgI('M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M20 20l-3.5-3.5', 14, 2)}<input id="q" type="search" placeholder="Search name, id or alias" value="${esc(S.q)}" autocomplete="off" spellcheck="false"><kbd>/</kbd></label></div>
       <div class="rule-line"></div></header>
@@ -908,7 +913,7 @@ function renderDetail() {
     ${sec('03', 'settings', 'Default settings', settingsHtml(s.settings), '<span class="sp"></span><span class="hint">read-only · the defaults the backtest used</span>')}
     ${sec('04', 'how', 'How the backtest trades', rulesHtml(s))}
     ${sec('05', 'similar', 'Similar strategies', similarHtml(s.similar), '<span class="sp"></span><span class="hint">same kind of trade or the same idea</span>')}
-    <p class="foot">Page built ${esc(D.meta.built)}. All P&amp;L comes from this repo's backtest trade logs with the costs you tick. Backtests are not a promise of future returns, and nothing here is investment advice.</p>
+    <p class="foot">Page built ${esc(D.meta.built)}. All P&amp;L comes from this repo's backtest trade logs, with the costs chosen on each strategy's page. Backtests are not a promise of future returns, and nothing here is investment advice.</p>
     </article></div>`;
   const A = activeRes(s); bindChart(compute(A), A.tr);
   window.scrollTo({top: 0});
