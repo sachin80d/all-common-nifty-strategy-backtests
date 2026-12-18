@@ -1,4 +1,6 @@
-# All common NIFTY strategy backtests
+# All common NIFTY strategy backtests (5 years)
+
+Don't go by 1 years tests. They work a year and then they cause more damage unless you know what regime to trade in.
 
 Trading strategies for NIFTY options and futures get shared widely. They are usually shown with
 about one year of results, often a good year. This repo backtests 223 of the commonly shared ones
@@ -9,7 +11,7 @@ For each strategy it also works out the lot size it needs before costs stop eati
 how much capital that ties up. Some strategies only look good at one lot because brokerage is left
 out. Others never cover their costs at any retail size.
 
-The results are published as one static page: **https://algo-trading-bot-sandy.vercel.app/**
+The results are published as one static page: *https://all-common-nifty-strategy-backtests.vercel.app/*
 
 ## What the page shows for each strategy
 
